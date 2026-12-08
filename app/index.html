@@ -130,6 +130,25 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
 .sh-nr{margin:2px 0 0 15px;font-size:12px;color:#7a7a7a}
 .sh-next{white-space:nowrap}
 .dotc{width:9px;height:9px;border-radius:50%;display:inline-block}
+.ptag{display:inline-block;margin-left:10px;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.5px;padding:2px 8px;border-radius:10px;background:var(--pc);color:#fff;vertical-align:2px}
+.nav.on .ptag{background:rgba(255,255,255,.25)}
+.lead{margin-top:26px;font-size:16px;color:#6b5f57}
+.postes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px;max-width:1100px}
+.pcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:26px 24px 22px;min-height:250px;border-radius:16px;
+  background:#fffaf6;border:1px solid #e6dad1;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 8px 24px rgba(60,40,25,.08);
+  color:#2b2622;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;animation:fade .4s ease both}
+.pcard::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--pc)}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(60,40,25,.16);border-color:var(--pc)}
+.pcard.sel{border-color:var(--pc);box-shadow:0 0 0 2px var(--pc),0 12px 30px rgba(60,40,25,.14)}
+.pico{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;color:var(--pc);background:color-mix(in srgb,var(--pc) 13%,#fff)}
+.pico svg.i{width:32px;height:32px;stroke-width:1.5}
+.pname{margin-top:26px;font-family:var(--serif);font-size:30px;letter-spacing:-.5px;color:#1e1a17}
+.psub{margin-top:4px;font-size:13.5px;color:#8a7d74}
+.pgo{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.4px;color:var(--pc)}
+.pgo svg.i{width:18px;height:18px;transition:transform .2s}
+.pcard:hover .pgo svg.i{transform:translateX(4px)}
+@media (max-width:1250px){.postes{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}.pcard{min-height:200px}}
+@media (max-height:620px){.postes{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.pcard{min-height:0;padding:16px 14px}.pname{font-size:22px;margin-top:12px}.psub{display:none}.pico{width:44px;height:44px}.lead{margin-top:12px}}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#222;border:1px solid #3a3a3a;border-left:3px solid var(--orange);color:#eee;padding:12px 18px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -243,6 +262,10 @@ const I = {
   plusbox:'<rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M12 8v8M8 12h8"/>',
   clean:'<path d="M14 3.5H6A1.5 1.5 0 0 0 4.5 5v14A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M9 16l8.5-8.5M14 3.5h5.5V9"/><path d="M8 13v3h3"/>',
   print:'<path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="1.5"/><path d="M7 13h10v7.5H7z"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/>',
+  can:'<path d="M7 4.5h10M7.5 4.5 7 6.5v12l.5 2h9l.5-2v-12l-.5-2"/><path d="M7 8h10M7 17h10"/><path d="M10.5 11.5h3"/>',
+  bubbles:'<path d="M9 2.5h6M10 2.5v3.2c0 .8-.6 1.3-1.2 1.8C7.6 8.5 7 9.8 7 11.4V20a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 17 20v-8.6c0-1.6-.6-2.9-1.8-3.9-.6-.5-1.2-1-1.2-1.8V2.5"/><circle cx="11" cy="16.5" r="1.2"/><circle cx="13.6" cy="13" r=".9"/><circle cx="12.3" cy="19.2" r=".6"/>',
+  filter:'<path d="M3.5 4.5h17l-6.5 8v6l-4 2v-8z"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
@@ -251,7 +274,7 @@ const svg = k => `<svg class="i" viewBox="0 0 24 24">${I[k]}</svg>`;
 
 /* ---------- Sections ---------- */
 const SECTIONS = [
-  {id:'journal',   label:'Journal de brassage', icon:'grid'},
+  {id:'poste',     label:'Choix du poste',      icon:'pin'},
   {id:'brassins',  label:'Suivi des brassins',  icon:'tank'},
   {id:'controles', label:'Contrôles',           icon:'flask'},
   {id:'filtration',label:'Filtration',          icon:'drop'},
@@ -265,15 +288,51 @@ const store = {
   set(k,v){try{localStorage.setItem('fj_'+k,JSON.stringify(v))}catch(e){}}
 };
 
-let current = store.get('section','filtration');
+const POSTES = [
+  {id:'canetterie',     n:'Canetterie',     sub:'Conditionnement en canettes', icon:'can',     col:'#c9932e'},
+  {id:'refermentation', n:'Refermentation', sub:'Refermentation en bouteille', icon:'bubbles', col:'#1f9e9a'},
+  {id:'jf1',            n:'JF1',            sub:'Filtre 1',                    icon:'filter',  col:'#2f6fe0'},
+  {id:'jf2',            n:'JF2',            sub:'Filtre 2',                    icon:'filter',  col:'#f57c26'}
+];
+let poste = store.get('poste',null);
+// À chaque ouverture, le logiciel démarre sur « Choix du poste »
+let current = 'poste';
 
 function renderNav(){
-  document.getElementById('nav').innerHTML = SECTIONS.map(s=>
-    `<button class="nav${s.id===current?' on':''}" data-id="${s.id}" data-tip="${s.label}">${svg(s.icon)}<span>${s.label}</span></button>`
+  // Sur « Choix du poste », aucun onglet à gauche
+  const nav=document.getElementById('nav');
+  if(current==='poste'){ nav.innerHTML=''; return; }
+  const P=POSTES.find(x=>x.id===poste);
+  nav.innerHTML = SECTIONS.map(s=>
+    `<button class="nav${s.id===current?' on':''}" data-id="${s.id}" data-tip="${s.label}">${svg(s.icon)}<span>${s.label}${s.id==='poste'&&P?`<i class="ptag" style="--pc:${P.col}">${P.n}</i>`:''}</span></button>`
   ).join('');
   document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>go(b.dataset.id));
 }
+function renderPostes(){
+  document.getElementById('content').innerHTML = `
+    <section class="page postes-page">
+      <div class="kick">Fabrication · Jupille</div>
+      <h1>Choix du poste</h1>
+      <div class="rule"></div>
+      <p class="lead">Sur quel poste travailles-tu ?</p>
+      <div class="postes">${POSTES.map((p,i)=>`
+        <button class="pcard${p.id===poste?' sel':''}" data-id="${p.id}" style="--pc:${p.col};animation-delay:${i*60}ms">
+          <span class="pico">${svg(p.icon)}</span>
+          <span class="pname">${p.n}</span>
+          <span class="psub">${p.sub}</span>
+          <span class="pgo">${p.id===poste?'Poste actuel':'Choisir'} <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>`).join('')}
+      </div>
+    </section>`;
+  document.querySelectorAll('.pcard').forEach(b=>b.onclick=()=>{
+    poste=b.dataset.id; store.set('poste',poste);
+    const P=POSTES.find(x=>x.id===poste);
+    go('brassins'); toast('Poste choisi : '+P.n);
+  });
+  document.title = 'Choix du poste · Fabrication Jupille';
+}
 function renderPage(){
+  if(current==='poste') return renderPostes();
   const s = SECTIONS.find(x=>x.id===current) || SECTIONS[3];
   document.getElementById('content').innerHTML = `
     <section class="page">
@@ -284,7 +343,7 @@ function renderPage(){
     <div class="empty"><div>${svg(s.icon)}<p>Cette section est prête à recevoir son contenu.</p></div></div>`;
   document.title = s.label + ' · Fabrication Jupille';
 }
-function go(id){ current=id; store.set('section',id); renderNav(); renderPage(); closePop(); }
+function go(id){ current=id; renderNav(); renderPage(); closePop(); }
 
 /* ---------- Date du jour ---------- */
 function renderDate(){
@@ -335,7 +394,7 @@ function popHTML(k){
       <a data-a="params">${svg('gear')}Paramètres</a>
       <a data-a="out">${svg('logout')}Se déconnecter</a></div>`;
   if(k==='help') return `<h3>Aide</h3><div style="padding:14px 16px;font-size:14px;line-height:1.55;color:#ccc">
-      Choisis une section dans le menu de gauche.<br>Clique sur le poste en haut à droite pour voir le temps restant avant le changement de poste.<br>
+      Commence par choisir ton poste, puis une section dans le menu de gauche.<br>Clique sur le poste en haut à droite pour voir le temps restant avant le changement de poste.<br>
       À droite : date du jour, notifications, messages, calendrier et tâches.</div>`;
 }
 function calHTML(){
