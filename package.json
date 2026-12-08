@@ -36,7 +36,7 @@
       "shortcutName": "Fabrication Jupille"
     },
     "publish": [
-      { "provider": "github", "owner": "joo579", "repo": "fabrication-jupille" }
+      { "provider": "github", "owner": "joo579", "repo": "fabrication-jupille", "releaseType": "release" }
     ]
   }
 }
