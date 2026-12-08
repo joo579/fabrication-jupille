@@ -44,9 +44,8 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
 .short{display:flex;align-items:center;gap:26px;height:34px;padding-left:36px;font-size:15px;letter-spacing:-.4px;color:#e2e2e2;text-align:left;transition:color .2s}
 .short svg.i{width:22px;height:22px}
 .short:hover{color:var(--orange2)}
-.plant{position:absolute;left:0;right:0;bottom:0;height:380px;pointer-events:none;z-index:-1;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 38%);mask-image:linear-gradient(to bottom,transparent 0%,#000 38%)}
-.plant svg{width:100%;height:100%;display:block}
+.plant{position:absolute;left:0;right:0;bottom:0;height:min(560px,calc(100% - 440px));pointer-events:none;z-index:-1}
+.plant img{width:100%;height:100%;object-fit:cover;object-position:35% bottom;display:block}
 
 /* ---------- Top bar ---------- */
 .top{grid-column:2/4;grid-row:1;display:flex;align-items:center;justify-content:flex-end;padding-right:24px;gap:0}
@@ -128,7 +127,7 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
   .short{padding-left:0;justify-content:center;gap:0;height:38px}
   .sep{margin:14px 16px 0}
   .shtitle+*{margin-top:10px}
-  .plant{height:200px}
+  .plant{height:42%}
   .date .n{font-size:44px}
   .date .d,.date .m{font-size:10px;letter-spacing:2px}
   .date{padding-right:0}
@@ -140,7 +139,7 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
   .page h1{font-size:28px}
   [data-tip]:hover::after{content:attr(data-tip);position:fixed;margin-left:60px;background:#222;border:1px solid #3a3a3a;color:#eee;font-size:13px;padding:6px 10px;border-radius:6px;white-space:nowrap;z-index:70;letter-spacing:0}
 }
-@media (max-height:620px){ .shtitle,.short,.sep{display:none} .plant{display:none} }
+@media (max-height:620px){ .plant{display:none} }
 
 @media print{
   body{overflow:visible;background:#fff}
@@ -162,61 +161,9 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
 
     <nav class="main" id="nav"></nav>
 
-    <div class="sep"></div>
-    <div class="shtitle">RACCOURCIS</div>
-    <div id="shorts"></div>
 
     <!-- Illustration brasserie -->
-    <div class="plant" aria-hidden="true">
-      <svg viewBox="0 0 270 380" preserveAspectRatio="xMidYMax slice">
-        <defs>
-          <linearGradient id="steel" x1="0" x2="1">
-            <stop offset="0" stop-color="#2b2b2b"/><stop offset=".18" stop-color="#8d8d8d"/>
-            <stop offset=".32" stop-color="#d9d9d9"/><stop offset=".45" stop-color="#7a7a7a"/>
-            <stop offset=".7" stop-color="#3d3d3d"/><stop offset=".88" stop-color="#9b9b9b"/><stop offset="1" stop-color="#2a2a2a"/>
-          </linearGradient>
-          <linearGradient id="pipe" x1="0" x2="1">
-            <stop offset="0" stop-color="#3a3a3a"/><stop offset=".45" stop-color="#cfcfcf"/><stop offset="1" stop-color="#3a3a3a"/>
-          </linearGradient>
-          <radialGradient id="dome" cx=".4" cy=".9" r=".9">
-            <stop offset="0" stop-color="#e2e2e2"/><stop offset=".5" stop-color="#7c7c7c"/><stop offset="1" stop-color="#2c2c2c"/>
-          </radialGradient>
-          <radialGradient id="glow" cx=".3" cy=".3" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="270" height="380" fill="#1a1a1a"/>
-        <rect width="270" height="380" fill="url(#glow)"/>
-        <!-- fenêtres -->
-        <g stroke="#5a5a5a" stroke-width="1.2" fill="#262626">
-          <rect x="2" y="150" width="34" height="80"/>
-          <path d="M2 170h34M2 190h34M2 210h34M19 150v80"/>
-        </g>
-        <!-- passerelles et garde-corps -->
-        <g stroke="#7a7a7a" stroke-width="1.6" fill="none">
-          <path d="M90 120h180M90 150h180M120 120v260M170 120v260M215 120v260M255 120v260"/>
-          <path d="M120 135h135M100 200h170M100 214h170M100 228h170"/>
-          <path d="M150 60v320M195 70v310M235 80v300"/>
-        </g>
-        <!-- tuyauteries -->
-        <rect x="70" y="30" width="16" height="360" fill="url(#pipe)"/>
-        <rect x="100" y="70" width="8" height="320" fill="url(#pipe)"/>
-        <rect x="240" y="100" width="9" height="290" fill="url(#pipe)"/>
-        <path d="M108 160h60a8 8 0 0 1 8 8v220" stroke="#b5b5b5" stroke-width="5" fill="none"/>
-        <path d="M249 250h-30v140" stroke="#9a9a9a" stroke-width="4" fill="none"/>
-        <!-- cuve -->
-        <g>
-          <rect x="0" y="262" width="210" height="130" fill="url(#steel)"/>
-          <path d="M0 262 Q105 196 210 262 Z" fill="url(#dome)"/>
-          <ellipse cx="150" cy="240" rx="34" ry="10" fill="#4a4a4a" stroke="#cfcfcf" stroke-width="2"/>
-          <ellipse cx="150" cy="236" rx="30" ry="8" fill="#9c9c9c"/>
-          <rect x="40" y="215" width="14" height="40" fill="url(#pipe)"/>
-          <g stroke="#bdbdbd" stroke-width="1.2" opacity=".55">
-            <path d="M0 290h210M0 330h210M0 365h210"/>
-          </g>
-          <circle cx="132" cy="315" r="10" fill="#3a3a3a" stroke="#d0d0d0" stroke-width="2"/>
-          <path d="M142 315h40" stroke="#cfcfcf" stroke-width="5"/>
-        </g>
-      </svg>
-    </div>
+    <div class="plant" aria-hidden="true"><img src="brasserie.webp" alt=""></div>
   </aside>
 
   <!-- ===== Barre du haut ===== -->
@@ -293,12 +240,6 @@ const SECTIONS = [
   {id:'passation', label:'Passation',           icon:'swap'},
   {id:'historique',label:'Historique',          icon:'archive'}
 ];
-const SHORTS = [
-  {label:'Nouveau relevé',      icon:'star',    act:()=>{go('controles');toast('Nouveau relevé — formulaire à construire')}},
-  {label:'Déclarer un incident',icon:'plusbox', act:()=>{go('incidents');toast('Déclaration d’incident — formulaire à construire')}},
-  {label:'Lancer un nettoyage', icon:'clean',   act:()=>toast('Lancement d’un nettoyage — à construire')},
-  {label:'Exporter le journal', icon:'print',   act:()=>window.print()}
-];
 
 const store = {
   get(k,d){try{const v=localStorage.getItem('fj_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
@@ -312,11 +253,6 @@ function renderNav(){
     `<button class="nav${s.id===current?' on':''}" data-id="${s.id}" data-tip="${s.label}">${svg(s.icon)}<span>${s.label}</span></button>`
   ).join('');
   document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>go(b.dataset.id));
-}
-function renderShorts(){
-  const box=document.getElementById('shorts');
-  box.innerHTML = SHORTS.map((s,i)=>`<button class="short" data-i="${i}" data-tip="${s.label}">${svg(s.icon)}<span>${s.label}</span></button>`).join('');
-  box.querySelectorAll('.short').forEach(b=>b.onclick=()=>SHORTS[b.dataset.i].act());
 }
 function renderPage(){
   const s = SECTIONS.find(x=>x.id===current) || SECTIONS[3];
@@ -436,7 +372,7 @@ let tt;
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
 
 /* ---------- Init ---------- */
-renderNav(); renderShorts(); renderPage(); renderDate(); updateBadge(); setUser();
+renderNav(); renderPage(); renderDate(); updateBadge(); setUser();
 setInterval(renderDate,60000);
 </script>
 </body>
