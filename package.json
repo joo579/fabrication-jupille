@@ -1,0 +1,42 @@
+{
+  "name": "fabrication-jupille",
+  "productName": "Fabrication Jupille",
+  "version": "1.0.0",
+  "description": "Logiciel Fabrication - Jupille",
+  "author": "Jordan Martin",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "release": "electron-builder --win --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "be.jupille.fabrication",
+    "productName": "Fabrication Jupille",
+    "directories": { "buildResources": "build", "output": "dist" },
+    "files": ["main.js", "app/**/*"],
+    "win": {
+      "target": ["nsis"],
+      "icon": "build/icon.ico",
+      "artifactName": "Fabrication-Jupille-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Fabrication Jupille"
+    },
+    "publish": [
+      { "provider": "github", "owner": "joo579", "repo": "fabrication-jupille" }
+    ]
+  }
+}

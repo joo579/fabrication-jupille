@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fabrication · Jupille</title>
+<link rel="icon" href="emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141414; --bg2:#1c1c1c; --line:#3a3a3a;
+  --txt:#ececec; --mute:#9a9a9a;
+  --orange:#f57c26; --orange2:#ff9440;
+  --gold:#c9932e; --gold2:#e5b552;
+  --paper:#f3ebe6;
+  --side:270px; --rail:142px; --top:50px;
+  --sans:"Nunito Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.app{display:grid;grid-template-columns:var(--side) 1fr var(--rail);grid-template-rows:var(--top) 1fr;height:100vh;height:100dvh;
+  background:radial-gradient(120% 80% at 0% 0%,#232323 0%,#151515 55%,#101010 100%)}
+
+/* ---------- Sidebar ---------- */
+.side{grid-row:1/3;grid-column:1;position:relative;display:flex;flex-direction:column;overflow:hidden;z-index:2}
+.brand{padding:14px 0 0 36px;height:88px}
+.brand .wm{font-family:var(--sans);font-weight:600;font-size:34px;letter-spacing:-1.5px;line-height:1;
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#9c6d1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .logo{display:block;width:178px;height:auto}
+.brand .emb{display:none;width:40px;height:40px;margin:0 auto}
+.brand .sub{margin-top:12px;font-size:13px;letter-spacing:3.2px;color:#d8d8d8;font-weight:400}
+nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-right:0}
+.nav{display:flex;align-items:center;gap:24px;height:44px;padding:0 0 0 36px;margin-left:14px;font-size:18px;letter-spacing:-.3px;color:#e9e9e9;text-align:left;border-radius:2px 0 0 2px;transition:background .2s,color .2s;position:relative}
+.nav{margin-left:0;padding-left:36px}
+.nav:hover{background:rgba(255,255,255,.05)}
+.nav.on{background:linear-gradient(90deg,var(--orange),var(--orange2));color:#fff;height:47px;margin:2px 0 2px 14px;padding-left:22px;box-shadow:0 4px 18px rgba(245,124,38,.35)}
+.sep{height:1px;background:#5a5a5a;margin:30px 28px 0 28px}
+.shtitle{margin:30px 0 14px 37px;font-size:11px;letter-spacing:3.4px;color:#cfcfcf}
+.short{display:flex;align-items:center;gap:26px;height:34px;padding-left:36px;font-size:15px;letter-spacing:-.4px;color:#e2e2e2;text-align:left;transition:color .2s}
+.short svg.i{width:22px;height:22px}
+.short:hover{color:var(--orange2)}
+.plant{position:absolute;left:0;right:0;bottom:0;height:380px;pointer-events:none;z-index:-1;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 38%);mask-image:linear-gradient(to bottom,transparent 0%,#000 38%)}
+.plant svg{width:100%;height:100%;display:block}
+
+/* ---------- Top bar ---------- */
+.top{grid-column:2/4;grid-row:1;display:flex;align-items:center;justify-content:flex-end;padding-right:24px;gap:0}
+.help{width:44px;height:44px;display:grid;place-items:center;color:#ddd;border-radius:50%}
+.help:hover{color:#fff;background:rgba(255,255,255,.06)}
+.vsep{width:1px;height:30px;background:#444;margin:0 30px 0 20px}
+.user{display:flex;align-items:center;gap:12px;padding:4px 6px 4px 0;border-radius:24px;position:relative}
+.user:hover{background:rgba(255,255,255,.05)}
+.avatar{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#9a9a9a,#4a4a4a 70%);display:grid;place-items:center;font-weight:600;font-size:15px;color:#fff;letter-spacing:.5px}
+.user .nm{font-size:17px;letter-spacing:-.4px}
+.user svg.i{width:18px;height:18px}
+
+/* ---------- Content (paper) ---------- */
+.content{grid-column:2;grid-row:2;position:relative;background:var(--paper);overflow:auto;
+  box-shadow:0 0 0 1px rgba(0,0,0,.4),0 10px 40px rgba(0,0,0,.45)}
+.content::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.page{position:relative;padding:40px 48px;min-height:100%;color:#2b2622;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page h1{font-family:var(--serif);font-weight:400;font-size:38px;letter-spacing:-.5px;color:#1e1a17}
+.page .kick{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:6px;font-weight:600}
+.page .rule{width:56px;height:3px;background:var(--orange);border-radius:2px;margin:16px 0 0}
+.empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.empty div{text-align:center;color:#a89c94}
+.empty svg.i{width:46px;height:46px;stroke-width:1;margin-bottom:12px;opacity:.7}
+.empty p{font-size:14px;letter-spacing:.3px}
+
+/* ---------- Right rail ---------- */
+.rail{grid-column:3;grid-row:2;display:flex;flex-direction:column;align-items:center;padding-top:24px}
+.date{text-align:center;padding-right:10px}
+.date .d{font-size:13px;letter-spacing:3px;color:#ddd}
+.date .n{font-family:var(--serif);font-size:74px;line-height:.95;letter-spacing:-2px;color:#f4f4f4;margin:2px 0 4px}
+.date .m{font-size:13px;letter-spacing:3px;color:#ddd}
+.prog{width:104px;height:2px;background:#3a3a3a;margin:20px 0 22px 0;position:relative;align-self:center}
+.prog i{position:absolute;left:0;top:-1px;height:4px;border-radius:2px;background:var(--orange)}
+.rbtn{width:48px;height:42px;display:grid;place-items:center;color:#e8e8e8;position:relative;border-radius:10px;margin-right:12px}
+.rbtn:hover,.rbtn.on{background:rgba(255,255,255,.07);color:#fff}
+.badge{position:absolute;top:-4px;right:0;min-width:20px;height:20px;border-radius:10px;background:var(--orange);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 0 2px #1a1a1a}
+.rsep{width:104px;height:1px;background:#4a4a4a;margin-top:18px}
+
+/* ---------- Popovers ---------- */
+.pop{position:fixed;z-index:50;width:320px;background:#1f1f1f;border:1px solid #3a3a3a;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:.18s}
+.pop.show{opacity:1;transform:none;pointer-events:auto}
+.pop h3{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:#bbb;padding:14px 16px 10px;border-bottom:1px solid #333;font-weight:600;display:flex;justify-content:space-between}
+.pop h3 button{font-size:11px;letter-spacing:1px;color:var(--orange2);text-transform:none}
+.item{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid #2a2a2a;font-size:14px;line-height:1.35}
+.item:last-child{border-bottom:0}
+.item .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);margin-top:6px;flex:none}
+.item.read .dot{background:#444}
+.item small{display:block;color:#888;font-size:12px;margin-top:2px}
+.menu a{display:flex;align-items:center;gap:12px;padding:11px 16px;font-size:14px;color:#ddd;cursor:pointer;text-decoration:none}
+.menu a:hover{background:#2a2a2a;color:#fff}
+.menu svg.i{width:18px;height:18px}
+.cal{padding:12px 16px 16px}
+.cal .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:15px;text-transform:capitalize}
+.cal .hd button{width:28px;height:28px;border-radius:6px;color:#bbb}
+.cal .hd button:hover{background:#2c2c2c}
+.cal table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}
+.cal th{color:#777;font-weight:400;padding:4px 0;font-size:11px}
+.cal td{padding:6px 0;border-radius:6px;color:#ddd}
+.cal td.o{color:#555}
+.cal td.t{background:var(--orange);color:#fff;font-weight:600}
+.empty-pop{padding:26px 16px;text-align:center;color:#888;font-size:14px}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#222;border:1px solid #3a3a3a;border-left:3px solid var(--orange);color:#eee;padding:12px 18px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Responsive (petits écrans / iPhone paysage) ---------- */
+@media (max-width:1100px), (max-height:620px){
+  :root{--side:76px;--rail:84px;--top:46px}
+  .brand{padding:10px 0 0;height:64px;text-align:center}
+  .brand .logo{display:none}
+  .brand .emb{display:block}
+.brand .sub{display:none}
+  .nav{padding-left:0;justify-content:center;font-size:0;gap:0;height:42px}
+  .nav.on{margin:2px 8px;padding-left:0;border-radius:8px}
+  .nav span,.short span,.shtitle{display:none}
+  .short{padding-left:0;justify-content:center;gap:0;height:38px}
+  .sep{margin:14px 16px 0}
+  .shtitle+*{margin-top:10px}
+  .plant{height:200px}
+  .date .n{font-size:44px}
+  .date .d,.date .m{font-size:10px;letter-spacing:2px}
+  .date{padding-right:0}
+  .prog,.rsep{width:56px}
+  .rbtn{margin-right:0}
+  .user .nm{display:none}
+  .vsep{margin:0 14px}
+  .page{padding:24px 28px}
+  .page h1{font-size:28px}
+  [data-tip]:hover::after{content:attr(data-tip);position:fixed;margin-left:60px;background:#222;border:1px solid #3a3a3a;color:#eee;font-size:13px;padding:6px 10px;border-radius:6px;white-space:nowrap;z-index:70;letter-spacing:0}
+}
+@media (max-height:620px){ .shtitle,.short,.sep{display:none} .plant{display:none} }
+
+@media print{
+  body{overflow:visible;background:#fff}
+  .side,.top,.rail{display:none}
+  .app{display:block}
+  .content{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== Barre latérale ===== -->
+  <aside class="side">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="AB InBev"><img class="emb" src="emblem.png" alt="AB InBev">
+      <div class="sub">Fabrication - Jupille</div>
+    </div>
+
+    <nav class="main" id="nav"></nav>
+
+    <div class="sep"></div>
+    <div class="shtitle">RACCOURCIS</div>
+    <div id="shorts"></div>
+
+    <!-- Illustration brasserie -->
+    <div class="plant" aria-hidden="true">
+      <svg viewBox="0 0 270 380" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="steel" x1="0" x2="1">
+            <stop offset="0" stop-color="#2b2b2b"/><stop offset=".18" stop-color="#8d8d8d"/>
+            <stop offset=".32" stop-color="#d9d9d9"/><stop offset=".45" stop-color="#7a7a7a"/>
+            <stop offset=".7" stop-color="#3d3d3d"/><stop offset=".88" stop-color="#9b9b9b"/><stop offset="1" stop-color="#2a2a2a"/>
+          </linearGradient>
+          <linearGradient id="pipe" x1="0" x2="1">
+            <stop offset="0" stop-color="#3a3a3a"/><stop offset=".45" stop-color="#cfcfcf"/><stop offset="1" stop-color="#3a3a3a"/>
+          </linearGradient>
+          <radialGradient id="dome" cx=".4" cy=".9" r=".9">
+            <stop offset="0" stop-color="#e2e2e2"/><stop offset=".5" stop-color="#7c7c7c"/><stop offset="1" stop-color="#2c2c2c"/>
+          </radialGradient>
+          <radialGradient id="glow" cx=".3" cy=".3" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="270" height="380" fill="#1a1a1a"/>
+        <rect width="270" height="380" fill="url(#glow)"/>
+        <!-- fenêtres -->
+        <g stroke="#5a5a5a" stroke-width="1.2" fill="#262626">
+          <rect x="2" y="150" width="34" height="80"/>
+          <path d="M2 170h34M2 190h34M2 210h34M19 150v80"/>
+        </g>
+        <!-- passerelles et garde-corps -->
+        <g stroke="#7a7a7a" stroke-width="1.6" fill="none">
+          <path d="M90 120h180M90 150h180M120 120v260M170 120v260M215 120v260M255 120v260"/>
+          <path d="M120 135h135M100 200h170M100 214h170M100 228h170"/>
+          <path d="M150 60v320M195 70v310M235 80v300"/>
+        </g>
+        <!-- tuyauteries -->
+        <rect x="70" y="30" width="16" height="360" fill="url(#pipe)"/>
+        <rect x="100" y="70" width="8" height="320" fill="url(#pipe)"/>
+        <rect x="240" y="100" width="9" height="290" fill="url(#pipe)"/>
+        <path d="M108 160h60a8 8 0 0 1 8 8v220" stroke="#b5b5b5" stroke-width="5" fill="none"/>
+        <path d="M249 250h-30v140" stroke="#9a9a9a" stroke-width="4" fill="none"/>
+        <!-- cuve -->
+        <g>
+          <rect x="0" y="262" width="210" height="130" fill="url(#steel)"/>
+          <path d="M0 262 Q105 196 210 262 Z" fill="url(#dome)"/>
+          <ellipse cx="150" cy="240" rx="34" ry="10" fill="#4a4a4a" stroke="#cfcfcf" stroke-width="2"/>
+          <ellipse cx="150" cy="236" rx="30" ry="8" fill="#9c9c9c"/>
+          <rect x="40" y="215" width="14" height="40" fill="url(#pipe)"/>
+          <g stroke="#bdbdbd" stroke-width="1.2" opacity=".55">
+            <path d="M0 290h210M0 330h210M0 365h210"/>
+          </g>
+          <circle cx="132" cy="315" r="10" fill="#3a3a3a" stroke="#d0d0d0" stroke-width="2"/>
+          <path d="M142 315h40" stroke="#cfcfcf" stroke-width="5"/>
+        </g>
+      </svg>
+    </div>
+  </aside>
+
+  <!-- ===== Barre du haut ===== -->
+  <header class="top">
+    <button class="help" id="btnHelp" title="Aide">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><circle cx="12" cy="17.6" r=".4" fill="currentColor"/></svg>
+    </button>
+    <div class="vsep"></div>
+    <button class="user" id="btnUser">
+      <span class="avatar" id="avatar">JM</span>
+      <span class="nm" id="userName">Jordan Martin</span>
+      <svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </header>
+
+  <!-- ===== Zone de contenu ===== -->
+  <main class="content" id="content"></main>
+
+  <!-- ===== Colonne de droite ===== -->
+  <aside class="rail">
+    <div class="date">
+      <div class="d" id="dDay">LUN.</div>
+      <div class="n" id="dNum">07</div>
+      <div class="m" id="dMon">DÉC.</div>
+    </div>
+    <div class="prog" title="Progression de la journée"><i id="dayProg"></i></div>
+    <button class="rbtn" data-pop="notif" title="Notifications">
+      <svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+      <span class="badge" id="badge">3</span>
+    </button>
+    <button class="rbtn" data-pop="mail" title="Messages" style="margin-top:6px">
+      <svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+    </button>
+    <button class="rbtn" data-pop="cal" title="Calendrier">
+      <svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h2"/></svg>
+    </button>
+    <button class="rbtn" data-pop="tasks" title="Tâches">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.2 2.8 2.8L16.2 9.6"/></svg>
+    </button>
+    <div class="rsep"></div>
+  </aside>
+</div>
+
+<div class="pop" id="pop"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Icônes ---------- */
+const I = {
+  grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/>',
+  tank:'<ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 10c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5M4.5 14.5c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/>',
+  flask:'<path d="M9 3h6M10 3v6.5L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9.5V3"/><path d="M7.5 15h9"/>',
+  drop:'<path d="M12 3s-6.5 7.2-6.5 11.5a6.5 6.5 0 0 0 13 0C18.5 10.2 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+  warn:'<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".4" fill="currentColor"/>',
+  swap:'<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',
+  archive:'<rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 9h17M9.5 13h5"/>',
+  star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  plusbox:'<rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M12 8v8M8 12h8"/>',
+  clean:'<path d="M14 3.5H6A1.5 1.5 0 0 0 4.5 5v14A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M9 16l8.5-8.5M14 3.5h5.5V9"/><path d="M8 13v3h3"/>',
+  print:'<path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="1.5"/><path d="M7 13h10v7.5H7z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
+};
+const svg = k => `<svg class="i" viewBox="0 0 24 24">${I[k]}</svg>`;
+
+/* ---------- Sections ---------- */
+const SECTIONS = [
+  {id:'journal',   label:'Journal de brassage', icon:'grid'},
+  {id:'brassins',  label:'Suivi des brassins',  icon:'tank'},
+  {id:'controles', label:'Contrôles',           icon:'flask'},
+  {id:'filtration',label:'Filtration',          icon:'drop'},
+  {id:'incidents', label:'Incidents',           icon:'warn'},
+  {id:'passation', label:'Passation',           icon:'swap'},
+  {id:'historique',label:'Historique',          icon:'archive'}
+];
+const SHORTS = [
+  {label:'Nouveau relevé',      icon:'star',    act:()=>{go('controles');toast('Nouveau relevé — formulaire à construire')}},
+  {label:'Déclarer un incident',icon:'plusbox', act:()=>{go('incidents');toast('Déclaration d’incident — formulaire à construire')}},
+  {label:'Lancer un nettoyage', icon:'clean',   act:()=>toast('Lancement d’un nettoyage — à construire')},
+  {label:'Exporter le journal', icon:'print',   act:()=>window.print()}
+];
+
+const store = {
+  get(k,d){try{const v=localStorage.getItem('fj_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('fj_'+k,JSON.stringify(v))}catch(e){}}
+};
+
+let current = store.get('section','filtration');
+
+function renderNav(){
+  document.getElementById('nav').innerHTML = SECTIONS.map(s=>
+    `<button class="nav${s.id===current?' on':''}" data-id="${s.id}" data-tip="${s.label}">${svg(s.icon)}<span>${s.label}</span></button>`
+  ).join('');
+  document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>go(b.dataset.id));
+}
+function renderShorts(){
+  const box=document.getElementById('shorts');
+  box.innerHTML = SHORTS.map((s,i)=>`<button class="short" data-i="${i}" data-tip="${s.label}">${svg(s.icon)}<span>${s.label}</span></button>`).join('');
+  box.querySelectorAll('.short').forEach(b=>b.onclick=()=>SHORTS[b.dataset.i].act());
+}
+function renderPage(){
+  const s = SECTIONS.find(x=>x.id===current) || SECTIONS[3];
+  document.getElementById('content').innerHTML = `
+    <section class="page">
+      <div class="kick">Fabrication · Jupille</div>
+      <h1>${s.label}</h1>
+      <div class="rule"></div>
+    </section>
+    <div class="empty"><div>${svg(s.icon)}<p>Cette section est prête à recevoir son contenu.</p></div></div>`;
+  document.title = s.label + ' · Fabrication Jupille';
+}
+function go(id){ current=id; store.set('section',id); renderNav(); renderPage(); closePop(); }
+
+/* ---------- Date du jour ---------- */
+function renderDate(){
+  const d=new Date();
+  const jours=['DIM.','LUN.','MAR.','MER.','JEU.','VEN.','SAM.'];
+  const mois=['JANV.','FÉVR.','MARS','AVR.','MAI','JUIN','JUIL.','AOÛT','SEPT.','OCT.','NOV.','DÉC.'];
+  dDay.textContent=jours[d.getDay()];
+  dNum.textContent=String(d.getDate()).padStart(2,'0');
+  dMon.textContent=mois[d.getMonth()];
+  const p=(d.getHours()*60+d.getMinutes())/1440;
+  dayProg.style.width=Math.round(p*104*(innerWidth<=1100||innerHeight<=620?56/104:1))+'px';
+}
+
+/* ---------- Notifications (exemples à remplacer) ---------- */
+let notifs = store.get('notifs',[
+  {t:'Cycle de filtration JF1 à valider', s:'Il y a 12 min', r:false},
+  {t:'Contrôle labo en attente', s:'Il y a 45 min', r:false},
+  {t:'Passation de l’équipe précédente disponible', s:'Ce matin', r:false}
+]);
+function updateBadge(){
+  const n=notifs.filter(x=>!x.r).length;
+  badge.textContent=n; badge.style.display=n?'grid':'none';
+}
+
+/* ---------- Popovers ---------- */
+const pop=document.getElementById('pop');
+let popFor=null, calOffset=0;
+function closePop(){pop.classList.remove('show');popFor=null;document.querySelectorAll('.rbtn').forEach(b=>b.classList.remove('on'))}
+function openPop(kind,anchor){
+  if(popFor===kind){closePop();return}
+  popFor=kind;
+  document.querySelectorAll('.rbtn').forEach(b=>b.classList.toggle('on',b===anchor));
+  pop.innerHTML=popHTML(kind); bindPop(kind);
+  const r=anchor.getBoundingClientRect();
+  const w=320;
+  if(kind==='user'){ pop.style.top=(r.bottom+8)+'px'; pop.style.left=Math.max(8,r.right-w)+'px'; }
+  else if(kind==='help'){ pop.style.top=(r.bottom+8)+'px'; pop.style.left=Math.max(8,r.right-w)+'px'; }
+  else { pop.style.top=Math.min(r.top,innerHeight-380)+'px'; pop.style.left=(r.left-w-12)+'px'; }
+  requestAnimationFrame(()=>pop.classList.add('show'));
+}
+function popHTML(k){
+  if(k==='notif') return `<h3>Notifications <button id="allRead">Tout marquer lu</button></h3>`+
+    notifs.map((n,i)=>`<div class="item${n.r?' read':''}" data-i="${i}" style="cursor:pointer"><span class="dot"></span><div>${n.t}<small>${n.s}</small></div></div>`).join('');
+  if(k==='mail') return `<h3>Messages</h3><div class="empty-pop">Aucun nouveau message</div>`;
+  if(k==='tasks') return `<h3>Tâches du jour</h3><div class="empty-pop">Aucune tâche pour l’instant</div>`;
+  if(k==='cal') return `<h3>Calendrier</h3>${calHTML()}`;
+  if(k==='user') return `<div class="menu" style="padding:6px 0">
+      <a data-a="profil">${svg('user')}Mon profil</a>
+      <a data-a="params">${svg('gear')}Paramètres</a>
+      <a data-a="out">${svg('logout')}Se déconnecter</a></div>`;
+  if(k==='help') return `<h3>Aide</h3><div style="padding:14px 16px;font-size:14px;line-height:1.55;color:#ccc">
+      Choisis une section dans le menu de gauche.<br>Les raccourcis lancent les actions les plus fréquentes.<br>
+      À droite : date du jour, notifications, messages, calendrier et tâches.</div>`;
+}
+function calHTML(){
+  const now=new Date(); const d=new Date(now.getFullYear(),now.getMonth()+calOffset,1);
+  const title=d.toLocaleDateString('fr-BE',{month:'long',year:'numeric'});
+  const start=(d.getDay()+6)%7; const days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+  const prev=new Date(d.getFullYear(),d.getMonth(),0).getDate();
+  let cells=[];
+  for(let i=start-1;i>=0;i--) cells.push(`<td class="o">${prev-i}</td>`);
+  for(let i=1;i<=days;i++){const t=calOffset===0&&i===now.getDate();cells.push(`<td class="${t?'t':''}">${i}</td>`)}
+  let n=1; while(cells.length%7) cells.push(`<td class="o">${n++}</td>`);
+  let rows=''; for(let i=0;i<cells.length;i+=7) rows+='<tr>'+cells.slice(i,i+7).join('')+'</tr>';
+  return `<div class="cal"><div class="hd"><button id="cp">‹</button><span>${title}</span><button id="cn">›</button></div>
+    <table><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th><th>D</th></tr>${rows}</table></div>`;
+}
+function bindPop(k){
+  if(k==='notif'){
+    pop.querySelector('#allRead').onclick=()=>{notifs.forEach(n=>n.r=true);save();};
+    pop.querySelectorAll('.item').forEach(el=>el.onclick=()=>{notifs[el.dataset.i].r=true;save();});
+    function save(){store.set('notifs',notifs);updateBadge();pop.innerHTML=popHTML('notif');bindPop('notif')}
+  }
+  if(k==='cal'){
+    pop.querySelector('#cp').onclick=()=>{calOffset--;pop.innerHTML=popHTML('cal');bindPop('cal')};
+    pop.querySelector('#cn').onclick=()=>{calOffset++;pop.innerHTML=popHTML('cal');bindPop('cal')};
+  }
+  if(k==='user'){
+    pop.querySelectorAll('a').forEach(a=>a.onclick=()=>{
+      if(a.dataset.a==='profil'){
+        const nom=prompt('Ton nom affiché :',userName.textContent);
+        if(nom&&nom.trim()){store.set('user',nom.trim());setUser();}
+      } else toast(a.dataset.a==='params'?'Paramètres — à construire':'Déconnexion — à construire');
+      closePop();
+    });
+  }
+}
+function setUser(){
+  const n=store.get('user','Jordan Martin');
+  userName.textContent=n;
+  avatar.textContent=n.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();
+}
+
+document.querySelectorAll('.rbtn').forEach(b=>b.onclick=e=>{e.stopPropagation();openPop(b.dataset.pop,b)});
+btnUser.onclick=e=>{e.stopPropagation();openPop('user',btnUser)};
+btnHelp.onclick=e=>{e.stopPropagation();openPop('help',btnHelp)};
+pop.onclick=e=>e.stopPropagation();
+document.addEventListener('click',closePop);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+addEventListener('resize',()=>{closePop();renderDate()});
+
+/* ---------- Toast ---------- */
+let tt;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* ---------- Init ---------- */
+renderNav(); renderShorts(); renderPage(); renderDate(); updateBadge(); setUser();
+setInterval(renderDate,60000);
+</script>
+</body>
+</html>
