@@ -116,6 +116,18 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
 .cal td.t{background:var(--orange);color:#fff;font-weight:600}
 .empty-pop{padding:26px 16px;text-align:center;color:#888;font-size:14px}
 
+.shift{padding:16px 18px 14px}
+.sh-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sh-top b{font-size:15px;font-weight:600}
+.sh-top small{display:block;color:#8d8d8d;font-size:12px}
+.sh-lbl{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#9a9a9a}
+.sh-cd{font-family:var(--serif);font-size:34px;color:#fff;margin:4px 0 10px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.sh-cd em{font-style:normal;font-family:var(--sans);font-size:14px;color:#8d8d8d;margin-left:2px}
+.sh-bar{height:5px;border-radius:3px;background:#333;overflow:hidden}
+.sh-bar i{display:block;height:100%;border-radius:3px;transition:width .9s linear}
+.sh-next{margin-top:12px;font-size:13px;color:#bbb;display:flex;align-items:center;gap:6px}
+.sh-next b{color:#fff;font-weight:600}
+.dotc{width:9px;height:9px;border-radius:50%;display:inline-block}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#222;border:1px solid #3a3a3a;border-left:3px solid var(--orange);color:#eee;padding:12px 18px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -317,11 +329,11 @@ function popHTML(k){
   if(k==='mail') return `<h3>Messages</h3><div class="empty-pop">Aucun nouveau message</div>`;
   if(k==='tasks') return `<h3>Tâches du jour</h3><div class="empty-pop">Aucune tâche pour l’instant</div>`;
   if(k==='cal') return `<h3>Calendrier</h3>${calHTML()}`;
-  if(k==='user') return `<div class="menu" style="padding:6px 0">
+  if(k==='user') return shiftPanel()+`<div class="menu" style="padding:6px 0;border-top:1px solid #333">
       <a data-a="params">${svg('gear')}Paramètres</a>
       <a data-a="out">${svg('logout')}Se déconnecter</a></div>`;
   if(k==='help') return `<h3>Aide</h3><div style="padding:14px 16px;font-size:14px;line-height:1.55;color:#ccc">
-      Choisis une section dans le menu de gauche.<br>Les raccourcis lancent les actions les plus fréquentes.<br>
+      Choisis une section dans le menu de gauche.<br>Clique sur le poste en haut à droite pour voir le temps restant avant le changement de poste.<br>
       À droite : date du jour, notifications, messages, calendrier et tâches.</div>`;
 }
 function calHTML(){
@@ -348,21 +360,56 @@ function bindPop(k){
     pop.querySelector('#cn').onclick=()=>{calOffset++;pop.innerHTML=popHTML('cal');bindPop('cal')};
   }
   if(k==='user'){
+    if(!shTimer) shTimer=setInterval(tickShift,1000);
     pop.querySelectorAll('a').forEach(a=>a.onclick=()=>{
       toast(a.dataset.a==='params'?'Paramètres — à construire':'Déconnexion — à construire');
       closePop();
     });
   }
 }
+const SHIFTS={am:{c:'am',t:'AM',n:'Matin',r:'6h00 – 14h00',col:'#f2b705'},
+  pm:{c:'pm',t:'PM',n:'Après-midi',r:'14h00 – 22h00',col:'#22a55a'},
+  n:{c:'n',t:'N',n:'Nuit',r:'22h00 – 06h00',col:'#7440e0'}};
+// Poste en cours : Matin 6h-14h (AM), Après-midi 14h-22h (PM), Nuit 22h-6h (N)
+function shiftInfo(now=new Date()){
+  const h=now.getHours();
+  const key = h>=6&&h<14 ? 'am' : h>=14&&h<22 ? 'pm' : 'n';
+  const end=new Date(now); end.setMinutes(0,0,0);
+  const endH = key==='am'?14 : key==='pm'?22 : 6;
+  end.setHours(endH);
+  if(end<=now) end.setDate(end.getDate()+1);
+  const left=end-now, total=8*3600e3;
+  const next = key==='am'?'pm' : key==='pm'?'n' : 'am';
+  return {...SHIFTS[key], left, pct:Math.min(100,Math.max(0,(1-left/total)*100)), next:SHIFTS[next], endH};
+}
+function fmtLeft(ms){
+  const t=Math.max(0,Math.floor(ms/1000)), h=Math.floor(t/3600), m=Math.floor(t%3600/60), sec=t%60;
+  return `${h}<em>h</em> ${String(m).padStart(2,'0')}<em>min</em> ${String(sec).padStart(2,'0')}<em>s</em>`;
+}
 function setUser(){
-  // Poste en cours : Matin 6h-14h (AM), Après-midi 14h-22h (PM), Nuit 22h-6h (N)
-  const h=new Date().getHours();
-  const p = h>=6&&h<14 ? {c:'am',t:'AM',n:'Matin',r:'6h00 – 14h00'}
-          : h>=14&&h<22 ? {c:'pm',t:'PM',n:'Après-midi',r:'14h00 – 22h00'}
-          : {c:'n',t:'N',n:'Nuit',r:'22h00 – 06h00'};
+  const p=shiftInfo();
   avatar.className='avatar '+p.c; avatar.textContent=p.t;
   userName.innerHTML=p.n+'<small>'+p.r+'</small>';
   btnUser.title='Poste en cours : '+p.n+' ('+p.r+')';
+}
+function shiftPanel(){
+  const p=shiftInfo();
+  return `<div class="shift">
+      <div class="sh-top"><span class="avatar ${p.c}" style="width:30px;height:30px;font-size:12px">${p.t}</span>
+        <div><b>${p.n}</b><small>${p.r}</small></div></div>
+      <div class="sh-lbl">Changement de poste dans</div>
+      <div class="sh-cd" id="shCd">${fmtLeft(p.left)}</div>
+      <div class="sh-bar"><i id="shBar" style="width:${p.pct}%;background:${p.col}"></i></div>
+      <div class="sh-next">Prochain poste : <span class="dotc" style="background:${p.next.col}"></span><b>${p.next.n}</b> à ${String(p.endH).padStart(2,'0')}h00</div>
+    </div>`;
+}
+let shTimer=null;
+function tickShift(){
+  if(popFor!=='user'){clearInterval(shTimer);shTimer=null;return}
+  const p=shiftInfo(), cd=document.getElementById('shCd');
+  if(!cd) return;
+  if(p.left>8*3600e3-1500){ pop.innerHTML=popHTML('user'); bindPop('user'); setUser(); return; } // le poste vient de changer
+  cd.innerHTML=fmtLeft(p.left); document.getElementById('shBar').style.width=p.pct+'%';
 }
 
 document.querySelectorAll('.rbtn').forEach(b=>b.onclick=e=>{e.stopPropagation();openPop(b.dataset.pop,b)});

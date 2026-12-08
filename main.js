@@ -35,21 +35,48 @@ if (!app.requestSingleInstanceLock()) {
     createWindow();
 
     // Mises à jour automatiques depuis GitHub (uniquement dans la version installée)
+    // Vérifie au démarrage, toutes les 5 minutes et quand la fenêtre reprend le focus.
     if (app.isPackaged) {
       autoUpdater.autoDownload = true;
-      autoUpdater.on('update-downloaded', (info) => {
+      autoUpdater.autoInstallOnAppQuit = true;
+      let dialogOpen = false;
+      let readyVersion = null;
+      let lastCheck = 0;
+
+      const check = () => {
+        if (readyVersion) return;               // déjà téléchargée, on attend le redémarrage
+        lastCheck = Date.now();
+        autoUpdater.checkForUpdates().catch(() => {});
+      };
+
+      const askRestart = () => {
+        if (dialogOpen || !readyVersion || !win) return;
+        dialogOpen = true;
         dialog.showMessageBox(win, {
           type: 'info',
           buttons: ['Redémarrer maintenant', 'Plus tard'],
           defaultId: 0,
+          cancelId: 1,
+          noLink: true,
           title: 'Mise à jour disponible',
-          message: `La version ${info.version} de Fabrication Jupille est prête.`,
-          detail: 'Redémarre le logiciel pour l’installer (sinon elle s’installera à la prochaine fermeture).'
-        }).then(r => { if (r.response === 0) autoUpdater.quitAndInstall(); });
-      });
+          message: `La version ${readyVersion} de Fabrication Jupille est prête.`,
+          detail: 'Clique sur « Redémarrer maintenant » : le logiciel se relance tout seul avec la nouvelle version.'
+        }).then(r => {
+          dialogOpen = false;
+          if (r.response === 0) {
+            setImmediate(() => autoUpdater.quitAndInstall(true, true)); // installation silencieuse + relance automatique
+          } else {
+            setTimeout(askRestart, 30 * 60 * 1000); // on redemande dans 30 minutes
+          }
+        });
+      };
+
+      autoUpdater.on('update-downloaded', (info) => { readyVersion = info.version; askRestart(); });
       autoUpdater.on('error', () => { /* pas de réseau : on ignore, le logiciel fonctionne normalement */ });
-      autoUpdater.checkForUpdates().catch(() => {});
-      setInterval(() => autoUpdater.checkForUpdates().catch(() => {}), 4 * 60 * 60 * 1000);
+
+      check();
+      setInterval(check, 5 * 60 * 1000);
+      win.on('focus', () => { if (Date.now() - lastCheck > 60 * 1000) check(); });
     }
   });
 
