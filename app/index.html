@@ -134,8 +134,8 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
 .dotc{width:9px;height:9px;border-radius:50%;display:inline-block}
 .ptag{display:inline-block;margin-left:10px;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.5px;padding:2px 8px;border-radius:10px;background:var(--pc);color:#fff;vertical-align:2px}
 .nav.on .ptag{background:rgba(255,255,255,.25)}
-.lead{margin-top:24px;font-size:20px;font-weight:600;color:#2b2622}
-.postes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:22px;max-width:1150px}
+.lead{margin-top:24px;font-size:20px;font-weight:600;color:#2b2622;text-align:center}
+.postes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:22px auto 0;max-width:1150px}
 .pcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:0 0 22px;min-height:280px;border-radius:16px;
   background:#fff;border:2px solid #d9ccc2;box-shadow:0 10px 28px rgba(40,25,15,.14);
   color:#1a1512;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;animation:fade .4s ease both;font-family:"Segoe UI",var(--sans)}
@@ -337,12 +337,11 @@ function renderPostes(){
       <div class="rule"></div>
       <p class="lead">Sur quel poste travailles-tu ?</p>
       <div class="postes">${POSTES.map((p,i)=>`
-        <button class="pcard${p.id===poste?' sel':''}" data-id="${p.id}" style="--pc:${p.col};animation-delay:${i*60}ms">
+        <button class="pcard" data-id="${p.id}" style="--pc:${p.col};animation-delay:${i*60}ms">
           <span class="phead"><span class="pico">${svg(p.icon)}</span></span>
-          ${p.id===poste?'<span class="pnow">Poste actuel</span>':''}
           <span class="pname">${p.n}</span>
           <span class="psub">${p.sub}</span>
-          <span class="pgo">${p.id===poste?'Continuer':'Choisir'} <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="pgo">Choisir <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </button>`).join('')}
       </div>
     </section>`;
