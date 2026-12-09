@@ -71,6 +71,8 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
 .page{position:relative;padding:40px 48px;min-height:100%;color:#2b2622;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .page h1{font-family:var(--serif);font-weight:400;font-size:38px;letter-spacing:-.5px;color:#1e1a17}
+.postes-page .kick{font-size:13px}
+.postes-page h1{font-size:44px;color:#1a1512}
 .page .kick{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:6px;font-weight:600}
 .page .rule{width:56px;height:3px;background:var(--orange);border-radius:2px;margin:16px 0 0}
 .empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
@@ -132,23 +134,42 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
 .dotc{width:9px;height:9px;border-radius:50%;display:inline-block}
 .ptag{display:inline-block;margin-left:10px;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.5px;padding:2px 8px;border-radius:10px;background:var(--pc);color:#fff;vertical-align:2px}
 .nav.on .ptag{background:rgba(255,255,255,.25)}
-.lead{margin-top:26px;font-size:16px;color:#6b5f57}
-.postes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px;max-width:1100px}
-.pcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:26px 24px 22px;min-height:250px;border-radius:16px;
-  background:#fffaf6;border:1px solid #e6dad1;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 8px 24px rgba(60,40,25,.08);
-  color:#2b2622;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;animation:fade .4s ease both}
-.pcard::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--pc)}
-.pcard:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(60,40,25,.16);border-color:var(--pc)}
-.pcard.sel{border-color:var(--pc);box-shadow:0 0 0 2px var(--pc),0 12px 30px rgba(60,40,25,.14)}
-.pico{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;color:var(--pc);background:color-mix(in srgb,var(--pc) 13%,#fff)}
-.pico svg.i{width:32px;height:32px;stroke-width:1.5}
-.pname{margin-top:26px;font-family:var(--serif);font-size:30px;letter-spacing:-.5px;color:#1e1a17}
-.psub{margin-top:4px;font-size:13.5px;color:#8a7d74}
-.pgo{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.4px;color:var(--pc)}
-.pgo svg.i{width:18px;height:18px;transition:transform .2s}
+.lead{margin-top:24px;font-size:20px;font-weight:600;color:#2b2622}
+.postes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:22px;max-width:1150px}
+.pcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:0 0 22px;min-height:280px;border-radius:16px;
+  background:#fff;border:2px solid #d9ccc2;box-shadow:0 10px 28px rgba(40,25,15,.14);
+  color:#1a1512;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;animation:fade .4s ease both;font-family:"Segoe UI",var(--sans)}
+.pcard::before{display:none}
+.phead{align-self:stretch;height:96px;background:var(--pc);display:flex;align-items:center;padding:0 24px}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(40,25,15,.22);border-color:var(--pc)}
+.pcard.sel{border-color:var(--pc);box-shadow:0 0 0 3px var(--pc),0 14px 34px rgba(40,25,15,.2)}
+.pico{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.22)}
+.pico svg.i{width:34px;height:34px;stroke-width:2}
+.pname{margin:20px 24px 0;font-family:"Segoe UI",var(--sans);font-weight:700;font-size:30px;letter-spacing:-.3px;color:#1a1512;line-height:1.1}
+.psub{margin:6px 24px 0;font-size:16px;font-weight:500;color:#4a3f38}
+.pgo{white-space:nowrap;margin:auto 24px 0;padding:11px 18px;border-radius:10px;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#fff;background:var(--pc)}
+.pcard.sel .pgo{background:#1a1512}
+.pgo svg.i{width:20px;height:20px;stroke-width:2.2;transition:transform .2s}
 .pcard:hover .pgo svg.i{transform:translateX(4px)}
-@media (max-width:1250px){.postes{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}.pcard{min-height:200px}}
-@media (max-height:620px){.postes{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.pcard{min-height:0;padding:16px 14px}.pname{font-size:22px;margin-top:12px}.psub{display:none}.pico{width:44px;height:44px}.lead{margin-top:12px}}
+.pcard .pnow{position:absolute;top:14px;right:14px;background:#fff;color:#1a1512;font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px}
+@media (max-width:1700px){
+  .postes{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;gap:18px}
+  .pcard{min-height:0;display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto 1fr;padding:0}
+  .phead{grid-row:1/4;height:auto;justify-content:center;padding:0}
+  .pname{margin:18px 20px 0}
+  .psub{margin:4px 20px 0}
+  .pgo{justify-self:start;margin:16px 20px 18px}
+  .pcard .pnow{top:10px;right:10px;background:var(--pc);color:#fff}
+}
+@media (max-height:620px){
+  .postes{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:none}
+  .pcard{display:flex;min-height:0;padding:0 0 12px}
+  .phead{height:52px;padding:0 12px;justify-content:flex-start}
+  .pico{width:36px;height:36px}.pico svg.i{width:22px;height:22px}
+  .pname{font-size:18px;letter-spacing:-.4px;margin:10px 12px 0}.psub{display:none}
+  .pgo{margin:12px 12px 0;padding:7px 12px;font-size:14px}
+  .lead{margin-top:12px;font-size:17px}.pcard .pnow{top:8px;right:8px;background:#fff;color:#1a1512}
+}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#222;border:1px solid #3a3a3a;border-left:3px solid var(--orange);color:#eee;padding:12px 18px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -317,10 +338,11 @@ function renderPostes(){
       <p class="lead">Sur quel poste travailles-tu ?</p>
       <div class="postes">${POSTES.map((p,i)=>`
         <button class="pcard${p.id===poste?' sel':''}" data-id="${p.id}" style="--pc:${p.col};animation-delay:${i*60}ms">
-          <span class="pico">${svg(p.icon)}</span>
+          <span class="phead"><span class="pico">${svg(p.icon)}</span></span>
+          ${p.id===poste?'<span class="pnow">Poste actuel</span>':''}
           <span class="pname">${p.n}</span>
           <span class="psub">${p.sub}</span>
-          <span class="pgo">${p.id===poste?'Poste actuel':'Choisir'} <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="pgo">${p.id===poste?'Continuer':'Choisir'} <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </button>`).join('')}
       </div>
     </section>`;
