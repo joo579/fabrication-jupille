@@ -179,6 +179,135 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
   .pgo{margin:12px 12px 0;padding:7px 12px;font-size:14px}
   .lead{margin-top:12px;font-size:17px}.pcard .pnow{top:8px;right:8px;background:#fff;color:#1a1512}
 }
+.fcard{margin:34px auto 0;max-width:760px;background:#fff;border:2px solid #d9ccc2;border-radius:18px;box-shadow:0 10px 28px rgba(40,25,15,.12);padding:26px 30px 26px;font-family:"Segoe UI",var(--sans);color:#1a1512;animation:fade .35s ease}
+.fc-head{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid #eee3db;margin-bottom:22px}
+.fc-ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);flex:none}
+.fc-ico svg.i{width:30px;height:30px;stroke-width:1.8}
+.fc-ico.live{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}50%{box-shadow:0 0 0 10px transparent}}
+.fc-t{font-size:24px;font-weight:700}
+.fc-s{font-size:15px;color:#5a4e46;margin-top:2px}
+.fc-badge{margin-left:auto;background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent-txt);font-weight:700;font-size:13px;padding:6px 12px;border-radius:14px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld>span{font-size:14px;font-weight:700;color:#3b322c;letter-spacing:.2px}
+.fld input{font:inherit;font-size:20px;font-weight:600;color:#1a1512;height:52px;padding:0 14px;border:2px solid #d9ccc2;border-radius:10px;background:#fffdfb;outline:none;width:100%;transition:border-color .15s,box-shadow .15s}
+.fld input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.fld input.bad{border-color:#d93025;background:#fff5f4}
+.unit{position:relative}
+.unit em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;color:#8a7d74}
+.unit input{padding-right:40px}
+.ferr{min-height:20px;margin-top:14px;color:#d93025;font-weight:600;font-size:14px}
+.factions{display:flex;justify-content:flex-end;margin-top:6px}
+.btn-acc{display:flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:700;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .15s,filter .15s}
+.btn-acc:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn-acc svg.i{width:22px;height:22px;stroke-width:2}
+.btn-ghost{height:46px;padding:0 20px;border-radius:12px;border:2px solid #d9ccc2;font-size:15px;font-weight:700;color:#3b322c;margin-top:22px}
+.btn-ghost:hover{border-color:#d93025;color:#d93025}
+.fstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fstats div{background:#faf5f1;border-radius:12px;padding:14px 16px}
+.fstats span{display:block;font-size:12.5px;font-weight:700;color:#7a6d64;text-transform:uppercase;letter-spacing:.6px}
+.fstats b{display:block;margin-top:6px;font-size:20px}
+@media (max-width:1100px){.fstats{grid-template-columns:1fr 1fr}}
+@media (max-height:620px){.fcard{margin-top:12px;padding:16px 18px}.fc-head{padding-bottom:12px;margin-bottom:12px}.fgrid{gap:10px 14px}.fld input{height:42px;font-size:17px}}
+.cyc .cbar{display:flex;align-items:center;gap:22px;max-width:1000px;margin:0 auto;background:#fff;border:2px solid #d9ccc2;border-radius:16px;padding:12px 16px;font-family:"Segoe UI",var(--sans);color:#1a1512}
+.fc-ico.sm{width:42px;height:42px;border-radius:12px}.fc-ico.sm svg.i{width:24px;height:24px}
+.cb-t b{display:block;font-size:20px}.cb-t span{font-size:13.5px;color:#5a4e46}
+.cb-i span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#7a6d64}.cb-i b{font-size:17px}
+.cyc .cbar .btn-ghost{margin:0 0 0 auto}
+.btn-ghost.sm{height:40px;font-size:14px;padding:0 16px}
+.steps{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 0;font-family:"Segoe UI",var(--sans)}
+.step{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:20px;background:#fff;border:2px solid #d9ccc2;font-weight:700;color:#3b322c;font-size:15px}
+.step small{font-size:12px;color:#8a7d74}
+.step.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.step.on small{color:inherit;opacity:.8}
+.step.off{opacity:.5}
+.sline{width:40px;height:2px;background:#d9ccc2}
+.vcard{max-width:1000px;margin-top:18px}
+.vhead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid #eee3db;margin-bottom:18px;flex-wrap:wrap}
+.vt{font-size:26px;font-weight:700;display:flex;align-items:baseline;gap:10px}.vt small{font-size:14px;color:var(--accent-txt)}
+.htime{display:flex;align-items:center;gap:14px}
+.htime label{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#3b322c}
+.htime input{font:inherit;font-size:18px;font-weight:600;height:44px;padding:0 10px;border:2px solid #d9ccc2;border-radius:10px;background:#fffdfb;outline:none}
+.htime input:focus{border-color:var(--accent)}.htime input.bad{border-color:#d93025;background:#fff5f4}
+.htime .sep{width:1px;height:28px;background:#e0d4cb}
+.vtop{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:8px;height:52px;padding:0 14px;border:2px solid #d9ccc2;border-radius:10px;background:#fffdfb;font-size:19px;font-weight:700;color:#1a1512;width:100%;text-align:left}
+.pick:hover{border-color:var(--accent)}.pick em{font-style:normal;font-weight:500;color:#9a8d84;font-size:16px}
+.pick svg.i{width:18px;height:18px;color:#8a7d74}
+.pick.sm{height:44px;font-size:17px}
+.fld input:disabled{background:#f3ede8;color:#9a8d84}
+.sigs{display:flex;gap:8px;height:52px}
+.sig{flex:1;border:2px solid #d9ccc2;border-radius:10px;font-size:17px;font-weight:800;color:#8a7d74;background:#fffdfb}
+.sig.ok.on{background:#1e9e57;border-color:#1e9e57;color:#fff}.sig.nok.on{background:#d93025;border-color:#d93025;color:#fff}
+.vbar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#eee3db;margin:22px 0 8px}
+.vbar i{display:block;height:100%;transition:width .3s}
+#bE,.sw.eau{background:#5aa9e6}#b1,.sw.f1{background:var(--accent)}#b2,.sw.f2{background:#8a6bd1}
+.vtab{display:flex;flex-direction:column}
+.vr{display:grid;grid-template-columns:160px 1fr 170px 170px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #f1e8e1;font-size:17px}
+.vr.hd{font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#7a6d64;padding:6px 0}
+.vr .r{text-align:right}
+.pn{display:flex;align-items:center;gap:10px;font-weight:700}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+.mut{color:#7a6d64;font-size:15px}
+.vol{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-weight:800;font-size:19px}
+.robox{height:44px;display:flex;align-items:center;padding:0 14px;border-radius:10px;background:#f3ede8;font-weight:700;color:#5a4e46}
+.vr .unit input{font:inherit;width:100%;height:44px;font-size:17px;font-weight:700;padding:0 36px 0 14px;border:2px solid #d9ccc2;border-radius:10px;background:#fffdfb;outline:none}
+.vr .unit input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.vr .unit input.bad{border-color:#d93025;background:#fff5f4}
+.vadd{margin:10px 0;align-self:flex-start;height:42px;padding:0 16px;border-radius:10px;border:2px dashed #cdbfb5;color:#5a4e46;font-weight:700;font-size:15px}
+.vadd:hover{border-color:var(--accent);color:var(--accent-txt)}
+.xbtn{width:30px;height:30px;border-radius:8px;font-size:20px;color:#8a7d74}.xbtn:hover{background:#fbe9e7;color:#d93025}
+.vcard .factions{margin-top:20px}
+.btn-acc svg.i{width:20px;height:20px}
+#modal[hidden]{display:none}
+#modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center}
+.mbd{position:absolute;inset:0;background:rgba(10,8,6,.55)}
+.mdlg{position:relative;background:#fff;border-radius:18px;padding:22px 24px 24px;min-width:420px;max-width:880px;box-shadow:0 30px 80px rgba(0,0,0,.4);font-family:"Segoe UI",var(--sans);color:#1a1512;animation:fade .2s ease}
+.mh{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.mh small{font-size:13px;color:#7a6d64;font-weight:600}.mh h2{font-size:24px;font-weight:800}
+.mx,.mback{width:38px;height:38px;border-radius:10px;font-size:26px;color:#5a4e46;background:#f3ede8;flex:none}
+.mx{margin-left:auto}
+.mgrid{display:grid;gap:10px}.mgrid.g5{grid-template-columns:repeat(5,90px)}.mgrid.g3{grid-template-columns:repeat(3,150px)}
+.mbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:80px;border:2px solid #d9ccc2;border-radius:12px;background:#fffdfb;font-weight:800;color:#1a1512}
+.mbtn small{font-size:11px;color:#8a7d74;letter-spacing:1px}.mbtn b{font-size:28px}.mbtn span{font-size:13px;color:#7a6d64;font-weight:600}
+.mbtn:hover{border-color:var(--accent)}.mbtn.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.mbtn.on small,.mbtn.on span{color:inherit}
+.mbtn.fat{min-height:52px;font-size:18px}.mbtn:disabled{opacity:.35;cursor:not-allowed}
+.mlbl{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#7a6d64;margin:10px 0 6px}
+@media (max-width:1250px){.vr{grid-template-columns:120px 1fr 130px 130px}.cbar{flex-wrap:wrap}}
+.rg-intro{margin:18px auto 0;max-width:1000px;font-size:15px;color:#5a4e46;font-family:"Segoe UI",var(--sans)}
+.fcard.rg{max-width:1000px;margin-top:16px}
+.rg-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.rg-h .btn-ghost{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 6px 0 14px;border-radius:19px;background:#f3ede8;font-weight:700;font-size:16px}
+.chip button{width:26px;height:26px;border-radius:50%;font-size:18px;color:#8a7d74}.chip button:hover{background:#fbe0dd;color:#d93025}
+.none{color:#9a8d84;font-style:italic}
+.rg-add{display:flex;gap:10px;margin-top:12px}
+.rg-add input{font:inherit;font-size:16px;font-weight:600;height:42px;width:170px;padding:0 12px;border:2px solid #d9ccc2;border-radius:10px;background:#fffdfb;outline:none}
+.rg-add input:focus{border-color:var(--accent)}
+.btn-acc.sm{height:42px;padding:0 16px;font-size:15px;box-shadow:none}
+.epi-row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-top:1px solid #f1e8e1}
+.epi-n{display:flex;align-items:center;gap:6px}.epi-n small{font-size:11px;font-weight:700;color:#8a7d74;letter-spacing:1px}.epi-n b{font-size:24px}
+.rg-foot{max-width:1000px;margin:18px auto 30px;display:flex;justify-content:space-between;align-items:center}
+.rg-foot .btn-ghost{margin:0}
+.mdlg.ck{width:640px}
+.ck-warn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fde3e1;color:#d93025;font-weight:900;font-size:22px;flex:none}
+.ck-p{font-size:15px;color:#5a4e46;margin:-4px 0 12px}
+.ck-list{display:flex;flex-direction:column;gap:10px}
+.ck-row{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:14px;padding:12px 14px;border:2px solid #f1a9a3;background:#fff5f4;border-radius:12px;transition:border-color .2s,background .2s}
+.ck-row.ok{border-color:#bfe3cc;background:#f4fbf6}
+.ck-l{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.ck-dot{width:10px;height:10px;border-radius:50%;background:#d93025}.ck-row.ok .ck-dot{background:#1e9e57}
+.ck-in{font:inherit;font-size:18px;font-weight:600;height:44px;width:100%;padding:0 12px;border:2px solid #d9ccc2;border-radius:10px;background:#fff;outline:none}
+.ck-c .unit .ck-in{padding-right:40px}
+.ck-in:focus{border-color:var(--accent)}.ck-in.bad{border-color:#d93025}
+.ck-plts{display:flex;flex-wrap:wrap;gap:6px}
+.ck-b{height:40px;padding:0 12px;border:2px solid #d9ccc2;border-radius:10px;background:#fff;font-weight:800;font-size:15px}
+.ck-b:hover{border-color:var(--accent)}.ck-b.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ck-f{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.ck-f .btn-ghost{margin:0}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#222;border:1px solid #3a3a3a;border-left:3px solid var(--accent);color:#eee;padding:12px 18px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -277,6 +406,9 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
     <button class="rbtn" data-pop="tasks" title="Tâches">
       <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.2 2.8 2.8L16.2 9.6"/></svg>
     </button>
+    <button class="rbtn" data-pop="releve" title="Relève d’équipe">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg>
+    </button>
     <div class="rsep"></div>
   </aside>
 </div>
@@ -302,6 +434,14 @@ const I = {
   can:'<path d="M7 4.5h10M7.5 4.5 7 6.5v12l.5 2h9l.5-2v-12l-.5-2"/><path d="M7 8h10M7 17h10"/><path d="M10.5 11.5h3"/>',
   bubbles:'<path d="M9 2.5h6M10 2.5v3.2c0 .8-.6 1.3-1.2 1.8C7.6 8.5 7 9.8 7 11.4V20a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 17 20v-8.6c0-1.6-.6-2.9-1.8-3.9-.6-.5-1.2-1-1.2-1.8V2.5"/><circle cx="11" cy="16.5" r="1.2"/><circle cx="13.6" cy="13" r=".9"/><circle cx="12.3" cy="19.2" r=".6"/>',
   filter:'<path d="M3.5 4.5h17l-6.5 8v6l-4 2v-8z"/>',
+  team:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/>',
+  trace:'<path d="M3 5v14M6.5 5v14M9.5 5v14M13 5v14M15.5 5v14M18.5 5v14M21 5v14"/>',
+  five:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12.5l2.6 2.6L16.5 9"/>',
+  planning:'<rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 13.5h3M13.5 13.5h3M7.5 17h3"/>',
+  blend:'<path d="M5 3.5v5a7 7 0 0 0 7 7 7 7 0 0 0 7-7v-5"/><path d="M12 15.5v5M8.5 20.5h7"/><path d="M5 8.5c2.3 1.5 4.7-1.5 7 0s4.7 1.5 7 0"/>',
+  cip:'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/><path d="M12 9.2s-2 2.2-2 3.5a2 2 0 0 0 4 0c0-1.3-2-3.5-2-3.5z"/>',
+  chev:'<path d="m6 9 6 6 6-6"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
@@ -309,8 +449,7 @@ const I = {
 const svg = k => `<svg class="i" viewBox="0 0 24 24">${I[k]}</svg>`;
 
 /* ---------- Sections ---------- */
-const SECTIONS = [
-  {id:'poste',     label:'Choix du poste',      icon:'pin'},
+const SECTIONS_DEFAUT = [
   {id:'brassins',  label:'Suivi des brassins',  icon:'tank'},
   {id:'controles', label:'Contrôles',           icon:'flask'},
   {id:'filtration',label:'Filtration',          icon:'drop'},
@@ -318,6 +457,19 @@ const SECTIONS = [
   {id:'passation', label:'Passation',           icon:'swap'},
   {id:'historique',label:'Historique',          icon:'archive'}
 ];
+// Onglets des filtres : identiques pour JF1 et JF2
+const SECTIONS_FILTRE = [
+  {id:'planning',  label:'Plannings',           icon:'planning'},
+  {id:'blend',     label:'Blend',               icon:'blend'},
+  {id:'filtration',label:'Filtration',          icon:'drop'},
+  {id:'analyse',   label:'Analyse / Contrôle',  icon:'flask'},
+  {id:'cip',       label:'CIP',                 icon:'cip'},
+  {id:'tracabilite',label:'Traçabilités',       icon:'trace'},
+  {id:'5s',        label:'5S / Nettoyage',      icon:'five'}
+];
+const SECTIONS_POSTE = { jf1:SECTIONS_FILTRE, jf2:SECTIONS_FILTRE };
+const sectionsDuPoste = () => SECTIONS_POSTE[poste] || SECTIONS_DEFAUT;
+const SECTIONS = [{id:'poste', label:'Choix du poste', icon:'pin'}];
 
 const store = {
   get(k,d){try{const v=localStorage.getItem('fj_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
@@ -358,7 +510,7 @@ function renderNav(){
     document.getElementById('tBarL').classList.add('show');
   } else document.getElementById('tBarL').classList.remove('show');
   if(current==='poste'){ nav.innerHTML=''; return; }
-  nav.innerHTML = SECTIONS.filter(s=>s.id!=='poste').map(s=>
+  nav.innerHTML = sectionsDuPoste().map(s=>
     `<button class="nav${s.id===current?' on':''}" data-id="${s.id}" data-tip="${s.label}">${svg(s.icon)}<span>${s.label}</span></button>`
   ).join('');
   document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>go(b.dataset.id));
@@ -382,13 +534,16 @@ function renderPostes(){
   document.querySelectorAll('.pcard').forEach(b=>b.onclick=()=>{
     poste=b.dataset.id; store.set('poste',poste);
     const P=POSTES.find(x=>x.id===poste);
-    go('brassins'); toast('Poste choisi : '+P.n);
+    go(sectionsDuPoste()[0].id); toast('Poste choisi : '+P.n);
   });
   document.title = 'Choix du poste · Fabrication Jupille';
 }
 function renderPage(){
   if(current==='poste') return renderPostes();
-  const s = SECTIONS.find(x=>x.id===current) || SECTIONS[3];
+  if(current==='reglages') return renderReglages();
+  const list=sectionsDuPoste();
+  const s = list.find(x=>x.id===current) || list[0];
+  if(s.id==='filtration' && (poste==='jf1'||poste==='jf2')) return renderFiltration(s);
   document.getElementById('content').innerHTML = `
     <section class="page">
       <div class="kick">Fabrication · Jupille</div>
@@ -398,6 +553,265 @@ function renderPage(){
     <div class="empty"><div>${svg(s.icon)}<p>Cette section est prête à recevoir son contenu.</p></div></div>`;
   document.title = s.label + ' · Fabrication Jupille';
 }
+
+/* ================= FILTRATION (JF1 / JF2, mêmes écrans, données séparées) ================= */
+const cycleKey = () => 'cycle_'+poste;          // cycle en cours, propre à chaque filtre
+const pad2 = n => String(n).padStart(2,'0');
+const todayISO = () => { const d=new Date(); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; };
+const nowHM = () => { const d=new Date(); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const frDate = iso => { const [y,m,d]=iso.split('-'); return `${d}/${m}/${y}`; };
+function dureeDepuis(c){
+  const start=new Date(`${c.date}T${c.heure}:00`); let ms=Date.now()-start;
+  if(isNaN(ms)||ms<0) return '—';
+  const h=Math.floor(ms/3600e3), m=Math.floor(ms%3600e3/60e3);
+  return h>=24 ? `${Math.floor(h/24)} j ${h%24} h ${pad2(m)} min` : `${h} h ${pad2(m)} min`;
+}
+let cycleTimer=null;
+function renderFiltration(s){
+  clearInterval(cycleTimer);
+  const P=POSTES.find(x=>x.id===poste);
+  const c=store.get(cycleKey(),null);
+  const head=`<div class="kick">Fabrication · Jupille</div><h1>${s.label}</h1><div class="rule"></div>`;
+  let body;
+  if(!c){
+    body=`
+    <form class="fcard" id="fNew" novalidate autocomplete="off">
+      <div class="fc-head"><span class="fc-ico">${svg('drop')}</span>
+        <div><div class="fc-t">Nouveau cycle</div><div class="fc-s">Aucun cycle en cours sur ${P.n}</div></div></div>
+      <div class="fgrid">
+        <label class="fld"><span>Numéro du cycle</span>
+          <input name="numero" inputmode="numeric" placeholder="ex. 1254" required></label>
+        <label class="fld"><span>Volume du dosimat PVPP</span>
+          <div class="unit"><input name="pvpp" type="number" step="any" min="0" inputmode="decimal" placeholder="0" required><em>L</em></div></label>
+        <label class="fld"><span>Date de début</span>
+          <input name="date" type="date" value="${todayISO()}" required></label>
+        <label class="fld"><span>Heure de début</span>
+          <input name="heure" type="time" value="${nowHM()}" required></label>
+      </div>
+      <div class="ferr" id="fErr"></div>
+      <div class="factions"><button type="submit" class="btn-acc">${svg('drop')}Démarrer le cycle</button></div>
+    </form>`;
+  } else {
+    return renderCycle(s,c,P);
+  }
+  document.getElementById('content').innerHTML=`<section class="page">${head}${body}</section>`;
+  document.title = s.label + ' · Fabrication Jupille';
+  if(!c){
+    const f=document.getElementById('fNew');
+    f.numero.focus();
+    f.onsubmit=e=>{
+      e.preventDefault();
+      const d={numero:f.numero.value.trim(), date:f.date.value, heure:f.heure.value, pvpp:f.pvpp.value.trim()};
+      const manque=[];
+      if(!d.numero) manque.push(f.numero); if(!d.date) manque.push(f.date); if(!d.heure) manque.push(f.heure);
+      if(d.pvpp===''||isNaN(+d.pvpp)||+d.pvpp<0) manque.push(f.pvpp);
+      f.querySelectorAll('input').forEach(i=>i.classList.toggle('bad',manque.includes(i)));
+      if(manque.length){ document.getElementById('fErr').textContent='Complète les champs en rouge.'; manque[0].focus(); return; }
+      store.set(cycleKey(),{...d, pvpp:+d.pvpp, cree:new Date().toISOString()});
+      toast(`Cycle n° ${d.numero} démarré sur ${P.n}`);
+      renderFiltration(s);
+    };
+    f.querySelectorAll('input').forEach(i=>i.oninput=()=>i.classList.remove('bad'));
+  }
+}
+
+/* ---------- Cycle en cours : étapes (Vorlauf en premier) ---------- */
+/* Réglages FAT / PLT (communs à JF1 et JF2), modifiables dans « Réglages » */
+const EPIS_DEFAUT=[[1,101,118],[2,201,218],[3,301,318],[4,401,410],[5,501,508],[6,601,608]]
+  .map(([n,a,b])=>{const f=[];for(let i=a;i<=b;i+=2)f.push(String(i));return {epi:String(n),fats:f};}); // impaires uniquement
+const PLTS_DEFAUT=['1','2','3','4','5'];
+const sortNum=a=>[...a].sort((x,y)=>(parseFloat(x)-parseFloat(y))||String(x).localeCompare(String(y)));
+const getEpis=()=>store.get('reglages_epis',null)||JSON.parse(JSON.stringify(EPIS_DEFAUT));
+const getPlts=()=>store.get('reglages_plts',null)||[...PLTS_DEFAUT];
+const epiOf=f=>{const e=getEpis().find(x=>x.fats.includes(String(f)));return e?e.epi:null};
+const num=x=>{if(x==null||x==='')return null;const n=parseFloat(String(x).replace(',','.').replace(/\s/g,''));return isNaN(n)?null:n};
+const fmtN=n=>String(Math.round(n*100)/100).replace('.',',');
+function saveCycle(c){store.set(cycleKey(),c)}
+function vl(c){
+  if(!c.vorlauf) c.vorlauf={hd:c.heure||'',hf:'',plt:'',total:'',fat1:'',fat2:'',fat2on:false,blend1:'100',sigma:'NOK'};
+  return c.vorlauf;
+}
+const two=v=>!!(v.fat2on||v.fat2);
+function calcV(v){
+  const t0=num(v.total), ok=t0!=null&&t0>=0, b1=two(v)?num(v.blend1):100, good=b1!=null&&b1>=0&&b1<=100;
+  const t=ok?Math.round(t0):null, eau=ok?Math.round(t/2):null, rest=ok?t-eau:null;
+  const h1=ok&&good?(two(v)?Math.round(rest*b1/100):rest):null, h2=ok&&two(v)&&good?rest-h1:null;
+  return {eau,h1,h2,b1:good?b1:null,b2:two(v)&&good?Math.round((100-b1)*100)/100:null};
+}
+let cycleStep='vorlauf';
+function renderCycle(s,c,P){
+  const v=vl(c);
+  const steps=[{id:'vorlauf',n:'Vorlauf'},{id:'bbt',n:'1er BBT',off:true},{id:'naclauf',n:'Naclauf',off:true}];
+  document.getElementById('content').innerHTML=`<section class="page cyc">
+    <div class="cbar">
+      <span class="fc-ico live sm">${svg('drop')}</span>
+      <div class="cb-t"><b>Cycle n° ${esc(c.numero)}</b><span>${P.n} · ${frDate(c.date)} à ${c.heure.replace(':','h')}</span></div>
+      <div class="cb-i"><span>PVPP</span><b>${fmtN(c.pvpp)} L</b></div>
+      <div class="cb-i"><span>Durée</span><b id="fDur">${dureeDepuis(c)}</b></div>
+      <button class="btn-ghost sm" id="fEnd">Terminer le cycle</button>
+    </div>
+    <div class="steps">${steps.map((st,k)=>`<div class="step${st.id===cycleStep?' on':''}${st.off?' off':''}"><small>0${k+1}</small>${st.n}</div>`).join('<i class="sline"></i>')}</div>
+    <div class="fcard vcard">
+      <div class="vhead"><div class="vt"><small>01</small>Vorlauf</div>
+        <div class="htime"><label>Heure début<input type="time" data-v="hd" value="${esc(v.hd)}"></label><span class="sep"></span>
+        <label>Heure fin<input type="time" data-v="hf" value="${esc(v.hf)}"></label></div></div>
+      <div class="vtop">
+        <div class="fld"><span>PLT</span><button type="button" class="pick" data-act="plt">${v.plt?'PLT '+esc(v.plt):'<em>Choisir le PLT</em>'}${svg('chev')}</button></div>
+        <div class="fld"><span>Total</span><div class="unit"><input data-v="total" inputmode="decimal" placeholder="${v.fat1?'Encode le total':'Choisis d’abord la FAT 1'}" value="${esc(v.total)}" ${v.fat1?'':'disabled'}><em>HL</em></div></div>
+        <div class="fld"><span>Encodage Sigma</span><div class="sigs"><button type="button" class="sig ok${v.sigma==='OK'?' on':''}" data-sig="OK">OK</button><button type="button" class="sig nok${v.sigma==='NOK'?' on':''}" data-sig="NOK">NOK</button></div></div>
+      </div>
+      <div class="vbar"><i id="b1"></i><i id="b2"></i><i id="bE"></i></div>
+      <div class="vtab">
+        <div class="vr hd"><span>Part</span><span>N° FAT</span><span>% blend</span><span class="r">Volume</span></div>
+        <div class="vr"><span class="pn"><i class="sw f1"></i>FAT 1</span>
+          <button type="button" class="pick sm" data-act="fat" data-slot="fat1">${v.fat1?esc(v.fat1):'<em>Choisir</em>'}${svg('chev')}</button>
+          ${two(v)?`<div class="unit"><input class="sm" data-v="blend1" inputmode="decimal" placeholder="50" value="${esc(v.blend1)}"><em>%</em></div>`:'<div class="robox">100 %</div>'}
+          <span class="vol" id="vH1">—</span></div>
+        ${two(v)?`<div class="vr"><span class="pn"><i class="sw f2"></i>FAT 2</span>
+          <button type="button" class="pick sm" data-act="fat" data-slot="fat2">${v.fat2?esc(v.fat2):'<em>Choisir</em>'}${svg('chev')}</button>
+          <div class="robox" id="vB2">—</div>
+          <span class="vol"><span id="vH2">—</span><button type="button" class="xbtn" data-act="delfat2" title="Retirer la FAT 2">×</button></span></div>`
+        :`<button type="button" class="vadd" data-act="addfat2">+ Ajouter une FAT</button>`}
+        <div class="vr"><span class="pn"><i class="sw eau"></i>Eau</span><span></span><span class="mut">50 % du total</span><span class="vol" id="vEau">—</span></div>
+      </div>
+      <div class="factions"><button class="btn-acc" data-act="next">Passer au 1er BBT ${svg('arrow')}</button></div>
+    </div></section>`;
+  document.title=s.label+' · Fabrication Jupille';
+  const root=document.getElementById('content');
+  const refresh=()=>{const k=calcV(v);const f=x=>x==null?'—':fmtN(x)+' HL';
+    vEau.textContent=f(k.eau);vH1.textContent=f(k.h1);if(window.vH2)vH2.textContent=f(k.h2);if(window.vB2)vB2.textContent=k.b2==null?'—':fmtN(k.b2)+' %';
+    const b=two(v)?(k.b1==null?50:k.b1):100;bE.style.width='50%';b1.style.width=(b/2)+'%';b2.style.width=two(v)?((100-b)/2)+'%':'0%';
+    const bi=root.querySelector('[data-v=blend1]');if(bi)bi.classList.toggle('bad',v.blend1!==''&&(num(v.blend1)==null||num(v.blend1)<0||num(v.blend1)>100));};
+  refresh();
+  root.querySelectorAll('[data-v]').forEach(inp=>inp.oninput=()=>{v[inp.dataset.v]=inp.value;inp.classList.remove('bad');saveCycle(c);refresh();});
+  root.querySelectorAll('[data-sig]').forEach(b=>b.onclick=()=>{v.sigma=b.dataset.sig;saveCycle(c);root.querySelectorAll('[data-sig]').forEach(x=>x.classList.toggle('on',x===b));});
+  root.querySelector('[data-act=plt]').onclick=()=>openModal('Choisir le PLT','',`<div class="mgrid g5">${getPlts().map(n=>`<button class="mbtn${String(n)===String(v.plt)?' on':''}" data-pick="${n}"><small>PLT</small><b>${n}</b></button>`).join('')}</div>`,val=>{v.plt=val;saveCycle(c);renderCycle(s,c,P);toast('PLT '+val+' sélectionné');});
+  root.querySelectorAll('[data-act=fat]').forEach(b=>b.onclick=()=>pickFat(v,b.dataset.slot,()=>{saveCycle(c);renderCycle(s,c,P);}));
+  const add=root.querySelector('[data-act=addfat2]');if(add)add.onclick=()=>{v.fat2on=true;v.blend1='';saveCycle(c);renderCycle(s,c,P);};
+  const del=root.querySelector('[data-act=delfat2]');if(del)del.onclick=()=>{v.fat2on=false;v.fat2='';v.blend1='100';saveCycle(c);renderCycle(s,c,P);};
+  root.querySelector('[data-act=next]').onclick=()=>openCheck(s,c,P);
+  clearInterval(cycleTimer);
+  cycleTimer=setInterval(()=>{const el=document.getElementById('fDur');if(el)el.textContent=dureeDepuis(c);else clearInterval(cycleTimer);},30000);
+  document.getElementById('fEnd').onclick=()=>{
+    if(!confirm(`Terminer le cycle n° ${c.numero} ?`)) return;
+    const hist=store.get('hist_'+poste,[]);hist.unshift({...c,fin:new Date().toISOString()});store.set('hist_'+poste,hist);
+    store.set(cycleKey(),null);toast(`Cycle n° ${c.numero} terminé`);renderFiltration(s);
+  };
+}
+
+/* Contrôle « Vorlauf incomplet » : liste des champs manquants, remplissables directement */
+function vMissing(v){const m=[];
+  if(!v.hf)m.push('hf'); if(!v.plt)m.push('plt'); if(!v.fat1)m.push('fat1');
+  if(two(v)&&!v.fat2)m.push('fat2'); if(num(v.total)==null)m.push('total');
+  if(two(v)&&(num(v.blend1)==null||num(v.blend1)<0||num(v.blend1)>100))m.push('blend1');
+  return m;}
+function openCheck(s,c,P,keep){
+  const v=vl(c);
+  const miss=keep||vMissing(v);
+  if(!miss.length){renderCycle(s,c,P);toast('Vorlauf complet ✓ — l’étape « 1er BBT » arrive bientôt');return;}
+  const row=(lbl,ctrl,ok)=>`<div class="ck-row${ok?' ok':''}"><span class="ck-l"><i class="ck-dot"></i>${lbl}</span><div class="ck-c">${ctrl}</div></div>`;
+  const R={
+    hf:()=>row('Heure de fin',`<input type="time" class="ck-in" data-ck="hf" value="${esc(v.hf)}">`,!!v.hf),
+    plt:()=>row('PLT',`<div class="ck-plts">${getPlts().map(n=>`<button class="ck-b${String(n)===String(v.plt)?' on':''}" data-ckplt="${esc(n)}">PLT ${esc(n)}</button>`).join('')}</div>`,!!v.plt),
+    fat1:()=>row('FAT 1',`<button class="pick sm" data-ckfat="fat1">${v.fat1?esc(v.fat1):'<em>Choisir la FAT 1</em>'}${svg('chev')}</button>`,!!v.fat1),
+    fat2:()=>row('FAT 2',`<button class="pick sm" data-ckfat="fat2">${v.fat2?esc(v.fat2):'<em>Choisir la FAT 2</em>'}${svg('chev')}</button>`,!!v.fat2),
+    total:()=>row('Total',`<div class="unit"><input class="ck-in" data-ck="total" inputmode="decimal" placeholder="Encode le total" value="${esc(v.total)}"><em>HL</em></div>`,num(v.total)!=null),
+    blend1:()=>row('% blend FAT 1',`<div class="unit"><input class="ck-in" data-ck="blend1" inputmode="decimal" placeholder="50" value="${esc(v.blend1)}"><em>%</em></div>`,!(num(v.blend1)==null||num(v.blend1)<0||num(v.blend1)>100))
+  };
+  let m=document.getElementById('modal');if(!m){m=document.createElement('div');m.id='modal';document.body.appendChild(m);}
+  m.innerHTML=`<div class="mbd"></div><div class="mdlg ck" role="dialog" aria-modal="true">
+    <div class="mh"><span class="ck-warn">!</span><div><small>Vorlauf incomplet</small><h2>Avant de passer au 1er BBT</h2></div><button class="mx" title="Fermer">×</button></div>
+    <p class="ck-p">Complète ${miss.length>1?'les champs suivants':'le champ suivant'} :</p>
+    <div class="ck-list">${miss.map(k=>R[k]()).join('')}</div>
+    <div class="ck-f"><button class="btn-ghost sm" data-ckclose>Plus tard</button><button class="btn-acc" data-ckgo>Valider et continuer ${svg('arrow')}</button></div>
+  </div>`;
+  m.hidden=false;
+  const close=()=>{m.hidden=true;m.innerHTML='';renderCycle(s,c,P);};
+  m.querySelector('.mbd').onclick=close;m.querySelector('.mx').onclick=close;m.querySelector('[data-ckclose]').onclick=close;
+  const mark=(el,ok)=>el.closest('.ck-row').classList.toggle('ok',ok);
+  m.querySelectorAll('[data-ck]').forEach(inp=>inp.oninput=()=>{v[inp.dataset.ck]=inp.value;saveCycle(c);
+    const k=inp.dataset.ck;mark(inp,k==='hf'?!!v.hf:k==='total'?num(v.total)!=null:!(num(v.blend1)==null||num(v.blend1)<0||num(v.blend1)>100));inp.classList.remove('bad');});
+  m.querySelectorAll('[data-ckplt]').forEach(b=>b.onclick=()=>{v.plt=b.dataset.ckplt;saveCycle(c);m.querySelectorAll('[data-ckplt]').forEach(x=>x.classList.toggle('on',x===b));mark(b,true);});
+  m.querySelectorAll('[data-ckfat]').forEach(b=>b.onclick=()=>pickFat(v,b.dataset.ckfat,()=>{saveCycle(c);openCheck(s,c,P,miss);}));
+  m.querySelector('[data-ckgo]').onclick=()=>{
+    const still=vMissing(v);
+    if(still.length){m.querySelectorAll('.ck-row:not(.ok)').forEach(r=>{r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake');});
+      const f=m.querySelector('.ck-row:not(.ok) input');if(f){f.classList.add('bad');f.focus();}return;}
+    m.hidden=true;m.innerHTML='';renderCycle(s,c,P);toast('Vorlauf complet ✓ — l’étape « 1er BBT » arrive bientôt');
+  };
+  const f=m.querySelector('.ck-row:not(.ok) input');if(f)f.focus();
+}
+
+function pickFat(v,slot,done){
+  const lbl=slot==='fat1'?'FAT 1':'FAT 2', other=v[slot==='fat1'?'fat2':'fat1'];
+  const epis=getEpis().filter(e=>e.fats.length);
+  const range=e=>{const f=sortNum(e.fats);return f.length>1?`${f[0]} – ${f[f.length-1]}`:f[0]};
+  const step1=()=>openModal('Choisir l’EPI',lbl+' · étape 1 sur 2',`<div class="mgrid g3">${epis.map(e=>`<button class="mbtn${epiOf(v[slot])===e.epi?' on':''}" data-pick="${esc(e.epi)}"><small>EPI</small><b>${esc(e.epi)}</b><span>${range(e)}</span></button>`).join('')}</div>`,e=>step2(e));
+  const step2=id=>{const e=epis.find(x=>x.epi===id);if(!e)return step1();const all=sortNum(e.fats);
+    openModal('Choisir la FAT',lbl+' · EPI '+e.epi+' · étape 2 sur 2',`<div class="mgrid fats" style="grid-template-columns:repeat(${Math.min(all.length,9)},minmax(64px,1fr))">${all.map(x=>`<button class="mbtn fat${x===String(v[slot])?' on':''}" data-pick="${esc(x)}" ${x===String(other)?'disabled title="Déjà choisie"':''}>${esc(x)}</button>`).join('')}</div>`,f=>{v[slot]=f;done();toast(lbl+' : FAT '+f);},step1);};
+  if(!epis.length){toast('Aucune FAT : ajoute-les dans Réglages');return;}
+  epiOf(v[slot])&&epis.some(e=>e.epi===epiOf(v[slot]))?step2(epiOf(v[slot])):step1();
+}
+function openModal(title,sub,body,onPick,onBack){
+  let m=document.getElementById('modal');if(!m){m=document.createElement('div');m.id='modal';document.body.appendChild(m);}
+  m.innerHTML=`<div class="mbd"></div><div class="mdlg" role="dialog" aria-modal="true"><div class="mh">${onBack?'<button class="mback" title="Retour">‹</button>':''}<div><small>${esc(sub)}</small><h2>${esc(title)}</h2></div><button class="mx" title="Fermer">×</button></div>${body}</div>`;
+  m.hidden=false;const close=()=>{m.hidden=true;m.innerHTML='';};
+  m.querySelector('.mbd').onclick=close;m.querySelector('.mx').onclick=close;
+  if(onBack)m.querySelector('.mback').onclick=()=>onBack();
+  m.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{close();onPick(b.dataset.pick);});
+  const f=m.querySelector('.mbtn.on')||m.querySelector('.mbtn:not(:disabled)');if(f)f.focus();
+}
+document.addEventListener('keydown',e=>{const m=document.getElementById('modal');if(e.key==='Escape'&&m&&!m.hidden){m.hidden=true;m.innerHTML='';}});
+
+
+/* ================= RÉGLAGES : FAT et PLT ================= */
+let prevCurrent=null;
+function renderReglages(){
+  const epis=getEpis(), plts=getPlts();
+  const chips=(list,kind,extra='')=>sortNum(list).map(x=>`<span class="chip">${esc(x)}<button data-del="${kind}" data-v="${esc(x)}" ${extra} title="Supprimer">×</button></span>`).join('')||'<span class="none">Aucune</span>';
+  document.getElementById('content').innerHTML=`<section class="page">
+    <div class="kick">Fabrication · Jupille</div><h1>Réglages</h1><div class="rule"></div>
+    <p class="rg-intro">Ces listes sont utilisées pour JF1 et JF2 dans le Vorlauf.</p>
+    <div class="fcard rg">
+      <div class="rg-h"><div><div class="fc-t">PLT</div><div class="fc-s">Numéros proposés dans « Choisir le PLT »</div></div></div>
+      <div class="chips">${chips(plts,'plt')}</div>
+      <form class="rg-add" data-add="plt"><input placeholder="N° du PLT" inputmode="numeric"><button class="btn-acc sm">+ Ajouter</button></form>
+    </div>
+    <div class="fcard rg">
+      <div class="rg-h"><div><div class="fc-t">FAT</div><div class="fc-s">FAT proposées, classées par EPI</div></div>
+        <button class="btn-ghost sm" data-act="addepi">+ Ajouter un EPI</button></div>
+      ${epis.map((e,k)=>`<div class="epi-row">
+        <div class="epi-n"><small>EPI</small><b>${esc(e.epi)}</b><button class="xbtn" data-delepi="${k}" title="Supprimer l’EPI ${esc(e.epi)}">×</button></div>
+        <div class="epi-b"><div class="chips">${chips(e.fats,'fat','data-k="'+k+'"')}</div>
+        <form class="rg-add" data-add="fat" data-k="${k}"><input placeholder="N° de FAT" inputmode="numeric"><button class="btn-acc sm">+ Ajouter</button></form></div>
+      </div>`).join('')}
+    </div>
+    <div class="rg-foot"><button class="btn-ghost sm" data-act="reset">Rétablir les valeurs d’origine</button>
+      <button class="btn-acc" data-act="back">Terminé</button></div>
+  </section>`;
+  document.title='Réglages · Fabrication Jupille';
+  const root=document.getElementById('content');
+  const saveE=x=>{store.set('reglages_epis',x);renderReglages();}, saveP=x=>{store.set('reglages_plts',x);renderReglages();};
+  root.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.del==='plt'){saveP(plts.filter(x=>x!==b.dataset.v));toast('PLT '+b.dataset.v+' supprimé');}
+    else{const e=epis[+b.dataset.k];e.fats=e.fats.filter(x=>x!==b.dataset.v);saveE(epis);toast('FAT '+b.dataset.v+' supprimée');}
+  });
+  root.querySelectorAll('[data-add]').forEach(f=>f.onsubmit=ev=>{
+    ev.preventDefault();const val=f.querySelector('input').value.trim();if(!val)return f.querySelector('input').focus();
+    if(f.dataset.add==='plt'){if(plts.includes(val))return toast('PLT '+val+' existe déjà');plts.push(val);saveP(plts);toast('PLT '+val+' ajouté');}
+    else{const used=epis.find(e=>e.fats.includes(val));if(used)return toast('FAT '+val+' existe déjà (EPI '+used.epi+')');epis[+f.dataset.k].fats.push(val);saveE(epis);toast('FAT '+val+' ajoutée');}
+    setTimeout(()=>{const n=root.querySelector(`[data-add="${f.dataset.add}"]${f.dataset.k?`[data-k="${f.dataset.k}"]`:''} input`);if(n)n.focus();},0);
+  });
+  root.querySelectorAll('[data-delepi]').forEach(b=>b.onclick=()=>{const e=epis[+b.dataset.delepi];
+    if(!confirm(`Supprimer l’EPI ${e.epi} et ses ${e.fats.length} FAT ?`))return;epis.splice(+b.dataset.delepi,1);saveE(epis);});
+  root.querySelector('[data-act=addepi]').onclick=()=>{const n=prompt('Numéro du nouvel EPI :');if(!n||!n.trim())return;
+    if(epis.some(e=>e.epi===n.trim()))return toast('EPI '+n.trim()+' existe déjà');epis.push({epi:n.trim(),fats:[]});saveE(epis);};
+  root.querySelector('[data-act=reset]').onclick=()=>{if(!confirm('Rétablir les FAT et PLT d’origine ?'))return;store.set('reglages_epis',null);store.set('reglages_plts',null);renderReglages();toast('Valeurs d’origine rétablies');};
+  root.querySelector('[data-act=back]').onclick=()=>{const t=prevCurrent||sectionsDuPoste()[0].id;prevCurrent=null;go(t);};
+}
+
+function esc(t){return String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+
 function go(id){ current=id; applyTheme(); renderNav(); renderPage(); closePop(); }
 
 /* ---------- Date du jour ---------- */
@@ -443,10 +857,11 @@ function popHTML(k){
   if(k==='notif') return `<h3>Notifications <button id="allRead">Tout marquer lu</button></h3>`+
     notifs.map((n,i)=>`<div class="item${n.r?' read':''}" data-i="${i}" style="cursor:pointer"><span class="dot"></span><div>${n.t}<small>${n.s}</small></div></div>`).join('');
   if(k==='mail') return `<h3>Messages</h3><div class="empty-pop">Aucun nouveau message</div>`;
+  if(k==='releve') return `<h3>Relève d’équipe</h3><div class="empty-pop">Aucune relève pour l’instant</div>`;
   if(k==='tasks') return `<h3>Tâches du jour</h3><div class="empty-pop">Aucune tâche pour l’instant</div>`;
   if(k==='cal') return `<h3>Calendrier</h3>${calHTML()}`;
   if(k==='user') return shiftPanel()+`<div class="menu" style="padding:6px 0;border-top:1px solid #333">
-      <a data-a="params">${svg('gear')}Paramètres</a>
+      <a data-a="params">${svg('gear')}Réglages</a>
       <a data-a="out">${svg('logout')}Se déconnecter</a></div>`;
   if(k==='help') return `<h3>Aide</h3><div style="padding:14px 16px;font-size:14px;line-height:1.55;color:#ccc">
       Commence par choisir ton poste, puis une section dans le menu de gauche.<br>Clique sur le poste en haut à droite pour voir le temps restant avant le changement de poste.<br>
@@ -478,7 +893,8 @@ function bindPop(k){
   if(k==='user'){
     if(!shTimer) shTimer=setInterval(tickShift,1000);
     pop.querySelectorAll('a').forEach(a=>a.onclick=()=>{
-      toast(a.dataset.a==='params'?'Paramètres — à construire':'Déconnexion — à construire');
+      if(a.dataset.a==='params'){ if(current!=='reglages'){ prevCurrent=current; go('reglages'); } }
+      else toast('Déconnexion — à construire');
       closePop();
     });
   }
