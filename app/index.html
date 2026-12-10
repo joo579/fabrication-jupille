@@ -77,7 +77,8 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
   box-shadow:0 0 0 1px rgba(0,0,0,.4),0 10px 40px rgba(0,0,0,.45)}
 .content::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.page{position:relative;padding:40px 48px;min-height:100%;color:#2b2622;animation:fade .35s ease}
+.page{position:relative;padding:40px 48px;min-height:100%;color:#2b2622}
+.page.enter{animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .page h1{font-family:var(--serif);font-weight:400;font-size:38px;letter-spacing:-.5px;color:#1e1a17}
 .postes-page .kick{font-size:13px}
@@ -147,8 +148,9 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
 .postes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:22px auto 0;max-width:1150px}
 .pcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:0 0 22px;min-height:280px;border-radius:16px;
   background:#fff;border:2px solid #d9ccc2;box-shadow:0 10px 28px rgba(40,25,15,.14);
-  color:#1a1512;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;animation:fade .4s ease both;font-family:"Segoe UI",var(--sans)}
+  color:#1a1512;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;font-family:"Segoe UI",var(--sans)}
 .pcard::before{display:none}
+.enter .pcard{animation:fade .4s ease both}
 .phead{align-self:stretch;height:96px;background:var(--pc);display:flex;align-items:center;padding:0 24px}
 .pcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(40,25,15,.22);border-color:var(--pc)}
 .pcard.sel{border-color:var(--pc);box-shadow:0 0 0 3px var(--pc),0 14px 34px rgba(40,25,15,.2)}
@@ -179,7 +181,7 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
   .pgo{margin:12px 12px 0;padding:7px 12px;font-size:14px}
   .lead{margin-top:12px;font-size:17px}.pcard .pnow{top:8px;right:8px;background:#fff;color:#1a1512}
 }
-.fcard{margin:34px auto 0;max-width:760px;background:#fff;border:2px solid #d9ccc2;border-radius:18px;box-shadow:0 10px 28px rgba(40,25,15,.12);padding:26px 30px 26px;font-family:"Segoe UI",var(--sans);color:#1a1512;animation:fade .35s ease}
+.fcard{margin:34px auto 0;max-width:760px;background:#fff;border:2px solid #d9ccc2;border-radius:18px;box-shadow:0 10px 28px rgba(40,25,15,.12);padding:26px 30px 26px;font-family:"Segoe UI",var(--sans);color:#1a1512}
 .fc-head{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid #eee3db;margin-bottom:22px}
 .fc-ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);flex:none}
 .fc-ico svg.i{width:30px;height:30px;stroke-width:1.8}
@@ -640,6 +642,7 @@ function calcV(v){
 }
 let cycleStep='vorlauf';
 function renderCycle(s,c,P){
+  const _sc=document.getElementById('content').scrollTop;
   const v=vl(c);
   const steps=[{id:'vorlauf',n:'Vorlauf'},{id:'bbt',n:'1er BBT',off:true},{id:'naclauf',n:'Naclauf',off:true}];
   document.getElementById('content').innerHTML=`<section class="page cyc">
@@ -677,6 +680,7 @@ function renderCycle(s,c,P){
       <div class="factions"><button class="btn-acc" data-act="next">Passer au 1er BBT ${svg('arrow')}</button></div>
     </div></section>`;
   document.title=s.label+' · Fabrication Jupille';
+  document.getElementById('content').scrollTop=_sc;
   const root=document.getElementById('content');
   const refresh=()=>{const k=calcV(v);const f=x=>x==null?'—':fmtN(x)+' HL';
     vEau.textContent=f(k.eau);vH1.textContent=f(k.h1);if(window.vH2)vH2.textContent=f(k.h2);if(window.vB2)vB2.textContent=k.b2==null?'—':fmtN(k.b2)+' %';
@@ -767,6 +771,7 @@ document.addEventListener('keydown',e=>{const m=document.getElementById('modal')
 /* ================= RÉGLAGES : FAT et PLT ================= */
 let prevCurrent=null;
 function renderReglages(){
+  const _sc=document.getElementById('content').scrollTop;
   const epis=getEpis(), plts=getPlts();
   const chips=(list,kind,extra='')=>sortNum(list).map(x=>`<span class="chip">${esc(x)}<button data-del="${kind}" data-v="${esc(x)}" ${extra} title="Supprimer">×</button></span>`).join('')||'<span class="none">Aucune</span>';
   document.getElementById('content').innerHTML=`<section class="page">
@@ -790,6 +795,7 @@ function renderReglages(){
       <button class="btn-acc" data-act="back">Terminé</button></div>
   </section>`;
   document.title='Réglages · Fabrication Jupille';
+  document.getElementById('content').scrollTop=_sc;
   const root=document.getElementById('content');
   const saveE=x=>{store.set('reglages_epis',x);renderReglages();}, saveP=x=>{store.set('reglages_plts',x);renderReglages();};
   root.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
@@ -812,7 +818,13 @@ function renderReglages(){
 
 function esc(t){return String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 
-function go(id){ current=id; applyTheme(); renderNav(); renderPage(); closePop(); }
+function go(id){
+  const changed = id!==current;
+  current=id; applyTheme(); renderNav(); renderPage(); closePop();
+  const pg=document.querySelector('#content .page');
+  if(changed && pg) pg.classList.add('enter');      // animation seulement quand on change de page
+  if(changed) document.getElementById('content').scrollTop=0;
+}
 
 /* ---------- Date du jour ---------- */
 function renderDate(){
