@@ -528,8 +528,8 @@ const THEMES = {
   jf2:            {a:'#f57c26', a2:'#ff9440', t:'#d0601a', on:'#ffffff'}
 };
 // Vue « Choix du poste » : la page de choix + ses 2 onglets
-const CHOIX_SECTIONS=[{id:'historique',label:'Historique',icon:'archive'},{id:'recherche',label:'Recherche',icon:'search'}];
-const inChoix=()=>current==='poste'||CHOIX_SECTIONS.some(x=>x.id===current);
+const CHOIX_SECTIONS=[{id:'poste',label:'Choix du poste',icon:'pin'},{id:'historique',label:'Historique',icon:'archive'},{id:'recherche',label:'Recherche',icon:'search'}];
+const inChoix=()=>CHOIX_SECTIONS.some(x=>x.id===current);
 function applyTheme(){
   const th = THEMES[inChoix() ? 'choix' : (poste||'choix')] || THEMES.choix;
   const r=document.documentElement.style;
@@ -544,7 +544,6 @@ function renderNav(){
   const nav=document.getElementById('nav');
   const P=POSTES.find(x=>x.id===poste);
   const tp=document.getElementById('tPoste');
-  document.getElementById('tBack').classList.toggle('show', current!=='poste' && inChoix());
   if(!inChoix() && P){
     tp.innerHTML=`<span class="tp-ico">${svg(P.icon)}</span><span class="tp-lbl">Poste</span><span class="tp-n">${P.n}</span><span class="tp-s">${P.sub}</span>`;
     document.getElementById('tBarL').classList.add('show');
