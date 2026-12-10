@@ -195,6 +195,12 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
 .fld>span{font-size:14px;font-weight:700;color:#3b322c;letter-spacing:.2px}
 .fld input{font:inherit;font-size:20px;font-weight:600;color:#1a1512;height:52px;padding:0 14px;border:2px solid #d9ccc2;border-radius:10px;background:#fffdfb;outline:none;width:100%;transition:border-color .15s,box-shadow .15s}
 .fld input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.fld input[type=date],.fld input[type=time]{text-align:center;position:relative}
+#fNew input[name=numero],#fNew input[name=pvpp]{text-align:center}
+#fNew .unit input[name=pvpp]{padding-left:40px}
+.fld input[type=date]::-webkit-datetime-edit,.fld input[type=time]::-webkit-datetime-edit{display:flex;justify-content:center;width:100%}
+.fld input[type=date]::-webkit-datetime-edit-fields-wrapper,.fld input[type=time]::-webkit-datetime-edit-fields-wrapper{margin:0 auto}
+.fld input[type=date]::-webkit-calendar-picker-indicator,.fld input[type=time]::-webkit-calendar-picker-indicator{position:absolute;right:14px}
 .fld input.bad{border-color:#d93025;background:#fff5f4}
 .unit{position:relative}
 .unit em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;color:#8a7d74}
@@ -507,9 +513,17 @@ const SECTIONS_POSTE = { jf1:SECTIONS_FILTRE, jf2:SECTIONS_FILTRE };
 const sectionsDuPoste = () => SECTIONS_POSTE[poste] || SECTIONS_DEFAUT;
 const SECTIONS = [{id:'poste', label:'Choix du poste', icon:'pin'}];
 
+// Enregistrement : stockage du PC, avec une mémoire de secours si le stockage est indisponible
+const memStore = {};
 const store = {
-  get(k,d){try{const v=localStorage.getItem('fj_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
-  set(k,v){try{localStorage.setItem('fj_'+k,JSON.stringify(v))}catch(e){}}
+  get(k,d){
+    try{const v=localStorage.getItem('fj_'+k);if(v!==null)return JSON.parse(v);}catch(e){}
+    return k in memStore ? JSON.parse(memStore[k]) : d;
+  },
+  set(k,v){
+    memStore[k]=JSON.stringify(v);
+    try{localStorage.setItem('fj_'+k,JSON.stringify(v))}catch(e){}
+  }
 };
 
 const POSTES = [
