@@ -550,6 +550,11 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .wiz .mh .mx{margin-left:0}
 @media (max-width:1500px){.bident{gap:9px}.bident .dl-l{display:none}.bi-n b{font-size:20px !important}.bi-c b{font-size:14px !important}.bi-c small,.bi-n small{font-size:11px}.bident .seg.sm .sg{min-width:58px}.bi-edit{padding:0 10px}
 .fr4{grid-template-columns:56px minmax(90px,1fr) 80px minmax(110px,1.2fr) 104px 26px;gap:7px}.bi-n b{font-size:22px}.bi-c b{font-size:15px}.adds{grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px}.add input{font-size:16px}.pr{grid-template-columns:minmax(90px,1fr) 110px 26px}}
+.sp{cursor:pointer !important}
+.sp.done:hover{border-color:#1e9e57}
+.sp.view{border-color:var(--accent) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent) !important}
+.sp.cur:not(.view){border-color:#cfc3ba;box-shadow:none}
+.pill.pdone{background:#e3f4ea;color:#17803f}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#222;border:1px solid #3a3a3a;border-left:3px solid var(--accent);color:#eee;padding:12px 18px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -837,6 +842,7 @@ const semLbl=w=>w?`Semaine ${w.w} · ${w.y}`:'—';
 const semOf=c=>c.semaine||(c.date?isoWeek(c.date):null);
 let cycleTimer=null;
 function renderFiltration(s){
+  if(!store.get(cycleKey(),null)) viewStep=null;
   clearInterval(cycleTimer);
   const P=POSTES.find(x=>x.id===poste);
   const c=store.get(cycleKey(),null);
@@ -902,8 +908,8 @@ const ordBbt=n=>n===1?'1er BBT':n+'ème BBT';
 const stepName=id=>id==='vorlauf'?'Vorlauf':id==='naclauf'?'Naclauf':isBbt(id)?ordBbt(bbtNum(id)):id;
 const nextBbtId=c=>'bbt'+([...(c.faites||[]),c.etape].filter(isBbt).length+1);
 /* Données de l'étape en cours (Vorlauf, puis Naclauf : même écran, données séparées) */
-function vl(c){
-  const id=c.etape||'vorlauf';
+function vl(c,id){
+  id=id||c.etape||'vorlauf';
   if(!c[id]){
     const prev=(c.faites||[]).slice(-1)[0];
     const hd=id==='vorlauf'?(c.heure||''):((c[prev]||{}).hf||'');   // le Naclauf commence à la fin de l'étape précédente
@@ -915,7 +921,7 @@ function avancer(s,c,P,dest){
   if(dest==='bbt'){openBbtWizard(s,c,P,nextBbtId(c));return;}
   if(dest==='fin'){finirCycle(s,c);return;}
   const cur=c.etape||'vorlauf';
-  c.faites=[...new Set([...(c.faites||[]),cur])];c.etape=dest;saveCycle(c);
+  c.faites=[...new Set([...(c.faites||[]),cur])];c.etape=dest;viewStep=null;saveCycle(c);
   renderCycle(s,c,P);toast(stepName(cur)+' terminé ✓ — '+stepName(dest)+' commencé');
 }
 function finirCycle(s,c){
@@ -930,7 +936,14 @@ function calcV(v){
   const h1=ok&&good?(two(v)?Math.round(rest*b1/100):rest):null, h2=ok&&two(v)&&good?rest-h1:null;
   return {eau,h1,h2,b1:good?b1:null,b2:two(v)&&good?Math.round((100-b1)*100)/100:null};
 }
-let cycleStep='vorlauf', stepOpen=null;
+let cycleStep='vorlauf', stepOpen=null, viewStep=null;   // viewStep : étape terminée affichée en consultation
+const isLive=c=>cycleStep===(c.etape||'vorlauf');
+const stPill=c=>isLive(c)?'<span class="pill"><i class="pdot"></i>En cours</span>':'<span class="pill pdone">✓ Terminée</span>';
+const backBtn=c=>`<button class="btn-acc go" data-act="back">Retour à l’étape en cours : ${stepName(c.etape||'vorlauf')} ${svg('arrow')}</button>`;
+function stepNav(root,s,c,P){
+  root.querySelectorAll('[data-step]').forEach(x=>x.onclick=()=>{viewStep=x.dataset.step===(c.etape||'vorlauf')?null:x.dataset.step;document.getElementById('content').scrollTop=0;renderCycle(s,c,P);});
+  const bk=root.querySelector('[data-act=back]');if(bk)bk.onclick=()=>{viewStep=null;document.getElementById('content').scrollTop=0;renderCycle(s,c,P);};
+}
 function cycleHead(c,P){
   return `    <div class="cbar2">
       <b class="cb-num">Cycle n°${esc(c.numero)}</b><i class="vsepx"></i>
@@ -940,16 +953,16 @@ function cycleHead(c,P){
       <span class="cb-kv"><small>DURÉE</small><b id="fDur">${dureeDepuis(c)}</b></span>
       <button class="btn-acc sm cb-end" id="fEnd">Terminer le cycle</button>
     </div>
-    <div class="steps3">${[...(c.faites||[]),cycleStep].map(id=>({id,n:stepName(id)})).map(st=>{
-        const sg=(c[st.id]||{}).sigma||'NOK';const cur=st.id===cycleStep;
-        return `<div class="sp${cur?' cur':' done'}">
+    <div class="steps3">${[...(c.faites||[]),c.etape||'vorlauf'].map(id=>({id,n:stepName(id)})).map(st=>{
+        const sg=(c[st.id]||{}).sigma||'NOK';const cur=st.id===(c.etape||'vorlauf');
+        return `<div class="sp${cur?' cur':' done'}${st.id===cycleStep?' view':''}" data-step="${st.id}" title="Afficher ${st.n}">
           ${cur?'<i class="sp-live"></i>':'<i class="sp-ok">✓</i>'}${st.n}<span class="sp-sig ${sg==='OK'?'ok':'nok'}" data-sb="${st.id}" title="Encodage Sigma ${sg}">Sigma ${sg}</span></div>`}).join('<i class="sp-line"></i>')}</div>`;
 }
 function renderCycle(s,c,P){
   const _sc=document.getElementById('content').scrollTop;
-  cycleStep=c.etape||'vorlauf';
+  cycleStep=(viewStep&&(c.faites||[]).includes(viewStep))?viewStep:(c.etape||'vorlauf');
   if(isBbt(cycleStep)) return renderBbt(s,c,P,_sc);
-  const v=vl(c);
+  const v=vl(c,cycleStep);
   const ico={layers:'<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".0"/>',info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".5" fill="currentColor"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',plus:'<circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/>'};
   const isvg=k=>`<svg class="i" viewBox="0 0 24 24">${ico[k]}</svg>`;
   document.getElementById('content').innerHTML=`<section class="page cyc">
@@ -957,7 +970,7 @@ ${cycleHead(c,P)}
     <div class="vcard2">
       <div class="vh2">
         <div class="vh-t">${stepName(cycleStep)}</div><i class="vsepx"></i>
-        <span class="pill"><i class="pdot"></i>En cours</span>
+        ${stPill(c)}
         <div class="vh-times"><i class="vsepx"></i>
           <label>Début<span class="tbox"><input type="time" data-v="hd" value="${esc(v.hd)}"></span></label><i class="vsepx"></i>
           <label>Fin<span class="tbox"><input type="time" data-v="hf" value="${esc(v.hf)}"></span></label>
@@ -993,7 +1006,7 @@ ${cycleHead(c,P)}
         </div>
       </div>
       <div class="vfoot">
-        ${cycleStep==='naclauf'?`<button class="btn-acc go" data-act="finish">Terminer le cycle ${svg('arrow')}</button>`
+        ${!isLive(c)?backBtn(c):cycleStep==='naclauf'?`<button class="btn-acc go" data-act="finish">Terminer le cycle ${svg('arrow')}</button>`
         :`<button class="btn-acc go" data-act="next">Passer au 1er BBT ${svg('arrow')}</button>
         <button class="btn-out go2" data-act="nac">Naclauf ${svg('arrow')}</button>`}
       </div>
@@ -1029,6 +1042,7 @@ ${cycleHead(c,P)}
   root.querySelectorAll('[data-act=fat]').forEach(b=>b.onclick=()=>pickFat(v,b.dataset.slot,()=>{saveCycle(c);renderCycle(s,c,P);}));
   const add=root.querySelector('[data-act=addfat2]');if(add)add.onclick=()=>{v.fat2on=true;v.blend1='';saveCycle(c);renderCycle(s,c,P);};
   const del=root.querySelector('[data-act=delfat2]');if(del)del.onclick=()=>{v.fat2on=false;v.fat2='';v.blend1='100';saveCycle(c);renderCycle(s,c,P);};
+  stepNav(root,s,c,P);
   const bNext=root.querySelector('[data-act=next]');if(bNext)bNext.onclick=()=>openCheck(s,c,P,null,'bbt');
   const bNac=root.querySelector('[data-act=nac]');if(bNac)bNac.onclick=()=>openCheck(s,c,P,null,'naclauf');
   const bFin=root.querySelector('[data-act=finish]');if(bFin)bFin.onclick=()=>openCheck(s,c,P,null,'fin');
@@ -1112,7 +1126,7 @@ function renderBbt(s,c,P,_sc){
     <div class="vcard2">
       <div class="vh2">
         <div class="vh-t">${stepName(id)}</div><i class="vsepx"></i>
-        <span class="pill"><i class="pdot"></i>En cours</span>
+        ${stPill(c)}
         <div class="vh-times"><i class="vsepx"></i>
           <label>Début<span class="tbox"><input type="time" data-b="hd" value="${esc(b.hd)}"></span></label><i class="vsepx"></i>
           <label>Fin<span class="tbox"><input type="time" data-b="hf" value="${esc(b.hf)}"></span></label>
@@ -1158,8 +1172,8 @@ function renderBbt(s,c,P,_sc){
         </div>
       </div>
       <div class="vfoot">
-        <button class="btn-acc go" data-act="next">Passer au ${ordBbt(bbtNum(id)+1)} ${svg('arrow')}</button>
-        <button class="btn-out go2" data-act="nac">Naclauf ${svg('arrow')}</button>
+        ${!isLive(c)?backBtn(c):`<button class="btn-acc go" data-act="next">Passer au ${ordBbt(bbtNum(id)+1)} ${svg('arrow')}</button>
+        <button class="btn-out go2" data-act="nac">Naclauf ${svg('arrow')}</button>`}
       </div>
     </div></section>`;
   document.getElementById('content').scrollTop=_sc;
@@ -1183,8 +1197,9 @@ function renderBbt(s,c,P,_sc){
   root.querySelector('[data-act=bedit]').onclick=()=>openBbtWizard(s,c,P,id,true);
   root.querySelectorAll('[data-sig]').forEach(x=>x.onclick=()=>{b.sigma=x.dataset.sig;save();root.querySelectorAll('[data-sig]').forEach(y=>y.classList.toggle('on',y===x));
     const sb=root.querySelector('[data-sb="'+id+'"]');if(sb){sb.className='sp-sig '+(b.sigma==='OK'?'ok':'nok');sb.title='Encodage Sigma '+b.sigma;sb.textContent='Sigma '+b.sigma;}});
-  root.querySelector('[data-act=next]').onclick=()=>bbtCheck(s,c,P,'bbt');
-  root.querySelector('[data-act=nac]').onclick=()=>bbtCheck(s,c,P,'naclauf');
+  const bn=root.querySelector('[data-act=next]');if(bn)bn.onclick=()=>bbtCheck(s,c,P,'bbt');
+  const bc=root.querySelector('[data-act=nac]');if(bc)bc.onclick=()=>bbtCheck(s,c,P,'naclauf');
+  stepNav(root,s,c,P);
   clearInterval(cycleTimer);
   cycleTimer=setInterval(()=>{const el=document.getElementById('fDur');if(el)el.textContent=dureeDepuis(c);else clearInterval(cycleTimer);},30000);
   document.getElementById('fEnd').onclick=()=>finirCycle(s,c);
@@ -1251,7 +1266,7 @@ function openBbtWizard(s,c,P,id,edit){
         if(edit){Object.assign(c[id],{epi:bd.epi,bbt:bd.bbt,type:bd.type,cond:bd.cond,tbatch:bd.t});saveCycle(c);renderCycle(s,c,P);toast(stepName(id)+' modifié');return;}
         const prev=c.etape||'vorlauf';const hd=(c[prev]||{}).hf||'';
         c[id]={hd,hf:'',epi:bd.epi,bbt:bd.bbt,type:bd.type,cond:bd.cond,tbatch:bd.t,fats:[{fat:'',pct:'',type:'',vol:''}],plts:[],adds:{},sigma:'NOK'};
-        c.faites=[...new Set([...(c.faites||[]),prev])];c.etape=id;saveCycle(c);renderCycle(s,c,P);
+        c.faites=[...new Set([...(c.faites||[]),prev])];c.etape=id;viewStep=null;saveCycle(c);renderCycle(s,c,P);
         toast(stepName(prev)+' terminé ✓ — '+stepName(id)+' commencé');}
     });
   };
