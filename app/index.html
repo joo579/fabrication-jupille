@@ -495,6 +495,11 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .sp-sum b{font-size:15px;color:#1a1512}
 .sp-sum span+span::before{content:"·";margin-right:14px;color:#b9aca2}
 .sum-sig{font-weight:800}.sum-sig.ok{color:#1e9e57}.sum-sig.nok{color:#d93025}
+.btn-out{display:flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:12px;border:2px solid var(--accent);color:var(--accent-txt);background:#fff;font-size:18px;font-weight:700;transition:background .15s}
+.btn-out:hover{background:color-mix(in srgb,var(--accent) 10%,#fff)}
+.btn-out svg.i{width:20px;height:20px;stroke-width:2}
+.vfoot .btn-acc.go{margin-left:auto}
+@media (max-width:1500px){.btn-out{height:46px;font-size:16px}}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#222;border:1px solid #3a3a3a;border-left:3px solid var(--accent);color:#eee;padding:12px 18px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -841,9 +846,28 @@ const epiOf=f=>{const e=getEpis().find(x=>x.fats.includes(String(f)));return e?e
 const num=x=>{if(x==null||x==='')return null;const n=parseFloat(String(x).replace(',','.').replace(/\s/g,''));return isNaN(n)?null:n};
 const fmtN=n=>String(Math.round(n*100)/100).replace('.',',');
 function saveCycle(c){store.set(cycleKey(),c)}
+const STEP_N={vorlauf:'Vorlauf',bbt:'1er BBT',naclauf:'Naclauf'};
+/* Données de l'étape en cours (Vorlauf, puis Naclauf : même écran, données séparées) */
 function vl(c){
-  if(!c.vorlauf) c.vorlauf={hd:c.heure||'',hf:'',plt:'',total:'',fat1:'',fat2:'',fat2on:false,blend1:'100',sigma:'NOK'};
-  return c.vorlauf;
+  const id=c.etape||'vorlauf';
+  if(!c[id]){
+    const prev=(c.faites||[]).slice(-1)[0];
+    const hd=id==='vorlauf'?(c.heure||''):((c[prev]||{}).hf||'');   // le Naclauf commence à la fin de l'étape précédente
+    c[id]={hd,hf:'',plt:'',total:'',fat1:'',fat2:'',fat2on:false,blend1:'100',sigma:'NOK'};
+  }
+  return c[id];
+}
+function avancer(s,c,P,dest){
+  if(dest==='bbt'){renderCycle(s,c,P);toast(STEP_N[c.etape||'vorlauf']+' complet ✓ — l’étape « 1er BBT » arrive bientôt');return;}
+  if(dest==='fin'){finirCycle(s,c);return;}
+  const cur=c.etape||'vorlauf';
+  c.faites=[...new Set([...(c.faites||[]),cur])];c.etape=dest;saveCycle(c);
+  renderCycle(s,c,P);toast(STEP_N[cur]+' terminé ✓ — '+STEP_N[dest]+' commencé');
+}
+function finirCycle(s,c){
+  if(!confirm(`Terminer le cycle n° ${c.numero} ?`)) return;
+  const hist=store.get('hist_'+poste,[]);hist.unshift({...c,fin:new Date().toISOString()});store.set('hist_'+poste,hist);
+  store.set(cycleKey(),null);toast(`Cycle n° ${c.numero} terminé`);renderFiltration(s);
 }
 const two=v=>!!(v.fat2on||v.fat2);
 function calcV(v){
@@ -855,6 +879,7 @@ function calcV(v){
 let cycleStep='vorlauf', stepOpen=null;
 function renderCycle(s,c,P){
   const _sc=document.getElementById('content').scrollTop;
+  cycleStep=c.etape||'vorlauf';
   const v=vl(c);
   const steps=[{id:'vorlauf',n:'Vorlauf'},{id:'bbt',n:'1er BBT',off:true},{id:'naclauf',n:'Naclauf',off:true}];
   const ico={layers:'<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".0"/>',info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".5" fill="currentColor"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',plus:'<circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/>'};
@@ -869,13 +894,13 @@ function renderCycle(s,c,P){
       <button class="btn-acc sm cb-end" id="fEnd">Terminer le cycle</button>
     </div>
     <div class="steps3">${steps.filter(st=>st.id===cycleStep||(c.faites||[]).includes(st.id)).map(st=>{
-        const sg=st.id==='vorlauf'?v.sigma:((c[st.id]||{}).sigma||'NOK');const cur=st.id===cycleStep;
+        const sg=(c[st.id]||{}).sigma||'NOK';const cur=st.id===cycleStep;
         return `<div class="sp${cur?' cur':' done'}">
           ${cur?'<i class="sp-live"></i>':'<i class="sp-ok">✓</i>'}${st.n}<span class="sp-sig ${sg==='OK'?'ok':'nok'}" data-sb="${st.id}" title="Encodage Sigma ${sg}">Sigma ${sg}</span></div>`}).join('<i class="sp-line"></i>')}</div>
 
     <div class="vcard2">
       <div class="vh2">
-        <div class="vh-t"><b class="acc">01</b> Vorlauf</div><i class="vsepx"></i>
+        <div class="vh-t">${STEP_N[cycleStep]}</div><i class="vsepx"></i>
         <span class="pill"><i class="pdot"></i>En cours</span>
         <div class="vh-times"><i class="vsepx"></i>
           <label>Début<span class="tbox"><input type="time" data-v="hd" value="${esc(v.hd)}"></span></label><i class="vsepx"></i>
@@ -912,7 +937,9 @@ function renderCycle(s,c,P){
         </div>
       </div>
       <div class="vfoot">
-        <button class="btn-acc go" data-act="next">Passer au 1er BBT ${svg('arrow')}</button>
+        ${cycleStep==='naclauf'?`<button class="btn-acc go" data-act="finish">Terminer le cycle ${svg('arrow')}</button>`
+        :`<button class="btn-acc go" data-act="next">Passer au 1er BBT ${svg('arrow')}</button>
+        <button class="btn-out go2" data-act="nac">Naclauf ${svg('arrow')}</button>`}
       </div>
     </div></section>`;
   document.title=s.label+' · Fabrication Jupille';
@@ -924,7 +951,7 @@ function renderCycle(s,c,P){
   refresh();
   root.querySelectorAll('[data-v]').forEach(inp=>inp.oninput=()=>{v[inp.dataset.v]=inp.value;inp.classList.remove('bad');saveCycle(c);refresh();});
   root.querySelectorAll('[data-sig]').forEach(b=>b.onclick=()=>{v.sigma=b.dataset.sig;saveCycle(c);root.querySelectorAll('[data-sig]').forEach(x=>x.classList.toggle('on',x===b));
-    const sb=root.querySelector('[data-sb=vorlauf]');if(sb){sb.className='sp-sig '+(v.sigma==='OK'?'ok':'nok');sb.title='Encodage Sigma '+v.sigma;sb.textContent='Sigma '+v.sigma;}fillSum();});
+    const sb=root.querySelector('[data-sb="'+cycleStep+'"]');if(sb){sb.className='sp-sig '+(v.sigma==='OK'?'ok':'nok');sb.title='Encodage Sigma '+v.sigma;sb.textContent='Sigma '+v.sigma;}fillSum();});
   root.querySelector('[data-act=plt]').onclick=()=>openModal('Choisir le PLT','',`<div class="mgrid g5">${getPlts().map(n=>`<button class="mbtn${String(n)===String(v.plt)?' on':''}" data-pick="${n}"><small>PLT</small><b>${n}</b></button>`).join('')}</div>`,val=>{v.plt=val;saveCycle(c);renderCycle(s,c,P);toast('PLT '+val+' sélectionné');});
   function fillSum(){const el=document.getElementById('spSum');if(!el)return;
     if(stepOpen==='vorlauf'){const k=calcV(v);const fats=[v.fat1,v.fat2].filter(Boolean).join(' + ');
@@ -946,14 +973,12 @@ function renderCycle(s,c,P){
   root.querySelectorAll('[data-act=fat]').forEach(b=>b.onclick=()=>pickFat(v,b.dataset.slot,()=>{saveCycle(c);renderCycle(s,c,P);}));
   const add=root.querySelector('[data-act=addfat2]');if(add)add.onclick=()=>{v.fat2on=true;v.blend1='';saveCycle(c);renderCycle(s,c,P);};
   const del=root.querySelector('[data-act=delfat2]');if(del)del.onclick=()=>{v.fat2on=false;v.fat2='';v.blend1='100';saveCycle(c);renderCycle(s,c,P);};
-  root.querySelector('[data-act=next]').onclick=()=>openCheck(s,c,P);
+  const bNext=root.querySelector('[data-act=next]');if(bNext)bNext.onclick=()=>openCheck(s,c,P,null,'bbt');
+  const bNac=root.querySelector('[data-act=nac]');if(bNac)bNac.onclick=()=>openCheck(s,c,P,null,'naclauf');
+  const bFin=root.querySelector('[data-act=finish]');if(bFin)bFin.onclick=()=>openCheck(s,c,P,null,'fin');
   clearInterval(cycleTimer);
   cycleTimer=setInterval(()=>{const el=document.getElementById('fDur');if(el)el.textContent=dureeDepuis(c);else clearInterval(cycleTimer);},30000);
-  document.getElementById('fEnd').onclick=()=>{
-    if(!confirm(`Terminer le cycle n° ${c.numero} ?`)) return;
-    const hist=store.get('hist_'+poste,[]);hist.unshift({...c,fin:new Date().toISOString()});store.set('hist_'+poste,hist);
-    store.set(cycleKey(),null);toast(`Cycle n° ${c.numero} terminé`);renderFiltration(s);
-  };
+  document.getElementById('fEnd').onclick=()=>finirCycle(s,c);
 }
 
 /* Contrôle « Vorlauf incomplet » : liste des champs manquants, remplissables directement */
@@ -962,10 +987,12 @@ function vMissing(v){const m=[];
   if(two(v)&&!v.fat2)m.push('fat2'); if(num(v.total)==null)m.push('total');
   if(two(v)&&(num(v.blend1)==null||num(v.blend1)<0||num(v.blend1)>100))m.push('blend1');
   return m;}
-function openCheck(s,c,P,keep){
+function openCheck(s,c,P,keep,dest){
+  dest=dest||'bbt';const stepN=STEP_N[c.etape||'vorlauf'];
+  const destN=dest==='fin'?'de terminer le cycle':dest==='bbt'?'de passer au 1er BBT':'de passer au Naclauf';
   const v=vl(c);
   const miss=keep||vMissing(v);
-  if(!miss.length){renderCycle(s,c,P);toast('Vorlauf complet ✓ — l’étape « 1er BBT » arrive bientôt');return;}
+  if(!miss.length){avancer(s,c,P,dest);return;}
   const row=(lbl,ctrl,ok)=>`<div class="ck-row${ok?' ok':''}"><span class="ck-l"><i class="ck-dot"></i>${lbl}</span><div class="ck-c">${ctrl}</div></div>`;
   const R={
     hf:()=>row('Heure de fin',`<input type="time" class="ck-in" data-ck="hf" value="${esc(v.hf)}">`,!!v.hf),
@@ -977,7 +1004,7 @@ function openCheck(s,c,P,keep){
   };
   let m=document.getElementById('modal');if(!m){m=document.createElement('div');m.id='modal';document.body.appendChild(m);}
   m.innerHTML=`<div class="mbd"></div><div class="mdlg ck" role="dialog" aria-modal="true">
-    <div class="mh"><span class="ck-warn">!</span><div><small>Vorlauf incomplet</small><h2>Avant de passer au 1er BBT</h2></div><button class="mx" title="Fermer">×</button></div>
+    <div class="mh"><span class="ck-warn">!</span><div><small>${stepN} incomplet</small><h2>Avant ${destN}</h2></div><button class="mx" title="Fermer">×</button></div>
     <p class="ck-p">Complète ${miss.length>1?'les champs suivants':'le champ suivant'} :</p>
     <div class="ck-list">${miss.map(k=>R[k]()).join('')}</div>
     <div class="ck-f"><button class="btn-ghost sm" data-ckclose>Plus tard</button><button class="btn-acc" data-ckgo>Valider et continuer ${svg('arrow')}</button></div>
@@ -989,12 +1016,12 @@ function openCheck(s,c,P,keep){
   m.querySelectorAll('[data-ck]').forEach(inp=>inp.oninput=()=>{v[inp.dataset.ck]=inp.value;saveCycle(c);
     const k=inp.dataset.ck;mark(inp,k==='hf'?!!v.hf:k==='total'?num(v.total)!=null:!(num(v.blend1)==null||num(v.blend1)<0||num(v.blend1)>100));inp.classList.remove('bad');});
   m.querySelectorAll('[data-ckplt]').forEach(b=>b.onclick=()=>{v.plt=b.dataset.ckplt;saveCycle(c);m.querySelectorAll('[data-ckplt]').forEach(x=>x.classList.toggle('on',x===b));mark(b,true);});
-  m.querySelectorAll('[data-ckfat]').forEach(b=>b.onclick=()=>pickFat(v,b.dataset.ckfat,()=>{saveCycle(c);openCheck(s,c,P,miss);}));
+  m.querySelectorAll('[data-ckfat]').forEach(b=>b.onclick=()=>pickFat(v,b.dataset.ckfat,()=>{saveCycle(c);openCheck(s,c,P,miss,dest);}));
   m.querySelector('[data-ckgo]').onclick=()=>{
     const still=vMissing(v);
     if(still.length){m.querySelectorAll('.ck-row:not(.ok)').forEach(r=>{r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake');});
       const f=m.querySelector('.ck-row:not(.ok) input');if(f){f.classList.add('bad');f.focus();}return;}
-    m.hidden=true;m.innerHTML='';renderCycle(s,c,P);toast('Vorlauf complet ✓ — l’étape « 1er BBT » arrive bientôt');
+    m.hidden=true;m.innerHTML='';avancer(s,c,P,dest);
   };
   const f=m.querySelector('.ck-row:not(.ok) input');if(f)f.focus();
 }
@@ -1029,7 +1056,7 @@ function renderReglages(){
   const chips=(list,kind,extra='')=>sortNum(list).map(x=>`<span class="chip">${esc(x)}<button data-del="${kind}" data-v="${esc(x)}" ${extra} title="Supprimer">×</button></span>`).join('')||'<span class="none">Aucune</span>';
   document.getElementById('content').innerHTML=`<section class="page">
     <div class="kick">Fabrication · Jupille</div><h1>Réglages</h1><div class="rule"></div>
-    <p class="rg-intro">Ces listes sont utilisées pour JF1 et JF2 dans le Vorlauf.</p>
+    <p class="rg-intro">Ces listes sont utilisées pour JF1 et JF2 dans le Vorlauf et le Naclauf.</p>
     <div class="fcard rg">
       <div class="rg-h"><div><div class="fc-t">PLT</div><div class="fc-s">Numéros proposés dans « Choisir le PLT »</div></div></div>
       <div class="chips">${chips(plts,'plt')}</div>
