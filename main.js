@@ -63,6 +63,7 @@ if (!app.requestSingleInstanceLock()) {
           detail: 'Clique sur « Redémarrer maintenant » : le logiciel se relance tout seul avec la nouvelle version.'
         }).then(r => {
           dialogOpen = false;
+          if (win && !win.isDestroyed()) { win.focus(); win.webContents.focus(); } // rend la saisie au logiciel
           if (r.response === 0) {
             setImmediate(() => autoUpdater.quitAndInstall(true, true)); // installation silencieuse + relance automatique
           } else {
@@ -76,7 +77,7 @@ if (!app.requestSingleInstanceLock()) {
 
       check();
       setInterval(check, 5 * 60 * 1000);
-      win.on('focus', () => { if (Date.now() - lastCheck > 60 * 1000) check(); });
+      win.on('focus', () => { win.webContents.focus(); if (Date.now() - lastCheck > 60 * 1000) check(); });
     }
   });
 

@@ -788,6 +788,16 @@ input[type=time]{cursor:pointer}
 .vt3 input:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
 @media (max-width:1700px){.vt3 input{height:42px;padding:3px 12px}}
 @media (max-width:1500px){.vt3 input{height:38px;padding:2px 10px}}
+
+#askm[hidden]{display:none}
+#askm{position:fixed;inset:0;z-index:96;display:grid;place-items:center}
+.ask{position:relative;background:#fff;border-radius:18px;padding:22px 24px 18px;width:min(440px,calc(100vw - 24px));box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:"Segoe UI",var(--sans);color:#1a1512}
+.ask h2{margin:0;font-size:22px;font-weight:800}
+.ask p{margin:8px 0 0;color:#5d544e;font-size:15px}
+.ask-in{display:block;width:100%;box-sizing:border-box;margin-top:14px;height:46px;border:2px solid #1a1512;border-radius:10px;padding:0 14px;font:inherit;font-size:18px;outline:none}
+.ask-in:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.ask-f{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.ask-f button{height:44px;padding:0 18px;margin:0;font-size:15px}
+.ask-f .btn-acc.danger{background:#d93025;border-color:#d93025}
 </style>
 </head>
 <body>
@@ -1120,7 +1130,9 @@ function avancer(s,c,P,dest){
   renderCycle(s,c,P);toast(stepName(cur)+' terminé ✓ — '+stepName(dest)+' commencé');
 }
 function finirCycle(s,c){
-  if(!confirm(`Terminer le cycle n° ${c.numero} ?`)) return;
+  askDlg({title:`Terminer le cycle n° ${c.numero} ?`,msg:'Le cycle sera rangé dans l’historique.',ok:'Terminer le cycle'},()=>finirCycleOk(s,c));
+}
+function finirCycleOk(s,c){
   const hist=store.get('hist_'+poste,[]);hist.unshift({...c,fin:new Date().toISOString()});store.set('hist_'+poste,hist);
   store.set(cycleKey(),null);toast(`Cycle n° ${c.numero} terminé`);renderRail();
   if(current==='filtration') renderFiltration(s);
@@ -1502,6 +1514,20 @@ function pickFat(v,slot,done,opts){
   if(!epis.length){toast('Aucune FAT : ajoute-les dans Réglages');return;}
   epiOf(v[slot])&&epis.some(e=>e.epi===epiOf(v[slot]))?step2(epiOf(v[slot])):step1();
 }
+/* Boîte de dialogue maison (remplace confirm/prompt qui bloquent la saisie dans Electron) */
+function askDlg(o,cb){
+  let m=document.getElementById('askm');if(!m){m=document.createElement('div');m.id='askm';document.body.appendChild(m);}
+  m.innerHTML=`<div class="clk-bd"></div><div class="ask" role="dialog" aria-modal="true"><h2>${esc(o.title)}</h2>${o.msg?`<p>${esc(o.msg)}</p>`:''}
+    ${o.input?`<input class="ask-in" placeholder="${esc(o.input)}" inputmode="numeric">`:''}
+    <div class="ask-f"><button type="button" class="btn-ghost sm" data-x>Annuler</button><button type="button" class="btn-acc sm${o.danger?' danger':''}" data-ok>${esc(o.ok||'OK')}</button></div></div>`;
+  m.hidden=false;const inp=m.querySelector('.ask-in');
+  const close=()=>{m.hidden=true;m.innerHTML='';document.removeEventListener('keydown',key,true);};
+  const ok=()=>{const v=inp?inp.value.trim():true;if(inp&&!v){inp.focus();return;}close();cb(v);};
+  const key=e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();close();}else if(e.key==='Enter'){e.preventDefault();ok();}};
+  document.addEventListener('keydown',key,true);
+  m.querySelector('.clk-bd').onclick=close;m.querySelector('[data-x]').onclick=close;m.querySelector('[data-ok]').onclick=ok;
+  (inp||m.querySelector('[data-ok]')).focus();
+}
 /* ================= HORLOGE (sélecteur d'heure) ================= */
 function openClock(val,title,onOk){
   let o=document.getElementById('clockm');if(!o){o=document.createElement('div');o.id='clockm';document.body.appendChild(o);}
@@ -1600,10 +1626,10 @@ function renderReglages(){
     setTimeout(()=>{const n=root.querySelector(`[data-add="${f.dataset.add}"]${f.dataset.k?`[data-k="${f.dataset.k}"]`:''} input`);if(n)n.focus();},0);
   });
   root.querySelectorAll('[data-delepi]').forEach(b=>b.onclick=()=>{const e=epis[+b.dataset.delepi];
-    if(!confirm(`Supprimer l’EPI ${e.epi} et ses ${e.fats.length} FAT ?`))return;epis.splice(+b.dataset.delepi,1);saveE(epis);});
-  root.querySelector('[data-act=addepi]').onclick=()=>{const n=prompt('Numéro du nouvel EPI :');if(!n||!n.trim())return;
-    if(epis.some(e=>e.epi===n.trim()))return toast('EPI '+n.trim()+' existe déjà');epis.push({epi:n.trim(),fats:[]});saveE(epis);};
-  root.querySelector('[data-act=reset]').onclick=()=>{if(!confirm('Rétablir les FAT et PLT d’origine ?'))return;store.set('reglages_epis',null);store.set('reglages_plts',null);renderReglages();toast('Valeurs d’origine rétablies');};
+    askDlg({title:`Supprimer l’EPI ${e.epi} ?`,msg:`Ses ${e.fats.length} FAT seront aussi supprimées.`,ok:'Supprimer',danger:true},()=>{epis.splice(+b.dataset.delepi,1);saveE(epis);});});
+  root.querySelector('[data-act=addepi]').onclick=()=>askDlg({title:'Nouvel EPI',input:'Numéro de l’EPI',ok:'Ajouter'},n=>{
+    if(epis.some(e=>e.epi===n))return toast('EPI '+n+' existe déjà');epis.push({epi:n,fats:[]});saveE(epis);});
+  root.querySelector('[data-act=reset]').onclick=()=>askDlg({title:'Rétablir les FAT et PLT d’origine ?',msg:'Tes modifications des listes seront perdues.',ok:'Rétablir',danger:true},()=>{store.set('reglages_epis',null);store.set('reglages_plts',null);renderReglages();toast('Valeurs d’origine rétablies');});
   root.querySelector('[data-act=back]').onclick=()=>{const t=prevCurrent||sectionsDuPoste()[0].id;prevCurrent=null;go(t);};
 }
 
