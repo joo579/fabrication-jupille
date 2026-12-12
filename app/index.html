@@ -1026,6 +1026,43 @@ input[type=time]{cursor:pointer}
   .bb3 .fld3.big{height:44px;font-size:18px}.bb3 .addf3{font-size:16px}.bb3 .addf3 svg.i{width:26px;height:26px}
   .bb3 .vf3 .dl3.sigl{font-size:18px}.bb3 .vf3 .seg.sm .sg{height:40px;min-width:62px;font-size:16px}.bb3 .vf3 .btn-acc.go,.bb3 .vf3 .btn-out.go2{height:42px;font-size:16px}
 }
+
+/* ---- Tout sur une page sans défiler (vues du cycle) ---- */
+.cyc.page{padding-top:18px;padding-bottom:12px}
+.cyc .vcard2{margin:14px auto 0}
+.bb3 .fr5 .pick3.sm{padding:0 8px 0 10px}
+.bb3 .fr5{grid-template-columns:.55fr 1fr .75fr 1.7fr .85fr 22px}
+@media (max-height:1000px){
+  .cyc.page{padding:12px 24px 8px}
+  .cyc .vcard2{margin-top:10px;padding:12px 16px}
+  .cyc .steps3 .sp{height:40px}
+  .bb3 .vh3{min-height:54px;padding:6px 16px}
+  .bb3 .bcols3,.bb3 .bad3{margin-top:12px}.bb3 .bcols3{gap:12px}
+  .bb3 .vb3-h{min-height:42px;padding:6px 14px 6px 18px}.bb3 .vb3-h>b{font-size:20px}.bb3 .vb3-h>b svg.i{width:24px;height:24px}
+  .bb3 .bft{padding:4px 12px 6px 18px}.bb3 .bpl{padding:6px 14px 6px 18px}
+  .bb3 .fr5{min-height:40px}.bb3 .fr5.hd{min-height:24px}.bb3 .pr5{min-height:44px}.bb3 .pr5.hd{min-height:24px}
+  .bb3 .fr5 .pick3.sm,.bb3 .pr5 .pick3.sm{height:36px}.bb3 .bl3 input{height:34px}.bb3 .fld3.big.sm2{height:36px}
+  .bb3 .addf3{margin-top:2px;padding:2px}.bb3 .addf3 svg.i{width:26px;height:26px}.bb3 .bz3-e{padding:4px 0 2px}
+  .bb3 .adds3{padding:8px 16px 12px;gap:8px}.bb3 .ad3{gap:4px}.bb3 .ad3 input{height:36px}
+  .bb3 .eau3.bin{padding:10px 16px 12px}.bb3 .fld3.big{height:42px}
+  .bb3 .vf3{margin-top:12px;padding:6px 10px 6px 18px}.bb3 .vf3 .seg.sm .sg,.bb3 .vf3 .btn-acc.go,.bb3 .vf3 .btn-out.go2{height:40px}
+  .vl3:not(.bb3) .vh3{min-height:56px}
+}
+@media (max-height:800px){
+  .cyc.page{padding:8px 18px 6px}
+  .cyc .vcard2{margin-top:8px;padding:10px 12px}
+  .cyc .steps3 .sp{height:34px}
+  .bb3 .vh3{min-height:46px;padding:4px 12px}.bb3 .vh-t{font-size:20px}.bb3 .bh3>.bh-c{font-size:17px}.bb3 .bh-ed{height:34px}
+  .bb3 .bcols3,.bb3 .bad3{margin-top:8px}.bb3 .bcols3{gap:8px}
+  .bb3 .vb3-h{min-height:34px;padding:4px 12px 4px 14px}.bb3 .vb3-h>b{font-size:17px;gap:10px}.bb3 .vb3-h>b svg.i{width:20px;height:20px}
+  .bb3 .fr5{min-height:36px}.bb3 .fr5.hd{min-height:20px;font-size:13px}.bb3 .pr5{min-height:38px}.bb3 .pr5.hd{min-height:20px;font-size:13px}
+  .bb3 .fr5 .pick3.sm,.bb3 .pr5 .pick3.sm{height:32px}.bb3 .bl3 input{height:30px}.bb3 .fld3.big.sm2{height:32px;font-size:16px}
+  .bb3 .addf3{font-size:15px}.bb3 .addf3 svg.i{width:22px;height:22px}.bb3 .bz3-e{font-size:16px}
+  .bb3 .adds3{padding:6px 12px 8px;gap:6px}.bb3 .ad3 span{font-size:12px}.bb3 .ad3 input{height:32px}
+  .bb3 .eau3.bin{padding:6px 12px 8px}.bb3 .fld3.big{height:36px;font-size:17px}
+  .bb3 .vf3{margin-top:8px;padding:4px 8px 4px 14px}.bb3 .vf3 .dl3.sigl{font-size:16px}
+  .bb3 .vf3 .seg.sm .sg,.bb3 .vf3 .btn-acc.go,.bb3 .vf3 .btn-out.go2{height:36px;font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -1613,7 +1650,7 @@ function renderBbt(s,c,P,_sc){
           <div class="ftab3 bft">
             <div class="fr5 hd"><span></span><span>N° FAT</span><span>%</span><span>Bière</span><span>Volume</span><span></span></div>
             ${b.fats.map((r,k)=>`<div class="fr5"><b>${n>1?'FAT '+(k+1):'FAT'}</b>
-              <button type="button" class="pick3 sm" data-bfat="${k}">${r.fat?esc(r.fat):'<em>Choisir</em>'}${svg('chev')}</button>
+              <button type="button" class="pick3 sm" data-bfat="${k}">${r.fat?esc(r.fat):'<em>N°</em>'}${svg('chev')}</button>
               ${n===1?'<b class="pc3">100 %</b>':k===n-1?`<b class="pc3${rp!=null&&rp<=0?' bad':''}" id="bRest">${rp==null?'—':fmtN(rp)+' %'}</b>`
                 :`<span class="bl3"><input data-fp="${k}" inputmode="decimal" placeholder="—" value="${esc(r.pct)}"><em>%</em></span>`}
               <button type="button" class="pick3 sm bt" data-ftype="${k}">${r.type?`<span class="pk-t">${esc(r.type)}</span>`:'<em>Bière</em>'}${svg('chev')}</button>
