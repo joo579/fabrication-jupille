@@ -817,6 +817,110 @@ input[type=time]{cursor:pointer}
 .hdel{display:inline-grid;place-items:center;width:34px;height:34px;border:1.5px solid transparent;border-radius:9px;background:none;color:#9a8d84;cursor:pointer}
 .hdel svg.i{width:19px;height:19px;stroke-width:1.8}
 .hdel:hover{color:#d93025;border-color:#f1c4bf;background:#fff5f4}
+
+/* ---- Assistant BBT v2 (maquette) ---- */
+.mdlg.wiz.w2{padding:0;border-radius:22px}
+.mdlg.wiz.w2.s1{width:min(1100px,calc(100vw - 24px));max-width:none}
+.w2 .mh{margin:0;padding:24px 26px 20px 34px;border-bottom:1.5px solid #e4e1de;margin:0 22px 0 0;margin-left:0}
+.w2 .mh{margin:0 22px;padding:22px 4px 18px 12px}
+.w2 .mh small{font-size:19px;font-weight:600;color:#5b524c}.w2 .mh h2{font-size:38px;font-weight:800;margin-top:4px;line-height:1.1}
+.w2 .wdots{display:flex;align-items:center;gap:0;margin-left:auto;margin-right:0}
+.w2 .wdots i{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #6b625b;box-sizing:border-box}
+.w2 .wdots i.on{background:var(--accent);border-color:var(--accent)}
+.w2 .wdots i.done{background:#1e9e57;border-color:#1e9e57}
+.w2 .wdots u{width:44px;height:2px;background:#6b625b}
+.w2 .wvs{width:1.5px;height:40px;background:#d7d2ce;margin:0 18px 0 30px}
+.w2 .mh .mx{width:56px;height:56px;border-radius:14px;background:#f2f1f0;font-size:34px;font-weight:300;display:grid;place-items:center;color:#1a1512;border:0}
+.w2 .mh .mx:hover{background:#e6e4e2}
+.w2 .wbody{padding:22px 22px 0}
+.wsec{background:#f3f2f1;border-radius:18px;padding:16px 18px 22px;margin-bottom:22px}
+.wsec:last-child{margin-bottom:0}
+.wsec-h{display:flex;align-items:center;gap:20px;font-size:28px;font-weight:800;margin-bottom:16px}
+.wsec-h i{font-style:normal;display:grid;place-items:center;width:54px;height:42px;border-radius:10px;background:#e9e7e5;font-size:22px;font-weight:800}
+.wepis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.wepi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:132px;border:1.5px solid #cfcac6;border-radius:14px;background:#fff;font:inherit;color:#1a1512;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.wepi b{font-size:34px;font-weight:800}.wepi span{font-size:22px;color:#3d3632}
+.wepi:hover{border-color:var(--accent)}
+.wepi.on{background:color-mix(in srgb,var(--accent) 14%,#fff);border:3px solid var(--accent)}
+.wnums{display:grid;gap:14px}
+.wnum{height:74px;border:1.5px solid #cfcac6;border-radius:12px;background:#fff;font:inherit;font-size:26px;font-weight:800;color:#1a1512;cursor:pointer}
+.wnum:hover{border-color:var(--accent)}
+.wnum.on{background:color-mix(in srgb,var(--accent) 14%,#fff);border:3px solid var(--accent)}
+.wsec-e{height:74px;display:grid;place-items:center;border:1.5px dashed #cfcac6;border-radius:12px;color:#7a6d64;font-size:18px;font-style:italic}
+.w2 .wfoot{margin:30px 22px 0;padding:22px 0 24px;border-top:1.5px solid #e4e1de}
+.w2 .wgo{height:58px;padding:0 28px 0 32px;font-size:24px;border-radius:12px}
+.w2 .wgo:disabled{opacity:1;background:#dcdbda;border-color:#dcdbda;color:#8a8580;box-shadow:none}
+.w2 .wgo svg.i{width:24px;height:24px}
+.w2:not(.s1) .wbody>.wl:first-child{margin-top:0}
+@media (max-width:1500px),(max-height:800px){
+  .w2 .mh{padding:16px 4px 14px 10px}.w2 .mh small{font-size:15px}.w2 .mh h2{font-size:28px}
+  .w2 .wdots i{width:16px;height:16px}.w2 .wdots u{width:32px}.w2 .mh .mx{width:46px;height:46px;font-size:28px}.w2 .wvs{margin:0 14px 0 22px;height:32px}
+  .w2 .wbody{padding:16px 18px 0}
+  .wsec{padding:12px 14px 16px;margin-bottom:16px}.wsec-h{font-size:21px;gap:14px;margin-bottom:12px}.wsec-h i{width:44px;height:34px;font-size:18px}
+  .wepis{gap:12px}.wepi{height:96px}.wepi b{font-size:26px}.wepi span{font-size:17px}
+  .wnums{gap:10px}.wnum{height:56px;font-size:21px}.wsec-e{height:56px}
+  .w2 .wfoot{margin:20px 18px 0;padding:16px 0 18px}.w2 .wgo{height:48px;font-size:19px}
+}
+
+.w2cols{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:stretch}
+.w2cols .wsec{margin:0;padding:16px 16px 18px}
+.wsec-h2{display:flex;align-items:center;gap:16px;font-size:27px;font-weight:800;margin:2px 4px 14px}
+.wsec-h2 svg.i{width:30px;height:30px;stroke-width:1.6}
+.wsrch{display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;border:1.5px solid #cfcac6;border-radius:10px;background:#fff;margin-bottom:14px;cursor:text}
+.wsrch svg.i{width:22px;height:22px;stroke-width:2}
+.wsrch input{flex:1;border:0;outline:none;background:none;font:inherit;font-size:19px;color:#1a1512}
+.wsrch:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.wdeg{margin:0 0 14px}
+.wbeers{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.wbt{height:50px;padding:0 4px;border:1.5px solid #dcd7d3;border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:700;color:#1a1512;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbt:hover{border-color:var(--accent)}
+.wbt.on,.wcd.on{background:color-mix(in srgb,var(--accent) 14%,#fff);border:2px solid var(--accent)}
+.wcond{display:flex;flex-direction:column;gap:18px}
+.wcond .wsec-h2{margin-bottom:0;font-size:24px;gap:12px}
+.wcd{flex:1;min-height:96px;display:flex;align-items:center;gap:26px;padding:0 26px;border:1.5px solid #dcd7d3;border-radius:12px;background:#fff;font:inherit;color:#1a1512;cursor:pointer;text-align:left}
+.wcd svg.i{width:38px;height:38px;stroke-width:1.5;flex:none}
+.wcd .ci2{display:flex;align-items:flex-end;gap:2px}.wcd .ci2 svg.i{width:30px;height:30px}.wcd .ci2 svg.i+svg.i{width:34px;height:38px}
+.wcd b{font-size:24px;font-weight:800}
+.wcd.on svg.i{color:var(--accent)}
+.wcd:hover{border-color:var(--accent)}
+.w2 .wfoot .wback{display:flex;align-items:center;gap:12px;height:54px;padding:0 24px;font-size:20px;font-weight:700;border-radius:12px;margin:0}
+.w2 .wfoot .wback svg.i{transform:rotate(180deg);width:22px;height:22px}
+.wsum2{background:#f1ece8;border-radius:12px;padding:0 40px;height:54px;display:grid;place-items:center;font-size:24px;font-weight:700;color:#1a1512;max-width:50%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wsum2.off{font-size:16px;font-weight:600;color:#8a8580;background:#f5f3f1}
+@media (max-width:1500px),(max-height:800px){
+  .w2cols{grid-template-columns:1fr 230px;gap:12px}.w2cols .wsec{padding:12px 12px 14px}
+  .wsec-h2{font-size:20px;gap:12px;margin-bottom:10px}.wsec-h2 svg.i{width:24px;height:24px}
+  .wsrch{height:40px;margin-bottom:10px}.wsrch input{font-size:16px}
+  .wbeers{gap:7px}.wbt{height:40px;font-size:14px}
+  .wcond{gap:12px}.wcond .wsec-h2{font-size:19px;gap:10px}.wcd{min-height:70px;gap:18px;padding:0 18px}.wcd svg.i{width:30px;height:30px}.wcd .ci2 svg.i{width:24px;height:24px}.wcd .ci2 svg.i+svg.i{width:26px;height:30px}.wcd b{font-size:20px}
+  .w2 .wfoot .wback{height:46px;font-size:17px;padding:0 18px}.wsum2{height:46px;font-size:19px;padding:0 28px}
+}
+
+.w3cols{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}
+.w3cols .wsec{margin:0;padding:18px 22px 26px}
+.wsec-h3{font-size:30px;font-weight:800;margin-bottom:18px}
+.wtb{display:flex;flex-direction:column}
+.tb3{margin-top:18px}
+.tb3 input{width:100%;box-sizing:border-box;height:76px;border:1.5px solid #bdb7b2;border-radius:12px;background:#fff;padding:0 24px;font:inherit;font-size:36px;font-weight:800;letter-spacing:3px;color:#1a1512;outline:none;font-variant-numeric:tabular-nums}
+.tb3 input::placeholder{color:#c9c3be;font-weight:700}
+.tb3 input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.tb3.bad input{border-color:#d93025;background:#fff5f4}
+.wtb .w-err{margin-top:10px;color:#d93025;font-weight:700;font-size:15px}
+.wrec-b{display:flex;align-items:center;gap:26px}
+.wrec-t{flex:1}
+.wrec-t>div{display:grid;grid-template-columns:210px 1fr;column-gap:16px;align-items:center;min-height:52px;border-bottom:1px solid #dcd7d3;font-size:22px}
+.wrec-t>div:last-child{border-bottom:0}
+.wrec-t span{color:#1a1512}.wrec-t b{font-size:26px;font-weight:800}
+.wrec-s{width:1.5px;align-self:stretch;background:#d7d2ce}
+.wrec-i{width:150px;display:grid;place-items:center}
+.wrec-i svg.i{width:84px;height:84px;stroke-width:1.4;color:#1a1512}
+.wrec-i .ci2{display:flex;align-items:flex-end;gap:6px}.wrec .wrec-i .ci2 svg.i{width:72px;height:72px}.wrec .wrec-i .ci2 svg.i+svg.i{width:60px;height:100px}
+@media (max-width:1500px),(max-height:800px){
+  .w3cols{gap:12px}.w3cols .wsec{padding:14px 16px 18px}.wsec-h3{font-size:22px;margin-bottom:12px}
+  .tb3{margin-top:8px}.tb3 input{height:58px;font-size:28px}
+  .wrec-t>div{min-height:42px;font-size:17px;grid-template-columns:160px 1fr}.wrec-t b{font-size:20px}
+  .wrec-i{width:110px}.wrec-i svg.i{width:62px;height:62px}.wrec-i .ci2 svg.i{width:52px;height:52px}.wrec-i .ci2 svg.i+svg.i{width:42px;height:72px}
+}
 </style>
 </head>
 <body>
@@ -1479,25 +1583,38 @@ function openBbtWizard(s,c,P,id,edit){
   if(!bd.epi&&bd.bbt){const e=BEPIS.find(x=>+bd.bbt>=x[1]&&+bd.bbt<=x[2]);bd.epi=e?e[0]:null;}
   let step=1,q='',err='';
   let m=document.getElementById('modal');if(!m){m=document.createElement('div');m.id='modal';document.body.appendChild(m);}
+  const IC={glass:'<svg class="i" viewBox="0 0 24 24"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3zM12 14v6M8.5 21h7"/></svg>',
+        barrel:'<svg class="i" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 10c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5M5 14.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>',
+        bottle:'<svg class="i" viewBox="0 0 24 24"><path d="M10.5 2h3v4.5c0 1 2.5 2.2 2.5 5V21a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-9.5c0-2.8 2.5-4 2.5-5V2z"/></svg>'};
+  const ci={'Fûts':IC.barrel,'Int':`<span class="ci2">${IC.barrel}${IC.bottle}</span>`,'Bouteille':IC.bottle};
   const draw=()=>{
     let h='',foot='';
     if(step===1){const e=bd.epi?BEPIS.find(x=>x[0]===bd.epi):null;const nums=[];if(e)for(let i=e[1];i<=e[2];i++)nums.push(String(i));
-      h=`<div class="wl">EPI</div><div class="mgrid g4">${BEPIS.map(([n,a,z])=>`<button class="mbtn${bd.epi===n?' on':''}" data-epi="${n}"><small>EPI</small><b>${n}</b><span>${a} – ${z}</span></button>`).join('')}</div>
-        <div class="wl">N° BBT${bd.bbt?' · <b>'+esc(bd.bbt)+'</b>':''}</div>${e?`<div class="mgrid" style="grid-template-columns:repeat(${Math.min(nums.length,9)},minmax(60px,1fr))">${nums.map(x=>`<button class="mbtn fat${x===String(bd.bbt)?' on':''}" data-nb="${x}">${x}</button>`).join('')}</div>`:'<div class="w-empty">Choisis d’abord l’EPI</div>'}`;
-      foot=`<span></span><button class="btn-acc" data-w="next" ${bd.bbt?'':'disabled'}>Valider ${svg('arrow')}</button>`;}
+      h=`<div class="wsec"><div class="wsec-h"><i>01</i>Choisir l’EPI</div>
+          <div class="wepis">${BEPIS.map(([n,a,z])=>`<button class="wepi${bd.epi===n?' on':''}" data-epi="${n}"><b>EPI ${n}</b><span>(${a} – ${z})</span></button>`).join('')}</div></div>
+        <div class="wsec"><div class="wsec-h"><i>02</i>Choisir le BBT</div>
+          ${e?`<div class="wnums" style="grid-template-columns:repeat(${Math.min(nums.length,9)},1fr)">${nums.map(x=>`<button class="wnum${x===String(bd.bbt)?' on':''}" data-nb="${x}">${x}</button>`).join('')}</div>`:'<div class="wsec-e">Choisis d’abord l’EPI</div>'}</div>`;
+      foot=`<span></span><button class="btn-acc wgo" data-w="next" ${bd.bbt?'':'disabled'}>Valider ${svg('arrow')}</button>`;}
     else if(step===2){const list=BEERS.filter(t=>t.toLowerCase().includes(q.toLowerCase()));const sd=isStella(bd.type)?(bd.type.split(' ')[1]||''):'';
-      h=`<div class="wtop"><div class="wl" style="margin:0">Type de bière${bd.type&&bd.type!=='Stella'?' · <b>'+esc(isStella(bd.type)?bd.type+'°':bd.type)+'</b>':''}</div>
-        ${isStella(bd.type)?`<div class="wseg"><span>Degré</span>${STELLA.map(d=>`<button class="${sd===d?'on':''}" data-deg="${d}">${d}°</button>`).join('')}</div>`:''}
-        <input class="wsearch" id="wQ" placeholder="Rechercher une bière…" value="${esc(q)}"></div>
-        <div class="mgrid g4 beers" id="wGrid">${list.map(t=>`<button class="mbtn beer${(t==='Stella'?isStella(bd.type):bd.type===t)?' on':''}" data-beer="${esc(t)}">${esc(t)}</button>`).join('')||'<div class="w-empty">Aucune bière</div>'}</div>
-        <div class="wl">Conditionnement</div><div class="wseg big">${CONDS.map(t=>`<button class="${bd.cond===t?'on':''}" data-cond="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
-      foot=`<button class="btn-ghost sm" data-w="prev">‹ Retour</button><button class="btn-acc" data-w="next" ${bd.type&&bd.type!=='Stella'&&bd.cond?'':'disabled'}>Valider ${svg('arrow')}</button>`;}
-    else{h=`<div class="wl">T batch</div><div class="tb${err?' bad':''}"><span>T</span><input id="wT" inputmode="numeric" placeholder="33 24 564" value="${esc(fmtT(bd.t))}"></div>${err?`<div class="w-err">${esc(err)}</div>`:''}
-        <div class="wsum"><span>BBT <b>${esc(bd.bbt)}</b></span><span>${esc(isStella(bd.type)?bd.type+'°':bd.type)}</span><span>${esc(bd.cond)}</span></div>`;
-      foot=`<button class="btn-ghost sm" data-w="prev">‹ Retour</button><button class="btn-acc" data-w="save">${edit?'Enregistrer':'Créer le '+stepName(id)} ${svg('arrow')}</button>`;}
-    const sub=['N° BBT','Type de bière et conditionnement','T batch'][step-1];
-    m.innerHTML=`<div class="mbd"></div><div class="mdlg wiz" role="dialog" aria-modal="true"><div class="mh"><div><small>${stepName(id)} · étape ${step} sur 3</small><h2>${sub}</h2></div>
-      <div class="wdots">${[1,2,3].map(k=>`<i class="${k===step?'on':k<step?'done':''}"></i>`).join('')}</div><button class="mx" title="Fermer">×</button></div>${h}<div class="wfoot">${foot}</div></div>`;
+      const bl=bd.type&&bd.type!=='Stella'?(isStella(bd.type)?bd.type+'°':bd.type):'';
+      h=`<div class="w2cols"><div class="wsec wbeer"><div class="wsec-h2">${IC.glass}Sélectionner une bière</div>
+          <label class="wsrch">${svg('search')}<input id="wQ" placeholder="Rechercher une bière…" value="${esc(q)}"></label>
+          ${isStella(bd.type)?`<div class="wseg wdeg"><span>Degré de la Stella</span>${STELLA.map(d=>`<button class="${sd===d?'on':''}" data-deg="${d}">${d}°</button>`).join('')}</div>`:''}
+          <div class="wbeers" id="wGrid">${list.map(t=>`<button class="wbt${(t==='Stella'?isStella(bd.type):bd.type===t)?' on':''}" data-beer="${esc(t)}">${esc(t)}</button>`).join('')||'<div class="wsec-e">Aucune bière</div>'}</div></div>
+        <div class="wsec wcond"><div class="wsec-h2"><svg class="i" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>Conditionnement</div>
+          ${CONDS.map(t=>`<button class="wcd${bd.cond===t?' on':''}" data-cond="${esc(t)}">${ci[t]||''}<b>${esc(t)}</b></button>`).join('')}</div></div>`;
+      const sum=bl?esc(bl)+(bd.cond?' '+esc(bd.cond[0]):''):'';
+      foot=`<button class="btn-ghost wback" data-w="prev">${svg('arrow')}Retour</button>${sum?`<span class="wsum2">${sum}</span>`:'<span class="wsum2 off">Choisis la bière et le conditionnement</span>'}<button class="btn-acc wgo" data-w="next" ${bd.type&&bd.type!=='Stella'&&bd.cond?'':'disabled'}>Valider ${svg('arrow')}</button>`;}
+    else{const bl=isStella(bd.type)?bd.type+'°':bd.type;
+      h=`<div class="w3cols"><div class="wsec wtb"><div class="wsec-h3">T batch</div>
+          <div class="tb3${err?' bad':''}"><input id="wT" inputmode="numeric" placeholder="33 24 564" value="${esc(fmtT(bd.t))}"></div>${err?`<div class="w-err">${esc(err)}</div>`:''}</div>
+        <div class="wsec wrec"><div class="wsec-h3">Récapitulatif du BBT</div>
+          <div class="wrec-b"><div class="wrec-t"><div><span>BBT</span><b>${esc(bd.bbt)}</b></div><div><span>Bière</span><b>${esc(bl)}</b></div><div><span>Conditionnement</span><b>${esc(bd.cond)}</b></div></div>
+          <i class="wrec-s"></i><div class="wrec-i">${ci[bd.cond]||''}</div></div></div></div>`;
+      foot=`<button class="btn-ghost wback" data-w="prev">${svg('arrow')}Retour</button><button class="btn-acc wgo" data-w="save">${edit?'Enregistrer':'Créer le '+stepName(id)} ${svg('arrow')}</button>`;}
+    const sub=['Sélection du BBT','Bière et conditionnement','Identification du lot'][step-1];
+    m.innerHTML=`<div class="mbd"></div><div class="mdlg wiz w2 s1" role="dialog" aria-modal="true"><div class="mh"><div><small>${stepName(id)} · Étape ${step} sur 3</small><h2>${sub}</h2></div>
+      <div class="wdots">${[1,2,3].map(k=>`<i class="${k===step?'on':k<step?'done':''}"></i>`).join('<u></u>')}</div><span class="wvs"></span><button class="mx" title="Fermer">×</button></div><div class="wbody">${h}</div><div class="wfoot">${foot}</div></div>`;
     m.hidden=false;
     const close=()=>{m.hidden=true;m.innerHTML='';};
     m.querySelector('.mbd').onclick=close;m.querySelector('.mx').onclick=close;
@@ -1507,7 +1624,7 @@ function openBbtWizard(s,c,P,id,edit){
     m.querySelectorAll('[data-deg]').forEach(x=>x.onclick=()=>{bd.type='Stella '+x.dataset.deg;draw();});
     m.querySelectorAll('[data-cond]').forEach(x=>x.onclick=()=>{bd.cond=x.dataset.cond;draw();});
     const wq=m.querySelector('#wQ');if(wq){wq.oninput=()=>{q=wq.value;draw();const n=m.querySelector('#wQ');n.focus();n.setSelectionRange(n.value.length,n.value.length);};}
-    const wt=m.querySelector('#wT');if(wt){wt.oninput=()=>{const d=wt.value.replace(/\D/g,'').slice(0,12);bd.t=d;wt.value=fmtT(d);};wt.focus();wt.setSelectionRange(wt.value.length,wt.value.length);
+    const wt=m.querySelector('#wT');if(wt){wt.oninput=()=>{const d=wt.value.replace(/\D/g,'').slice(0,12);bd.t=d;wt.value=fmtT(d);if(err){err='';const tb=m.querySelector('.tb3');if(tb)tb.classList.remove('bad');const er=m.querySelector('.wtb .w-err');if(er)er.remove();}};wt.focus();wt.setSelectionRange(wt.value.length,wt.value.length);
       wt.onkeydown=e=>{if(e.key==='Enter')m.querySelector('[data-w=save]').click();};}
     m.querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>{const w=x.dataset.w;
       if(w==='prev'){step--;draw();return;}
