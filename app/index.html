@@ -1159,7 +1159,7 @@ function vl(c,id){
   id=id||c.etape||'vorlauf';
   if(!c[id]){
     const prev=(c.faites||[]).slice(-1)[0];
-    const hd=id==='vorlauf'?(c.heure||''):((c[prev]||{}).hf||'');   // le Naclauf commence à la fin de l'étape précédente
+    const hd=id==='vorlauf'?'':((c[prev]||{}).hf||'');   // Vorlauf : vide (≠ début du filtre) ; Naclauf : fin de l'étape précédente
     c[id]={hd,hf:'',plt:'',total:'',fat1:'',fat2:'',fat2on:false,blend1:'100',sigma:'NOK'};
   }
   return c[id];
@@ -1304,7 +1304,7 @@ ${cycleHead(c,P)}
 
 /* Contrôle « Vorlauf incomplet » : liste des champs manquants, remplissables directement */
 function vMissing(v){const m=[];
-  if(!v.hf)m.push('hf'); if(!v.plt)m.push('plt'); if(!v.fat1)m.push('fat1');
+  if(!v.hd)m.push('hd'); if(!v.hf)m.push('hf'); if(!v.plt)m.push('plt'); if(!v.fat1)m.push('fat1');
   if(two(v)&&!v.fat2)m.push('fat2'); if(num(v.total)==null)m.push('total');
   if(two(v)&&(num(v.blend1)==null||num(v.blend1)<0||num(v.blend1)>100))m.push('blend1');
   return m;}
@@ -1316,6 +1316,7 @@ function openCheck(s,c,P,keep,dest){
   if(!miss.length){avancer(s,c,P,dest);return;}
   const row=(lbl,ctrl,ok)=>`<div class="ck-row${ok?' ok':''}"><span class="ck-l"><i class="ck-dot"></i>${lbl}</span><div class="ck-c">${ctrl}</div></div>`;
   const R={
+    hd:()=>row('Heure de début',`<input type="time" class="ck-in" data-ck="hd" value="${esc(v.hd)}">`,!!v.hd),
     hf:()=>row('Heure de fin',`<input type="time" class="ck-in" data-ck="hf" value="${esc(v.hf)}">`,!!v.hf),
     plt:()=>row('PLT',`<div class="ck-plts">${getPlts().map(n=>`<button class="ck-b${String(n)===String(v.plt)?' on':''}" data-ckplt="${esc(n)}">PLT ${esc(n)}</button>`).join('')}</div>`,!!v.plt),
     fat1:()=>row('FAT 1',`<button class="pick sm" data-ckfat="fat1">${v.fat1?esc(v.fat1):'<em>Choisir la FAT 1</em>'}${svg('chev')}</button>`,!!v.fat1),
@@ -1335,7 +1336,7 @@ function openCheck(s,c,P,keep,dest){
   m.querySelector('.mbd').onclick=close;m.querySelector('.mx').onclick=close;m.querySelector('[data-ckclose]').onclick=close;
   const mark=(el,ok)=>el.closest('.ck-row').classList.toggle('ok',ok);
   m.querySelectorAll('[data-ck]').forEach(inp=>inp.oninput=()=>{v[inp.dataset.ck]=inp.value;saveCycle(c);
-    const k=inp.dataset.ck;mark(inp,k==='hf'?!!v.hf:k==='total'?num(v.total)!=null:!(num(v.blend1)==null||num(v.blend1)<0||num(v.blend1)>100));inp.classList.remove('bad');});
+    const k=inp.dataset.ck;mark(inp,k==='hd'?!!v.hd:k==='hf'?!!v.hf:k==='total'?num(v.total)!=null:!(num(v.blend1)==null||num(v.blend1)<0||num(v.blend1)>100));inp.classList.remove('bad');});
   m.querySelectorAll('[data-ckplt]').forEach(b=>b.onclick=()=>{v.plt=b.dataset.ckplt;saveCycle(c);m.querySelectorAll('[data-ckplt]').forEach(x=>x.classList.toggle('on',x===b));mark(b,true);});
   m.querySelectorAll('[data-ckfat]').forEach(b=>b.onclick=()=>pickFat(v,b.dataset.ckfat,()=>{saveCycle(c);openCheck(s,c,P,miss,dest);}));
   m.querySelector('[data-ckgo]').onclick=()=>{
@@ -1611,7 +1612,7 @@ function openClock(val,title,onOk){
   draw();o.querySelector('[data-ok]').focus();
 }
 function timeLabel(inp){const l=inp.closest('label');const t=l?l.textContent.replace(/\s+/g,' ').trim():'';
-  return inp.dataset.ck==='hf'||inp.dataset.v==='hf'||inp.dataset.b==='hf'?'Heure de fin':(inp.dataset.v==='hd'||inp.dataset.b==='hd')?'Heure de début':(t||'Heure');}
+  return inp.dataset.ck==='hf'||inp.dataset.v==='hf'||inp.dataset.b==='hf'?'Heure de fin':(inp.dataset.v==='hd'||inp.dataset.b==='hd'||inp.dataset.ck==='hd')?'Heure de début':(t||'Heure');}
 document.addEventListener('mousedown',e=>{const t=e.target.closest&&e.target.closest('input[type=time]');if(t){e.preventDefault();}},true);
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('input[type=time]');if(!t||t.disabled)return;e.preventDefault();
   openClock(t.value,timeLabel(t),v=>{t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));});},true);
