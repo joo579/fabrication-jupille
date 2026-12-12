@@ -190,7 +190,7 @@ nav.main{margin-top:12px;display:flex;flex-direction:column;gap:2px;padding-righ
 .fc-t{font-size:24px;font-weight:700}
 .fc-s{font-size:15px;color:#5a4e46;margin-top:2px}
 .fc-badge{margin-left:auto;background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent-txt);font-weight:700;font-size:13px;padding:6px 12px;border-radius:14px}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px 20px}
 .fld{display:flex;flex-direction:column;gap:7px}
 .fld>span{font-size:14px;font-weight:700;color:#3b322c;letter-spacing:.2px}
 .fld input{font:inherit;font-size:20px;font-weight:600;color:#1a1512;height:52px;padding:0 14px;border:2px solid #d9ccc2;border-radius:10px;background:#fffdfb;outline:none;width:100%;transition:border-color .15s,box-shadow .15s}
@@ -798,6 +798,21 @@ input[type=time]{cursor:pointer}
 .ask-in:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
 .ask-f{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.ask-f button{height:44px;padding:0 18px;margin:0;font-size:15px}
 .ask-f .btn-acc.danger{background:#d93025;border-color:#d93025}
+
+.fld.cyc-ch{grid-column:1/-1}
+.cch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-radius:12px}
+.cch.bad{box-shadow:0 0 0 2px #d93025;background:#fff5f4}
+.cbt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:72px;padding:8px 10px;border:2px solid #d9ccc2;border-radius:12px;background:#fffdfb;font:inherit;color:#1a1512;cursor:pointer;transition:opacity .15s,border-color .15s,box-shadow .15s}
+.cbt b{font-size:21px;font-weight:800}.cbt small{font-size:13px;color:#6b625b}
+.cbt:hover{border-color:var(--accent)}
+.cch.has .cbt{opacity:.45;background:#f1efed}
+.cch.has .cbt:hover{opacity:.75}
+.cch .cbt.on{opacity:1;background:#fff;border:3px solid var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.cch .cbt.on small{color:var(--accent)}
+.cch .cbt.on:hover{opacity:1}
+.plt3 .pb3.on:hover{opacity:1}
+.cch .cbt:only-child{grid-column:1/-1}
+.rc-suite{display:block;font-size:12px !important;font-weight:700;letter-spacing:.3px;margin-top:-2px}
 </style>
 </head>
 <body>
@@ -1035,15 +1050,28 @@ function dureeDepuis(c){
 // Semaine ISO d'une date (aaaa-mm-jj)
 function isoWeek(iso){const d=new Date(iso+'T12:00:00');if(isNaN(d))return null;const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
   const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();const w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return {y,w};}
+/* Semaine de production : elle commence le dimanche (un cycle 1 démarré le dimanche compte pour la semaine suivante). */
+function prodWeek(iso){const d=new Date(iso+'T12:00:00');if(isNaN(d))return null;if(d.getDay()===0)d.setDate(d.getDate()+1);
+  return isoWeek(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);}
 /* Semaine de production : un cycle n° 1 ouvre une nouvelle semaine (celle de sa date de début) ;
    les cycles suivants (2, 3, …) restent dans cette semaine, même si le calendrier a déjà changé. */
-function semainePourNouveauCycle(numero,date){
+function cycleChoix(){
+  const prev=(store.get('hist_'+poste,[])||[])[0];
+  const w=store.get('semaine_'+poste,null), wl=w?'Semaine '+w.w:'', nw=prodWeek(todayISO());
+  const nouv={t:'Cycle 1',sub:'Nouvelle semaine'+(nw?' · S'+nw.w:''),n:'1',suite:false,nouv:true};
+  if(!prev||isNaN(parseInt(prev.numero,10))) return [{...nouv,on:true}];
+  const pn=parseInt(prev.numero,10);
+  return [{t:`Cycle ${pn} suite`,sub:'Suite du cycle '+pn+(wl?' · '+wl:''),n:String(pn),suite:true},
+          {t:`Cycle ${pn+1}`,sub:'Cycle suivant'+(wl?' · '+wl:''),n:String(pn+1),suite:false},nouv];
+}
+function semainePourNouveauCycle(numero,date,suite){
   const n=parseInt(numero,10), cur=store.get('semaine_'+poste,null);
-  if(n===1||!cur){const w=isoWeek(date);if(w)store.set('semaine_'+poste,w);return w;}
+  if((n===1&&!suite)||!cur){const w=prodWeek(date);if(w)store.set('semaine_'+poste,w);return w;}
   return cur;
 }
 const semLbl=w=>w?`Semaine ${w.w} · ${w.y}`:'—';
-const semOf=c=>c.semaine||(c.date?isoWeek(c.date):null);
+const numLbl=c=>c?String(c.numero)+(c.suite?' suite':''):'';
+const semOf=c=>c.semaine||(c.date?prodWeek(c.date):null);
 let cycleTimer=null;
 function renderFiltration(s){
   if(!store.get(cycleKey(),null)) viewStep=null;
@@ -1059,8 +1087,8 @@ function renderFiltration(s){
       <div class="fc-head"><span class="fc-ico">${svg('drop')}</span>
         <div><div class="fc-t">Nouveau cycle</div><div class="fc-s">Aucun cycle en cours sur ${P.n}</div></div></div>
       <div class="fgrid">
-        <label class="fld"><span>Numéro du cycle</span>
-          <input name="numero" inputmode="numeric" placeholder="ex. 1" required></label>
+        <div class="fld cyc-ch"><span>Numéro du cycle</span>
+          <div class="cch" id="cCh">${cycleChoix().map((o,i)=>`<button type="button" class="cbt${o.on?' on':''}" data-i="${i}"><b>${esc(o.t)}</b><small${o.nouv?' id="cNw"':''}>${esc(o.sub)}</small></button>`).join('')}</div></div>
         <label class="fld"><span>Volume du dosimat PVPP</span>
           <div class="unit"><input name="pvpp" type="number" step="any" min="0" inputmode="decimal" placeholder="0" required><em>HL</em></div></label>
         <label class="fld"><span>Date de début</span>
@@ -1078,20 +1106,26 @@ function renderFiltration(s){
   document.title = s.label + ' · Fabrication Jupille';
   if(!c){
     const f=document.getElementById('fNew');
-    f.numero.focus();
+    const CH=cycleChoix();let choix=CH.findIndex(o=>o.on);
+    const cch=document.getElementById('cCh');
+    cch.querySelectorAll('.cbt').forEach(b=>b.onclick=()=>{choix=+b.dataset.i;cch.classList.remove('bad');document.getElementById('fErr').textContent='';cch.classList.add('has');cch.querySelectorAll('.cbt').forEach(x=>x.classList.toggle('on',x===b));if(!f.pvpp.value)f.pvpp.focus();});
+    if(choix>=0)cch.classList.add('has');
+    f.date.addEventListener('input',()=>{const w=prodWeek(f.date.value),el=document.getElementById('cNw');if(el)el.textContent='Nouvelle semaine'+(w?' · S'+w.w:'');});
+    (choix>=0?f.pvpp:cch.querySelector('.cbt')).focus();
     f.onsubmit=e=>{
       e.preventDefault();
-      const d={numero:f.numero.value.trim(), date:f.date.value, heure:f.heure.value, pvpp:f.pvpp.value.trim()};
+      const o=CH[choix];
+      const d={numero:o?o.n:'', suite:!!(o&&o.suite), date:f.date.value, heure:f.heure.value, pvpp:f.pvpp.value.trim()};
       const manque=[];
-      if(!d.numero) manque.push(f.numero); if(!d.date) manque.push(f.date); if(!d.heure) manque.push(f.heure);
+      if(!o) cch.classList.add('bad'); if(!d.date) manque.push(f.date); if(!d.heure) manque.push(f.heure);
       if(d.pvpp===''||isNaN(+d.pvpp)||+d.pvpp<0) manque.push(f.pvpp);
       f.querySelectorAll('input').forEach(i=>i.classList.toggle('bad',manque.includes(i)));
-      if(manque.length){ document.getElementById('fErr').textContent='Complète les champs en rouge.'; manque[0].focus(); return; }
-      store.set(cycleKey(),{...d, pvpp:+d.pvpp, semaine:semainePourNouveauCycle(d.numero,d.date), cree:new Date().toISOString()});
-      toast(`Cycle n° ${d.numero} démarré sur ${P.n}`);
+      if(manque.length||!o){ document.getElementById('fErr').textContent=!o&&!manque.length?'Choisis le numéro du cycle.':'Complète les champs en rouge.'; if(manque[0])manque[0].focus(); return; }
+      store.set(cycleKey(),{...d, pvpp:+d.pvpp, semaine:semainePourNouveauCycle(d.numero,d.date,d.suite), cree:new Date().toISOString()});
+      toast(`Cycle n° ${numLbl(d)} démarré sur ${P.n}`);
       renderFiltration(s);
     };
-    f.querySelectorAll('input').forEach(i=>i.oninput=()=>i.classList.remove('bad'));
+    f.querySelectorAll('input').forEach(i=>i.oninput=()=>{i.classList.remove('bad');if(!f.querySelector('input.bad')&&!cch.classList.contains('bad'))document.getElementById('fErr').textContent='';});
   }
 }
 
@@ -1130,11 +1164,11 @@ function avancer(s,c,P,dest){
   renderCycle(s,c,P);toast(stepName(cur)+' terminé ✓ — '+stepName(dest)+' commencé');
 }
 function finirCycle(s,c){
-  askDlg({title:`Terminer le cycle n° ${c.numero} ?`,msg:'Le cycle sera rangé dans l’historique.',ok:'Terminer le cycle'},()=>finirCycleOk(s,c));
+  askDlg({title:`Terminer le cycle n° ${numLbl(c)} ?`,msg:'Le cycle sera rangé dans l’historique.',ok:'Terminer le cycle'},()=>finirCycleOk(s,c));
 }
 function finirCycleOk(s,c){
   const hist=store.get('hist_'+poste,[]);hist.unshift({...c,fin:new Date().toISOString()});store.set('hist_'+poste,hist);
-  store.set(cycleKey(),null);toast(`Cycle n° ${c.numero} terminé`);renderRail();
+  store.set(cycleKey(),null);toast(`Cycle n° ${numLbl(c)} terminé`);renderRail();
   if(current==='filtration') renderFiltration(s);
 }
 const two=v=>!!(v.fat2on||v.fat2);
@@ -1642,7 +1676,7 @@ function allHist(){
 const frDT=iso=>{if(!iso)return '—';const d=new Date(iso);return `${pad2(d.getDate())}/${pad2(d.getMonth()+1)}/${d.getFullYear()} ${pad2(d.getHours())}h${pad2(d.getMinutes())}`};
 function histRows(list){
   return list.map(c=>{const P=POSTES.find(x=>x.id===c.filtre)||{};const v=c.vorlauf||{};const fats=[v.fat1,v.fat2].filter(Boolean).join(' + ')||'—';
-    return `<div class="hr"><span><i class="htag" style="--pc:${P.col}">${P.n||c.filtre}</i></span><b>${esc(c.numero)}</b><span>${c.date?frDate(c.date)+' '+String(c.heure||'').replace(':','h'):'—'}</span><span>${frDT(c.fin)}</span><span>${c.pvpp!=null?fmtN(c.pvpp)+' HL':'—'}</span><span>${v.plt?'PLT '+esc(v.plt):'—'}</span><span>${esc(fats)}</span><span class="r">${num(v.total)!=null?fmtN(num(v.total))+' HL':'—'}</span></div>`}).join('');
+    return `<div class="hr"><span><i class="htag" style="--pc:${P.col}">${P.n||c.filtre}</i></span><b>${esc(numLbl(c))}</b><span>${c.date?frDate(c.date)+' '+String(c.heure||'').replace(':','h'):'—'}</span><span>${frDT(c.fin)}</span><span>${c.pvpp!=null?fmtN(c.pvpp)+' HL':'—'}</span><span>${v.plt?'PLT '+esc(v.plt):'—'}</span><span>${esc(fats)}</span><span class="r">${num(v.total)!=null?fmtN(num(v.total))+' HL':'—'}</span></div>`}).join('');
 }
 function histTable(list,q){
   if(!list.length) return `<div class="hempty">${svg(q?'search':'archive')}<p>${q?'Aucun cycle ne correspond à « '+esc(q)+' »':'Aucun cycle terminé pour l’instant'}</p><small>${q?'Essaie un numéro de cycle, une semaine (S49), une FAT, un PLT ou une date (jj/mm/aaaa).':'Les cycles apparaîtront ici dès qu’ils seront terminés.'}</small></div>`;
@@ -1683,7 +1717,7 @@ function renderRecherche(){
       const w=semOf(c);const sem=w?['s'+w.w,'semaine '+w.w,'sem '+w.w,'s'+w.w+' '+w.y]:[];
       const tt=t.replace(/\s+/g,' ');
       if(/^(s|sem|semaine)\s*\d+$/.test(tt)) return w&&parseInt(tt.replace(/\D/g,''),10)===w.w;
-      return [c.numero,v.fat1,v.fat2,v.plt&&'plt '+v.plt,v.plt,c.date&&frDate(c.date),frDT(c.fin),P.n,...sem].filter(Boolean).some(x=>String(x).toLowerCase().includes(tt));});
+      return [numLbl(c),c.numero,v.fat1,v.fat2,v.plt&&'plt '+v.plt,v.plt,c.date&&frDate(c.date),frDT(c.fin),P.n,...sem].filter(Boolean).some(x=>String(x).toLowerCase().includes(tt));});
     res.innerHTML=`<div class="hcount">${r.length} résultat${r.length>1?'s':''}</div>`+histTable(r,q.value.trim());};
   q.oninput=run; run(); q.focus();
 }
@@ -1698,14 +1732,14 @@ function renderRail(){
   const w=semOf(c);
   el.hidden=false;
   el.innerHTML=`<button class="rc-card" id="rcGo" title="Ouvrir le cycle en cours">
-      <span class="rc-top"><span class="rc-lbl">Cycle</span><span class="rc-num"><small>n°</small>${esc(c.numero)}</span></span>
+      <span class="rc-top"><span class="rc-lbl">Cycle</span><span class="rc-num"><small>n°</small>${esc(c.numero)}${c.suite?'<small class="rc-suite">suite</small>':''}</span></span>
       <span class="rc-pill"><span class="rc-sl">Semaine </span><span class="rc-ss">S</span>${w?w.w:'—'}</span>
       <span class="rc-kv k0"><small>Date</small><b>${c.date?frDate(c.date).replace(/\/(\d{2})(\d{2})$/,'/$2'):'—'}</b></span>
       <span class="rc-kv k1"><small>Début</small><b>${String(c.heure||'').replace(':','h')}</b></span>
       <span class="rc-kv k2"><small>PVPP</small><b>${fmtN(c.pvpp)} HL</b></span>
       <span class="rc-kv k3"><small>Durée</small><b id="rcDur">${dureeDepuis(c).replace(' min','')}</b></span>
     </button>
-    <button class="rc-end" id="rcEnd" title="Terminer le cycle n° ${esc(c.numero)}">${svg('check')}<span>Terminer</span></button>`;
+    <button class="rc-end" id="rcEnd" title="Terminer le cycle n° ${esc(numLbl(c))}">${svg('check')}<span>Terminer</span></button>`;
   document.getElementById('rcGo').onclick=()=>{viewStep=null;go('filtration');};
   document.getElementById('rcEnd').onclick=()=>{const s=sectionsDuPoste().find(x=>x.id==='filtration');finirCycle(s,store.get(cycleKey(),null)||c);};
 }
