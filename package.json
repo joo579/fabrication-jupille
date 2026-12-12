@@ -1,7 +1,7 @@
 {
   "name": "fabrication-jupille",
   "productName": "Fabrication Jupille",
-  "version": "1.0.24",
+  "version": "1.0.25",
   "description": "Logiciel Fabrication - Jupille",
   "author": "Jordan Martin",
   "main": "main.js",

@@ -723,6 +723,24 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .plt3 .pb3.on small{color:var(--accent)}
 @media (max-width:1700px){.pb3{height:54px}.pb3 b{font-size:21px}.pb3 small{font-size:11.5px}.plt3{gap:10px}}
 @media (max-width:1500px){.pb3{height:48px}.pb3 b{font-size:18px}.pb3 small{font-size:10.5px}.plt3{gap:8px}}
+
+.fmode3{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:24px 22px 26px 30px}
+.fm3{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:130px;border:1.5px solid var(--ln);border-radius:14px;background:#fff;font:inherit;color:#1a1512;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.fm3 svg.i{width:38px;height:38px;stroke-width:1.5;color:var(--accent)}.fm3 b{font-size:26px;font-weight:800}.fm3 small{font-size:16px;color:#6b625b}
+.fm3:hover{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.mdlg.bm{width:min(620px,calc(100vw - 24px));--ln:#c9cfd8;font-family:"Segoe UI",var(--sans);color:#1a1512}
+.bm-b{padding:6px 4px 0}
+.bm-r{display:grid;grid-template-columns:90px 1fr 140px;align-items:center;gap:14px;min-height:58px}
+.bm-r.hd{min-height:30px;font-size:15px;font-weight:700;color:#6b625b}.bm-r.hd span:last-child{text-align:center}
+.bm-r>b:first-child{font-size:20px;font-weight:800}
+.bm .pick3.sm{font-size:19px}
+.bm .pc3{font-size:22px}
+.bm .bl3 input{width:84px}
+.bm-n{margin:10px 0 0;font-size:14px;color:#6b625b}
+.bm-f{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:18px}.bm-f button{height:46px;padding:0 22px;font-size:16px;margin:0}
+.bm-f .btn-acc:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:1700px){.fm3{min-height:104px}.fm3 b{font-size:21px}.fm3 small{font-size:14px}.fm3 svg.i{width:30px;height:30px}.fmode3{padding:18px 16px 20px 22px;gap:14px}}
+@media (max-width:1500px){.fm3{min-height:90px}.fm3 b{font-size:18px}.fm3 small{font-size:12.5px}.fm3 svg.i{width:26px;height:26px}}
 </style>
 </head>
 <body>
@@ -1108,7 +1126,10 @@ ${cycleHead(c,P)}
       <div class="vcols3">
         <div class="vb3 fat">
           <div class="vb3-h"><b>${svg('tank')}FAT utilisées</b><span class="chip3">50 % du total</span></div>
-          <div class="ftab3">
+          ${!v.fat1&&!two(v)?`<div class="fmode3">
+            <button type="button" class="fm3" data-act="fseul">${svg('tank')}<b>FAT seul</b><small>1 FAT · 100 %</small></button>
+            <button type="button" class="fm3" data-act="fblend">${isvg('layers')}<b>FAT Blend</b><small>2 FAT · % au choix</small></button>
+          </div>`:`<div class="ftab3">
             <div class="fr3 hd"><span>Part</span><span>N° FAT</span><span>% Blend</span><span>Volume</span></div>
             <div class="fr3"><b>FAT 1</b>
               <button type="button" class="pick3 sm" data-act="fat" data-slot="fat1">${v.fat1?esc(v.fat1):'<em>Choisir</em>'}${svg('chev')}</button>
@@ -1117,9 +1138,9 @@ ${cycleHead(c,P)}
             ${two(v)?`<div class="fr3"><b>FAT 2</b>
               <button type="button" class="pick3 sm" data-act="fat" data-slot="fat2">${v.fat2?esc(v.fat2):'<em>Choisir</em>'}${svg('chev')}</button>
               <b class="pc3" id="vB2">—</b>
-              <span class="fv3"><span class="fld3 ro" id="vH2">— HL</span><button type="button" class="xbtn" data-act="delfat2" title="Retirer la FAT 2">×</button></span></div>`
-            :`<button type="button" class="addf3" data-act="addfat2">${isvg('plus')}<em>Ajouter une FAT</em></button>`}
-          </div>
+              <span class="fld3 ro" id="vH2">— HL</span></div>`:''}
+            <button type="button" class="addf3" data-act="fchg">${isvg('plus')}<em>${two(v)?'Passer en FAT seul':'Passer en FAT Blend'}</em></button>
+          </div>`}
         </div>
         <div class="vb3 eau">
           <div class="vb3-h"><b>${svg('drop')}Eau</b><span class="chip3">50 % du total</span></div>
@@ -1138,7 +1159,7 @@ ${cycleHead(c,P)}
   document.getElementById('content').scrollTop=_sc;
   const root=document.getElementById('content');
   const refresh=()=>{const k=calcV(v);const f=x=>x==null?'— HL':fmtN(x)+' HL';
-    vEau.textContent=f(k.eau);vH1.textContent=f(k.h1);if(window.vH2)vH2.textContent=f(k.h2);
+    vEau.textContent=f(k.eau);if(window.vH1)vH1.textContent=f(k.h1);if(window.vH2)vH2.textContent=f(k.h2);
     const hfI=root.querySelector('[data-v=hf]');if(hfI)hfI.classList.toggle('vz',!hfI.value);if(window.vB2)vB2.textContent=k.b2==null?'—':fmtN(k.b2)+' %';
     const bi=root.querySelector('[data-v=blend1]');if(bi)bi.classList.toggle('bad',v.blend1!==''&&(num(v.blend1)==null||num(v.blend1)<0||num(v.blend1)>100));};
   refresh();
@@ -1166,6 +1187,10 @@ ${cycleHead(c,P)}
   };
   root.querySelectorAll('[data-act=fat]').forEach(b=>b.onclick=()=>pickFat(v,b.dataset.slot,()=>{saveCycle(c);renderCycle(s,c,P);}));
   const add=root.querySelector('[data-act=addfat2]');if(add)add.onclick=()=>{v.fat2on=true;v.blend1='';saveCycle(c);renderCycle(s,c,P);};
+  const rr=()=>{saveCycle(c);renderCycle(s,c,P);};
+  const fS=root.querySelector('[data-act=fseul]');if(fS)fS.onclick=()=>{const t={};pickFat(t,'fat1',()=>{v.fat1=t.fat1;v.fat2='';v.fat2on=false;v.blend1='100';rr();},{label:'FAT seul'});};
+  const fB=root.querySelector('[data-act=fblend]');if(fB)fB.onclick=()=>openBlend(v,rr);
+  const fC=root.querySelector('[data-act=fchg]');if(fC)fC.onclick=()=>{if(two(v)){const t={fat1:v.fat1};pickFat(t,'fat1',()=>{v.fat1=t.fat1;v.fat2='';v.fat2on=false;v.blend1='100';rr();},{label:'FAT seul'});}else openBlend(v,rr);};
   const del=root.querySelector('[data-act=delfat2]');if(del)del.onclick=()=>{v.fat2on=false;v.fat2='';v.blend1='100';saveCycle(c);renderCycle(s,c,P);};
   root.querySelectorAll('[data-ck]').forEach(k=>k.onclick=e=>{e.preventDefault();const t=root.querySelector('[data-v='+k.dataset.ck+']');t.focus();try{t.showPicker()}catch(_){}});
   stepNav(root,s,c,P);
@@ -1397,6 +1422,27 @@ function openBbtWizard(s,c,P,id,edit){
   draw();
 }
 
+function openBlend(v,done,t){
+  t=t||{fat1:v.fat1||'',fat2:v.fat2||'',b1:two(v)&&v.blend1&&v.blend1!=='100'?v.blend1:''};
+  let m=document.getElementById('modal');if(!m){m=document.createElement('div');m.id='modal';document.body.appendChild(m);}
+  const slot=(k,l)=>`<div class="bm-r"><b>${l}</b><button type="button" class="pick3 sm" data-bp="${k}">${t[k]?esc(t[k]):'<em>Choisir</em>'}${svg('chev')}</button>
+    ${k==='fat1'?`<span class="bl3"><input id="bmB1" inputmode="decimal" placeholder="—" value="${esc(t.b1)}"><em>%</em></span>`:`<b class="pc3" id="bmB2">— %</b>`}</div>`;
+  m.innerHTML=`<div class="mbd"></div><div class="mdlg bm" role="dialog" aria-modal="true"><div class="mh"><div><small>FAT utilisées</small><h2>FAT Blend</h2></div><button class="mx" title="Fermer">×</button></div>
+    <div class="bm-b"><div class="bm-r hd"><span>Part</span><span>N° FAT</span><span>% Blend</span></div>${slot('fat1','FAT 1')}${slot('fat2','FAT 2')}
+    <p class="bm-n">Encode le % de la FAT 1, la FAT 2 s’adapte.</p></div>
+    <div class="bm-f"><button class="btn-ghost sm" data-x>Annuler</button><button class="btn-acc sm" data-ok>Valider</button></div></div>`;
+  m.hidden=false;const close=()=>{m.hidden=true;m.innerHTML='';};
+  m.querySelector('.mbd').onclick=close;m.querySelector('.mx').onclick=close;m.querySelector('[data-x]').onclick=close;
+  const inp=m.querySelector('#bmB1'),ok=m.querySelector('[data-ok]');
+  const upd=()=>{t.b1=inp.value;const b=num(inp.value),good=b!=null&&b>0&&b<100;
+    m.querySelector('#bmB2').textContent=good?fmtN(Math.round((100-b)*100)/100)+' %':'— %';
+    inp.classList.toggle('bad',inp.value!==''&&!good);ok.disabled=!(t.fat1&&t.fat2&&good);};
+  inp.oninput=upd;upd();
+  m.querySelectorAll('[data-bp]').forEach(b=>b.onclick=()=>{const k=b.dataset.bp;
+    pickFat(t,k,()=>openBlend(v,done,t),{label:k==='fat1'?'FAT 1':'FAT 2',exclude:[t[k==='fat1'?'fat2':'fat1']]});});
+  ok.onclick=()=>{if(ok.disabled)return;v.fat1=t.fat1;v.fat2=t.fat2;v.fat2on=true;v.blend1=String(t.b1).replace(',','.');close();done();toast('Blend '+t.fat1+' / '+t.fat2);};
+  if(!t.fat1)m.querySelector('[data-bp=fat1]').focus();else if(!t.fat2)m.querySelector('[data-bp=fat2]').focus();else inp.focus();
+}
 function pickFat(v,slot,done,opts){
   opts=opts||{};
   const lbl=opts.label||(slot==='fat1'?'FAT 1':'FAT 2');
