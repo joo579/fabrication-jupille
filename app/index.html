@@ -1055,9 +1055,13 @@ function prodWeek(iso){const d=new Date(iso+'T12:00:00');if(isNaN(d))return null
   return isoWeek(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);}
 /* Semaine de production : un cycle n° 1 ouvre une nouvelle semaine (celle de sa date de début) ;
    les cycles suivants (2, 3, …) restent dans cette semaine, même si le calendrier a déjà changé. */
+function nextWeek(w){ // semaine qui suit {y,w}
+  const jan4=new Date(Date.UTC(w.y,0,4)),d=(jan4.getUTCDay()||7);const mon=new Date(jan4);mon.setUTCDate(jan4.getUTCDate()-d+1+(w.w-1)*7+7);
+  return isoWeek(mon.toISOString().slice(0,10));}
+function semaineNouvelle(date){const cur=store.get('semaine_'+poste,null);return cur?nextWeek(cur):prodWeek(date);}
 function cycleChoix(){
   const prev=(store.get('hist_'+poste,[])||[])[0];
-  const w=store.get('semaine_'+poste,null), wl=w?'Semaine '+w.w:'', nw=prodWeek(todayISO());
+  const w=store.get('semaine_'+poste,null), wl=w?'Semaine '+w.w:'', nw=semaineNouvelle(todayISO());
   const nouv={t:'Cycle 1',sub:'Nouvelle semaine'+(nw?' · S'+nw.w:''),n:'1',suite:false,nouv:true};
   if(!prev||isNaN(parseInt(prev.numero,10))) return [{...nouv,on:true}];
   const pn=parseInt(prev.numero,10);
@@ -1066,7 +1070,7 @@ function cycleChoix(){
 }
 function semainePourNouveauCycle(numero,date,suite){
   const n=parseInt(numero,10), cur=store.get('semaine_'+poste,null);
-  if((n===1&&!suite)||!cur){const w=prodWeek(date);if(w)store.set('semaine_'+poste,w);return w;}
+  if((n===1&&!suite)||!cur){const w=semaineNouvelle(date);if(w)store.set('semaine_'+poste,w);return w;}
   return cur;
 }
 const semLbl=w=>w?`Semaine ${w.w} · ${w.y}`:'—';
@@ -1110,7 +1114,7 @@ function renderFiltration(s){
     const cch=document.getElementById('cCh');
     cch.querySelectorAll('.cbt').forEach(b=>b.onclick=()=>{choix=+b.dataset.i;cch.classList.remove('bad');document.getElementById('fErr').textContent='';cch.classList.add('has');cch.querySelectorAll('.cbt').forEach(x=>x.classList.toggle('on',x===b));if(!f.pvpp.value)f.pvpp.focus();});
     if(choix>=0)cch.classList.add('has');
-    f.date.addEventListener('input',()=>{const w=prodWeek(f.date.value),el=document.getElementById('cNw');if(el)el.textContent='Nouvelle semaine'+(w?' · S'+w.w:'');});
+    f.date.addEventListener('input',()=>{const w=semaineNouvelle(f.date.value),el=document.getElementById('cNw');if(el)el.textContent='Nouvelle semaine'+(w?' · S'+w.w:'');});
     (choix>=0?f.pvpp:cch.querySelector('.cbt')).focus();
     f.onsubmit=e=>{
       e.preventDefault();
