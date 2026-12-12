@@ -1477,6 +1477,8 @@ const getBeers=()=>store.get('reglages_bieres',null)||[...BEERS];
 const getFBeers=()=>store.get('reglages_fbieres',null)||[...FBEERS];
 const bbtRange=l=>{const n=sortNum(l);return n.length?(n.length===1?n[0]:n[0]+' – '+n[n.length-1]):'aucun BBT';};
 const CONDS=['Fûts','Int','Bouteille'];
+const CSUF={'Fûts':'Keg','Int':'KCB','Bouteille':'B'};
+const beerLbl=(type,cond)=>type?(isStella(type)?type+'°':type)+(cond&&CSUF[cond]?' '+CSUF[cond]:''):'';
 const FBEERS=['Jupov','Stella','Loburg','Leffe','Leffe 9°','Tripel Karmeliet','Kwak Ambrée','Kwak Blonde','Corona'];
 const ADDS=['ISO','TETRA','ASPERA','KMS','SUCRE','CARAMEL','MIX','HOP OIL'];
 const fmtT=d=>{d=String(d||'').replace(/\D/g,'');return [d.slice(0,2),d.slice(2,4),d.slice(4)].filter(Boolean).join(' ')};
@@ -1496,7 +1498,7 @@ function renderBbt(s,c,P,_sc){
   const id=cycleStep, b=c[id];
   b.fats=b.fats&&b.fats.length?b.fats:[{fat:'',pct:'',type:'',vol:''}];b.plts=b.plts||[];b.adds=b.adds||{};
   const n=b.fats.length, rp=bbtRest(b);
-  const typeLbl=b.type?(isStella(b.type)?b.type+'°':b.type):'—';
+  const typeLbl=b.type?beerLbl(b.type,b.cond):'—';
   document.getElementById('content').innerHTML=`<section class="page cyc">${cycleHead(c,P)}
     <div class="vcard2">
       <div class="vh2">
@@ -1624,13 +1626,13 @@ function openBbtWizard(s,c,P,id,edit){
           <div class="wbeers" id="wGrid">${list.map(t=>`<button class="wbt${(t==='Stella'?isStella(bd.type):bd.type===t)?' on':''}" data-beer="${esc(t)}">${esc(t)}</button>`).join('')||'<div class="wsec-e">Aucune bière</div>'}</div></div>
         <div class="wsec wcond"><div class="wsec-h2"><svg class="i" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>Conditionnement</div>
           ${CONDS.map(t=>`<button class="wcd${bd.cond===t?' on':''}" data-cond="${esc(t)}">${ci[t]||''}<b>${esc(t)}</b></button>`).join('')}</div></div>`;
-      const sum=bl?esc(bl)+(bd.cond?' '+esc(bd.cond[0]):''):'';
+      const sum=bl?esc(beerLbl(bd.type,bd.cond)):'';
       foot=`<button class="btn-ghost wback" data-w="prev">${svg('arrow')}Retour</button>${sum?`<span class="wsum2">${sum}</span>`:'<span class="wsum2 off">Choisis la bière et le conditionnement</span>'}<button class="btn-acc wgo" data-w="next" ${bd.type&&bd.type!=='Stella'&&bd.cond?'':'disabled'}>Valider ${svg('arrow')}</button>`;}
     else{const bl=isStella(bd.type)?bd.type+'°':bd.type;
       h=`<div class="w3cols"><div class="wsec wtb"><div class="wsec-h3">T batch</div>
           <div class="tb3${err?' bad':''}"><input id="wT" inputmode="numeric" placeholder="33 24 564" value="${esc(fmtT(bd.t))}"></div>${err?`<div class="w-err">${esc(err)}</div>`:''}</div>
         <div class="wsec wrec"><div class="wsec-h3">Récapitulatif du BBT</div>
-          <div class="wrec-b"><div class="wrec-t"><div><span>BBT</span><b>${esc(bd.bbt)}</b></div><div><span>Bière</span><b>${esc(bl)}</b></div><div><span>Conditionnement</span><b>${esc(bd.cond)}</b></div></div>
+          <div class="wrec-b"><div class="wrec-t"><div><span>BBT</span><b>${esc(bd.bbt)}</b></div><div><span>Bière</span><b>${esc(beerLbl(bd.type,bd.cond))}</b></div><div><span>Conditionnement</span><b>${esc(bd.cond)}</b></div></div>
           <i class="wrec-s"></i><div class="wrec-i">${ci[bd.cond]||''}</div></div></div></div>`;
       foot=`<button class="btn-ghost wback" data-w="prev">${svg('arrow')}Retour</button><button class="btn-acc wgo" data-w="save">${edit?'Enregistrer':'Créer le '+stepName(id)} ${svg('arrow')}</button>`;}
     const sub=['Sélection du BBT','Bière et conditionnement','Identification du lot'][step-1];
