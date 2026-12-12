@@ -574,6 +574,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   .rcyc{width:68px;margin-top:8px;gap:4px}
   .rc-card{padding:6px 5px;gap:3px;align-items:center;text-align:center}.rc-card::before{left:10px;right:10px}
   .rc-lbl,.rc-kv.k1,.rc-kv.k2{display:none}
+  .rc-kv.k0 small{display:none}.rc-kv.k0 b{font-size:10px}
   .rc-num{font-size:18px}.rc-num small{font-size:9px}
   .rc-pill{align-self:center;font-size:9.5px;padding:1px 5px}
   .rc-sl{display:none}.rc-ss{display:inline}
@@ -1432,6 +1433,7 @@ function renderRail(){
   el.innerHTML=`<button class="rc-card" id="rcGo" title="Ouvrir le cycle en cours">
       <span class="rc-top"><span class="rc-lbl">Cycle</span><span class="rc-num"><small>n°</small>${esc(c.numero)}</span></span>
       <span class="rc-pill"><span class="rc-sl">Semaine </span><span class="rc-ss">S</span>${w?w.w:'—'}</span>
+      <span class="rc-kv k0"><small>Date</small><b>${c.date?frDate(c.date).replace(/\/(\d{2})(\d{2})$/,'/$2'):'—'}</b></span>
       <span class="rc-kv k1"><small>Début</small><b>${String(c.heure||'').replace(':','h')}</b></span>
       <span class="rc-kv k2"><small>PVPP</small><b>${fmtN(c.pvpp)} HL</b></span>
       <span class="rc-kv k3"><small>Durée</small><b id="rcDur">${dureeDepuis(c).replace(' min','')}</b></span>
