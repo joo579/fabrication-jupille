@@ -628,7 +628,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .vl3{--ln:#c9cfd8;--band:color-mix(in srgb,var(--accent) 20%,#fff);--bandtx:color-mix(in srgb,var(--accent) 80%,#000);padding:18px 20px}
 .vh3{display:flex;align-items:center;gap:0;background:#f4f4f5;border:1.5px solid var(--ln);border-radius:16px;padding:10px 24px;min-height:70px}
 .vh3>*{flex:1;display:flex;align-items:center;justify-content:center;padding:0 10px}
-.vh3>.vt3{flex:1.35}.vh3>.vh-t{padding-left:0}.vh3>.vh3-p{flex:none;justify-content:flex-end;padding:0 0 0 24px}
+.vh3>.vt3{flex:1.7}.vh3>.vh-t{padding-left:0}.vh3>.vh3-p{flex:none;justify-content:flex-end;padding:0 0 0 24px}
 .vh3 .vh-t{justify-content:flex-start;border-left:0;padding-left:0;font-size:34px;gap:0}
 .vh3 .vh-t::before{content:"";width:7px;height:34px;border-radius:2px;background:var(--accent);margin-right:20px;flex:none}
 .vh3>.vs3{flex:none;width:1.5px;height:38px;background:#9ea4ad;padding:0}
@@ -755,6 +755,39 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .fm3 svg.i.dbl{width:63px}
 @media (max-width:1700px){.fm3 svg.i.dbl{width:50px}}
 @media (max-width:1500px){.fm3 svg.i.dbl{width:43px}}
+
+.dst-b .plt3{flex:none}.dst-b .pb3{flex:none;width:88px}
+.dst-b .dl3{margin-left:auto}
+.dst .fld3.big{width:190px}
+@media (max-width:1700px){.dst-b .pb3{width:76px}.dst .fld3.big{width:160px}}
+@media (max-width:1500px){.dst-b .pb3{width:68px}.dst .fld3.big{width:140px}}
+
+input[type=time]::-webkit-calendar-picker-indicator{display:none}
+input[type=time]{cursor:pointer}
+#clockm[hidden]{display:none}
+#clockm{position:fixed;inset:0;z-index:95;display:grid;place-items:center}
+.clk-bd{position:absolute;inset:0;background:rgba(20,14,10,.45)}
+.clk{position:relative;background:#fff;border-radius:20px;padding:18px 22px 18px;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:"Segoe UI",var(--sans);color:#1a1512}
+.clk-t{font-size:14px;font-weight:700;color:#6b625b;text-transform:uppercase;letter-spacing:.6px}
+.clk-d{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 12px;font-size:52px;font-weight:800;line-height:1}
+.clk-d button{font:inherit;border:0;background:#f2f2f3;color:#1a1512;border-radius:12px;padding:6px 12px;cursor:pointer}
+.clk-d button.on{background:color-mix(in srgb,var(--accent) 16%,#fff);color:var(--accent)}
+.clk-f{display:block;width:100%;max-width:300px;margin:0 auto;touch-action:none;cursor:pointer;user-select:none}
+.clk-bg{fill:#f2f2f3}
+.clk-hand{stroke:var(--accent);stroke-width:2.5}
+.clk-dot{fill:var(--accent)}
+.clk-knob{fill:var(--accent)}
+.clk-mini{fill:#fff}
+.clk-f text{font-size:19px;font-weight:700;fill:#1a1512;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.clk-f text.in{font-size:15px;fill:#6b625b;font-weight:600}
+.clk-f text.on{fill:var(--on-accent,#fff)}
+.clk-f2{display:flex;align-items:center;gap:8px;margin-top:14px}.clk-f2 span{flex:1}
+.clk-f2 button{height:42px;padding:0 14px;margin:0;font-size:15px}
+
+.vt3 input{border:2px solid #1a1512;background:#fff;border-radius:10px;padding:4px 14px;height:48px;text-align:center}
+.vt3 input:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+@media (max-width:1700px){.vt3 input{height:42px;padding:3px 12px}}
+@media (max-width:1500px){.vt3 input{height:38px;padding:2px 10px}}
 </style>
 </head>
 <body>
@@ -1206,7 +1239,7 @@ ${cycleHead(c,P)}
   const fB=root.querySelector('[data-act=fblend]');if(fB)fB.onclick=()=>openBlend(v,rr);
   const fC=root.querySelector('[data-act=fchg]');if(fC)fC.onclick=()=>{if(two(v)){const t={fat1:v.fat1};pickFat(t,'fat1',()=>{v.fat1=t.fat1;v.fat2='';v.fat2on=false;v.blend1='100';rr();},{label:'FAT seul'});}else openBlend(v,rr);};
   const del=root.querySelector('[data-act=delfat2]');if(del)del.onclick=()=>{v.fat2on=false;v.fat2='';v.blend1='100';saveCycle(c);renderCycle(s,c,P);};
-  root.querySelectorAll('[data-ck]').forEach(k=>k.onclick=e=>{e.preventDefault();const t=root.querySelector('[data-v='+k.dataset.ck+']');t.focus();try{t.showPicker()}catch(_){}});
+  root.querySelectorAll('span[data-ck]').forEach(k=>k.onclick=e=>{e.preventDefault();e.stopPropagation();root.querySelector('[data-v='+k.dataset.ck+']').click();});
   stepNav(root,s,c,P);
   const bNext=root.querySelector('[data-act=next]');if(bNext)bNext.onclick=()=>openCheck(s,c,P,null,'bbt');
   const bNac=root.querySelector('[data-act=nac]');if(bNac)bNac.onclick=()=>openCheck(s,c,P,null,'naclauf');
@@ -1469,6 +1502,51 @@ function pickFat(v,slot,done,opts){
   if(!epis.length){toast('Aucune FAT : ajoute-les dans Réglages');return;}
   epiOf(v[slot])&&epis.some(e=>e.epi===epiOf(v[slot]))?step2(epiOf(v[slot])):step1();
 }
+/* ================= HORLOGE (sélecteur d'heure) ================= */
+function openClock(val,title,onOk){
+  let o=document.getElementById('clockm');if(!o){o=document.createElement('div');o.id='clockm';document.body.appendChild(o);}
+  const now=new Date();let [h,mi]=/^\d{1,2}:\d{2}$/.test(val||'')?val.split(':').map(Number):[now.getHours(),now.getMinutes()];
+  let mode='h';const C=150,RO=112,RI=72,p2=n=>String(n).padStart(2,'0');
+  const pos=(a,r)=>[C+r*Math.sin(a*Math.PI/180),C-r*Math.cos(a*Math.PI/180)];
+  o.innerHTML=`<div class="clk-bd"></div><div class="clk" role="dialog" aria-modal="true">
+    <div class="clk-t">${esc(title||'Heure')}</div>
+    <div class="clk-d"><button type="button" data-m="h"></button><span>:</span><button type="button" data-m="m"></button></div>
+    <svg class="clk-f" viewBox="0 0 300 300"></svg>
+    <div class="clk-f2"><button type="button" class="btn-ghost sm" data-now>Maintenant</button><span></span><button type="button" class="btn-ghost sm" data-x>Annuler</button><button type="button" class="btn-acc sm" data-ok>Valider</button></div></div>`;
+  o.hidden=false;const svgEl=o.querySelector('.clk-f'),bH=o.querySelector('[data-m=h]'),bM=o.querySelector('[data-m=m]');
+  const draw=()=>{bH.textContent=p2(h);bM.textContent=p2(mi);bH.classList.toggle('on',mode==='h');bM.classList.toggle('on',mode==='m');
+    let g=`<circle cx="${C}" cy="${C}" r="142" class="clk-bg"/>`,sel;
+    if(mode==='h'){const inner=h===0||h>12, idx=h%12, r=inner?RI:RO;sel=pos(idx*30,r);}
+    else sel=pos(mi*6,RO);
+    g+=`<line x1="${C}" y1="${C}" x2="${sel[0]}" y2="${sel[1]}" class="clk-hand"/><circle cx="${C}" cy="${C}" r="5" class="clk-dot"/><circle cx="${sel[0]}" cy="${sel[1]}" r="21" class="clk-knob"/>`;
+    if(mode==='h'){for(let i=0;i<12;i++){const n=i===0?12:i,[x,y]=pos(i*30,RO);g+=`<text x="${x}" y="${y}" class="${n===h?'on':''}">${n}</text>`;
+        const n2=i===0?0:i+12,[x2,y2]=pos(i*30,RI);g+=`<text x="${x2}" y="${y2}" class="in${n2===h?' on':''}">${p2(n2)}</text>`;}}
+    else{for(let i=0;i<12;i++){const n=i*5,[x,y]=pos(i*30,RO);g+=`<text x="${x}" y="${y}" class="${n===mi?'on':''}">${p2(n)}</text>`;}
+      if(mi%5){g+=`<circle cx="${sel[0]}" cy="${sel[1]}" r="4" class="clk-mini"/>`;}}
+    svgEl.innerHTML=g;};
+  const pick=(e,end)=>{const r=svgEl.getBoundingClientRect(),x=(e.clientX-r.left)*300/r.width-C,y=(e.clientY-r.top)*300/r.height-C;
+    let a=Math.atan2(x,-y)*180/Math.PI;if(a<0)a+=360;const d=Math.hypot(x,y);
+    if(mode==='h'){const idx=Math.round(a/30)%12;h=d<(RO+RI)/2?(idx===0?0:idx+12):(idx===0?12:idx);}
+    else mi=Math.round(a/6)%60;
+    draw();if(end&&mode==='h'){mode='m';setTimeout(draw,180);}};
+  let down=false;
+  svgEl.onpointerdown=e=>{down=true;svgEl.setPointerCapture(e.pointerId);pick(e);};
+  svgEl.onpointermove=e=>{if(down)pick(e);};
+  svgEl.onpointerup=e=>{if(!down)return;down=false;pick(e,true);};
+  bH.onclick=()=>{mode='h';draw();};bM.onclick=()=>{mode='m';draw();};
+  const close=()=>{o.hidden=true;o.innerHTML='';document.removeEventListener('keydown',key,true);};
+  const ok=()=>{close();onOk(p2(h)+':'+p2(mi));};
+  const key=e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();close();}else if(e.key==='Enter'){e.preventDefault();ok();}};
+  document.addEventListener('keydown',key,true);
+  o.querySelector('.clk-bd').onclick=close;o.querySelector('[data-x]').onclick=close;o.querySelector('[data-ok]').onclick=ok;
+  o.querySelector('[data-now]').onclick=()=>{const n=new Date();h=n.getHours();mi=n.getMinutes();draw();};
+  draw();o.querySelector('[data-ok]').focus();
+}
+function timeLabel(inp){const l=inp.closest('label');const t=l?l.textContent.replace(/\s+/g,' ').trim():'';
+  return inp.dataset.ck==='hf'||inp.dataset.v==='hf'||inp.dataset.b==='hf'?'Heure de fin':(inp.dataset.v==='hd'||inp.dataset.b==='hd')?'Heure de début':(t||'Heure');}
+document.addEventListener('mousedown',e=>{const t=e.target.closest&&e.target.closest('input[type=time]');if(t){e.preventDefault();}},true);
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('input[type=time]');if(!t||t.disabled)return;e.preventDefault();
+  openClock(t.value,timeLabel(t),v=>{t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));});},true);
 function openModal(title,sub,body,onPick,onBack){
   let m=document.getElementById('modal');if(!m){m=document.createElement('div');m.id='modal';document.body.appendChild(m);}
   m.innerHTML=`<div class="mbd"></div><div class="mdlg" role="dialog" aria-modal="true"><div class="mh">${onBack?'<button class="mback" title="Retour">‹</button>':''}<div><small>${esc(sub)}</small><h2>${esc(title)}</h2></div><button class="mx" title="Fermer">×</button></div>${body}</div>`;
