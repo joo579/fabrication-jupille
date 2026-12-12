@@ -921,6 +921,20 @@ input[type=time]{cursor:pointer}
   .wrec-t>div{min-height:42px;font-size:17px;grid-template-columns:160px 1fr}.wrec-t b{font-size:20px}
   .wrec-i{width:110px}.wrec-i svg.i{width:62px;height:62px}.wrec-i .ci2 svg.i{width:52px;height:52px}.wrec-i .ci2 svg.i+svg.i{width:42px;height:72px}
 }
+
+.rgtabs{max-width:1000px;margin:18px auto 0;display:flex;gap:10px;font-family:"Segoe UI",var(--sans)}
+.rgt{display:flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 22px;border:2px solid #d9ccc2;border-radius:14px;background:#fff;font:inherit;font-size:17px;font-weight:800;color:#1a1512;cursor:pointer}
+.rgt span{min-width:28px;height:24px;padding:0 8px;border-radius:12px;background:#f3ede8;font-size:13px;display:grid;place-items:center;color:#5a4e46}
+.rgt:hover{border-color:var(--accent)}
+.rgt.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff)}
+.rgt.on span{background:rgba(255,255,255,.25);color:inherit}
+.rg-none{padding:16px 0;color:#7a6d64;font-style:italic}
+
+.wcd svg.i.int{width:54px;height:38px}
+.wcd{display:grid;grid-template-columns:56px 1fr;justify-items:start}.wcd svg.i{justify-self:center}
+@media (max-width:1500px),(max-height:800px){.wcd{grid-template-columns:46px 1fr}}
+.wrec .wrec-i svg.i.int{width:120px;height:85px}
+@media (max-width:1500px),(max-height:800px){.wcd svg.i.int{width:43px;height:30px}.wrec .wrec-i svg.i.int{width:90px;height:64px}}
 </style>
 </head>
 <body>
@@ -1457,6 +1471,11 @@ function openCheck(s,c,P,keep,dest){
 const BEPIS=[['10',1001,1008],['7',701,706],['8',801,804],['9',901,909]];
 const BEERS=['Corona Extra','Ginette Blonde','Ginette White','Hertog Jan','Hoegaarden White','Jupiler','Kwak Ambrée','Kwak Blonde','Leffe 9°','Leffe Blonde','Leffe Prestige','Loburg','PiedBoeuf Blonde','PiedBoeuf Foncée','PiedBoeuf Triple','Scotch CTS','Stella','Tripel Karmeliet','Vega','Victoria NREF'];
 const STELLA=['4,8','5','5,2'];
+const BBTS_DEFAUT=()=>BEPIS.map(([n,a,z])=>({epi:n,bbts:Array.from({length:z-a+1},(_,i)=>String(a+i))}));
+const getBepis=()=>store.get('reglages_bbts',null)||BBTS_DEFAUT();
+const getBeers=()=>store.get('reglages_bieres',null)||[...BEERS];
+const getFBeers=()=>store.get('reglages_fbieres',null)||[...FBEERS];
+const bbtRange=l=>{const n=sortNum(l);return n.length?(n.length===1?n[0]:n[0]+' – '+n[n.length-1]):'aucun BBT';};
 const CONDS=['Fûts','Int','Bouteille'];
 const FBEERS=['Jupov','Stella','Loburg','Leffe','Leffe 9°','Tripel Karmeliet','Kwak Ambrée','Kwak Blonde','Corona'];
 const ADDS=['ISO','TETRA','ASPERA','KMS','SUCRE','CARAMEL','MIX','HOP OIL'];
@@ -1543,7 +1562,7 @@ function renderBbt(s,c,P,_sc){
   root.querySelectorAll('[data-bfat]').forEach(x=>x.onclick=()=>{const k=+x.dataset.bfat;const tmp={fat1:b.fats[k].fat,fat2:''};
     pickFat(tmp,'fat1',()=>{b.fats[k].fat=tmp.fat1;redraw();},{label:n>1?'FAT '+(k+1):'FAT',exclude:b.fats.filter((_,j)=>j!==k).map(r=>r.fat)});});
   root.querySelectorAll('[data-ftype]').forEach(x=>x.onclick=()=>{const k=+x.dataset.ftype;
-    openModal('Type de bière de la FAT',n>1?'FAT '+(k+1):'FAT',`<div class="mgrid g3 beers">${FBEERS.map(t=>`<button class="mbtn beer${t===b.fats[k].type?' on':''}" data-pick="${esc(t)}">${esc(t)}</button>`).join('')}</div>`,t=>{b.fats[k].type=t;redraw();});});
+    openModal('Type de bière de la FAT',n>1?'FAT '+(k+1):'FAT',`<div class="mgrid g3 beers">${getFBeers().map(t=>`<button class="mbtn beer${t===b.fats[k].type?' on':''}" data-pick="${esc(t)}">${esc(t)}</button>`).join('')}</div>`,t=>{b.fats[k].type=t;redraw();});});
   root.querySelectorAll('[data-fdel]').forEach(x=>x.onclick=()=>{b.fats.splice(+x.dataset.fdel,1);if(b.fats.length===1)b.fats[0].pct='';redraw();});
   root.querySelector('[data-act=fadd]').onclick=()=>{b.fats.push({fat:'',pct:'',type:'',vol:''});redraw();};
   root.querySelectorAll('[data-bplt]').forEach(x=>x.onclick=()=>{const k=+x.dataset.bplt;
@@ -1580,22 +1599,24 @@ function bbtCheck(s,c,P,dest){
 function openBbtWizard(s,c,P,id,edit){
   const cur=c[id]||{};
   const bd={epi:cur.epi||null,bbt:cur.bbt||'',type:cur.type||'',cond:cur.cond||'',t:cur.tbatch||''};
-  if(!bd.epi&&bd.bbt){const e=BEPIS.find(x=>+bd.bbt>=x[1]&&+bd.bbt<=x[2]);bd.epi=e?e[0]:null;}
+  const BL=getBepis(),BR=getBeers();
+  if(!bd.epi&&bd.bbt){const e=BL.find(x=>x.bbts.includes(String(bd.bbt)));bd.epi=e?e.epi:null;}
   let step=1,q='',err='';
   let m=document.getElementById('modal');if(!m){m=document.createElement('div');m.id='modal';document.body.appendChild(m);}
   const IC={glass:'<svg class="i" viewBox="0 0 24 24"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3zM12 14v6M8.5 21h7"/></svg>',
         barrel:'<svg class="i" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 10c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5M5 14.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>',
         bottle:'<svg class="i" viewBox="0 0 24 24"><path d="M10.5 2h3v4.5c0 1 2.5 2.2 2.5 5V21a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-9.5c0-2.8 2.5-4 2.5-5V2z"/></svg>'};
-  const ci={'Fûts':IC.barrel,'Int':`<span class="ci2">${IC.barrel}${IC.bottle}</span>`,'Bouteille':IC.bottle};
+  const icInt='<svg class="i int" viewBox="0 0 34 24"><g transform="translate(-2 1) scale(.92)"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 10c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5M5 14.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></g><path transform="translate(14 0)" d="M10.5 2h3v4.5c0 1 2.5 2.2 2.5 5V21a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-9.5c0-2.8 2.5-4 2.5-5V2z"/></svg>';
+  const ci={'Fûts':IC.barrel,'Int':icInt,'Bouteille':IC.bottle};
   const draw=()=>{
     let h='',foot='';
-    if(step===1){const e=bd.epi?BEPIS.find(x=>x[0]===bd.epi):null;const nums=[];if(e)for(let i=e[1];i<=e[2];i++)nums.push(String(i));
+    if(step===1){const e=bd.epi?BL.find(x=>x.epi===bd.epi):null;const nums=e?sortNum(e.bbts):[];
       h=`<div class="wsec"><div class="wsec-h"><i>01</i>Choisir l’EPI</div>
-          <div class="wepis">${BEPIS.map(([n,a,z])=>`<button class="wepi${bd.epi===n?' on':''}" data-epi="${n}"><b>EPI ${n}</b><span>(${a} – ${z})</span></button>`).join('')}</div></div>
+          <div class="wepis" style="grid-template-columns:repeat(${Math.min(Math.max(BL.length,1),5)},1fr)">${BL.map(x=>`<button class="wepi${bd.epi===x.epi?' on':''}" data-epi="${esc(x.epi)}"><b>EPI ${esc(x.epi)}</b><span>(${esc(bbtRange(x.bbts))})</span></button>`).join('')||'<div class="wsec-e">Aucun EPI — ajoute-les dans Réglages</div>'}</div></div>
         <div class="wsec"><div class="wsec-h"><i>02</i>Choisir le BBT</div>
-          ${e?`<div class="wnums" style="grid-template-columns:repeat(${Math.min(nums.length,9)},1fr)">${nums.map(x=>`<button class="wnum${x===String(bd.bbt)?' on':''}" data-nb="${x}">${x}</button>`).join('')}</div>`:'<div class="wsec-e">Choisis d’abord l’EPI</div>'}</div>`;
+          ${e&&nums.length?`<div class="wnums" style="grid-template-columns:repeat(${Math.min(nums.length,9)},1fr)">${nums.map(x=>`<button class="wnum${x===String(bd.bbt)?' on':''}" data-nb="${x}">${x}</button>`).join('')}</div>`:`<div class="wsec-e">${e?'Aucun BBT pour cet EPI':'Choisis d’abord l’EPI'}</div>`}</div>`;
       foot=`<span></span><button class="btn-acc wgo" data-w="next" ${bd.bbt?'':'disabled'}>Valider ${svg('arrow')}</button>`;}
-    else if(step===2){const list=BEERS.filter(t=>t.toLowerCase().includes(q.toLowerCase()));const sd=isStella(bd.type)?(bd.type.split(' ')[1]||''):'';
+    else if(step===2){const list=BR.filter(t=>t.toLowerCase().includes(q.toLowerCase()));const sd=isStella(bd.type)?(bd.type.split(' ')[1]||''):'';
       const bl=bd.type&&bd.type!=='Stella'?(isStella(bd.type)?bd.type+'°':bd.type):'';
       h=`<div class="w2cols"><div class="wsec wbeer"><div class="wsec-h2">${IC.glass}Sélectionner une bière</div>
           <label class="wsrch">${svg('search')}<input id="wQ" placeholder="Rechercher une bière…" value="${esc(q)}"></label>
@@ -1747,49 +1768,65 @@ document.addEventListener('keydown',e=>{const m=document.getElementById('modal')
 
 /* ================= RÉGLAGES : FAT et PLT ================= */
 let prevCurrent=null;
+let regTab=null;
 function renderReglages(){
-  const _sc=document.getElementById('content').scrollTop;
-  const epis=getEpis(), plts=getPlts();
-  const chips=(list,kind,extra='')=>sortNum(list).map(x=>`<span class="chip">${esc(x)}<button data-del="${kind}" data-v="${esc(x)}" ${extra} title="Supprimer">×</button></span>`).join('')||'<span class="none">Aucune</span>';
-  document.getElementById('content').innerHTML=`<section class="page">
+  const root=document.getElementById('content');const _sc=root.scrollTop;
+  if(!regTab)regTab=store.get('reg_onglet','plt');
+  const epis=getEpis(), plts=getPlts(), bepis=getBepis(), beers=getBeers(), fbeers=getFBeers();
+  const chips=(list,kind,extra='',sort=true)=>(sort?sortNum(list):list).map(x=>`<span class="chip">${esc(x)}<button data-del="${kind}" data-v="${esc(x)}" ${extra} title="Supprimer">×</button></span>`).join('')||'<span class="none">Aucun</span>';
+  const add=(kind,ph,k)=>`<form class="rg-add" data-add="${kind}"${k!=null?` data-k="${k}"`:''}><input placeholder="${ph}"${kind.includes('beer')?'':' inputmode="numeric"'}><button class="btn-acc sm">+ Ajouter</button></form>`;
+  const epiBlock=(list,kind,lbl)=>list.map((e,k)=>`<div class="epi-row">
+      <div class="epi-n"><small>EPI</small><b>${esc(e.epi)}</b><button class="xbtn" data-delepi="${kind}" data-k="${k}" title="Supprimer l’EPI ${esc(e.epi)}">×</button></div>
+      <div class="epi-b"><div class="chips">${chips(e[kind==='bbt'?'bbts':'fats'],kind,'data-k="'+k+'"')}</div>${add(kind,'N° de '+lbl,k)}</div></div>`).join('')||'<div class="rg-none">Aucun EPI pour l’instant.</div>';
+  const TABS=[['plt','PLT',plts.length],['fat','FAT',epis.reduce((n,e)=>n+e.fats.length,0)],['bbt','BBT',bepis.reduce((n,e)=>n+e.bbts.length,0)],['beer','Bières',beers.length+fbeers.length]];
+  let body='';
+  if(regTab==='plt') body=`<div class="fcard rg"><div class="rg-h"><div><div class="fc-t">PLT</div><div class="fc-s">Numéros proposés dans la Destination</div></div></div>
+      <div class="chips">${chips(plts,'plt')}</div>${add('plt','N° du PLT')}</div>`;
+  else if(regTab==='fat') body=`<div class="fcard rg"><div class="rg-h"><div><div class="fc-t">FAT</div><div class="fc-s">FAT proposées, classées par EPI</div></div>
+      <button class="btn-ghost sm" data-addepi="fat">+ Ajouter un EPI</button></div>${epiBlock(epis,'fat','FAT')}</div>`;
+  else if(regTab==='bbt') body=`<div class="fcard rg"><div class="rg-h"><div><div class="fc-t">BBT</div><div class="fc-s">EPI et BBT proposés à la création d’un BBT (dans cet ordre)</div></div>
+      <button class="btn-ghost sm" data-addepi="bbt">+ Ajouter un EPI</button></div>${epiBlock(bepis,'bbt','BBT')}</div>`;
+  else body=`<div class="fcard rg"><div class="rg-h"><div><div class="fc-t">Bières des BBT</div><div class="fc-s">Types de bière proposés à la création d’un BBT</div></div></div>
+      <div class="chips">${chips(beers,'beer','',false)}</div>${add('beer','Nom de la bière')}</div>
+    <div class="fcard rg"><div class="rg-h"><div><div class="fc-t">Bières des FAT</div><div class="fc-s">Types de bière proposés pour les FAT d’un BBT</div></div></div>
+      <div class="chips">${chips(fbeers,'fbeer','',false)}</div>${add('fbeer','Nom de la bière')}</div>`;
+  root.innerHTML=`<section class="page">
     <div class="kick">Fabrication · Jupille</div><h1>Réglages</h1><div class="rule"></div>
-    <p class="rg-intro">Ces listes sont utilisées pour JF1 et JF2 dans le Vorlauf et le Naclauf.</p>
-    <div class="fcard rg">
-      <div class="rg-h"><div><div class="fc-t">PLT</div><div class="fc-s">Numéros proposés dans « Choisir le PLT »</div></div></div>
-      <div class="chips">${chips(plts,'plt')}</div>
-      <form class="rg-add" data-add="plt"><input placeholder="N° du PLT" inputmode="numeric"><button class="btn-acc sm">+ Ajouter</button></form>
-    </div>
-    <div class="fcard rg">
-      <div class="rg-h"><div><div class="fc-t">FAT</div><div class="fc-s">FAT proposées, classées par EPI</div></div>
-        <button class="btn-ghost sm" data-act="addepi">+ Ajouter un EPI</button></div>
-      ${epis.map((e,k)=>`<div class="epi-row">
-        <div class="epi-n"><small>EPI</small><b>${esc(e.epi)}</b><button class="xbtn" data-delepi="${k}" title="Supprimer l’EPI ${esc(e.epi)}">×</button></div>
-        <div class="epi-b"><div class="chips">${chips(e.fats,'fat','data-k="'+k+'"')}</div>
-        <form class="rg-add" data-add="fat" data-k="${k}"><input placeholder="N° de FAT" inputmode="numeric"><button class="btn-acc sm">+ Ajouter</button></form></div>
-      </div>`).join('')}
-    </div>
-    <div class="rg-foot"><button class="btn-ghost sm" data-act="reset">Rétablir les valeurs d’origine</button>
+    <p class="rg-intro">Ces listes sont utilisées pour JF1 et JF2.</p>
+    <div class="rgtabs">${TABS.map(([id,n,c])=>`<button class="rgt${id===regTab?' on':''}" data-rt="${id}">${n}<span>${c}</span></button>`).join('')}</div>
+    ${body}
+    <div class="rg-foot"><button class="btn-ghost sm" data-act="reset">Rétablir cette liste d’origine</button>
       <button class="btn-acc" data-act="back">Terminé</button></div>
   </section>`;
   document.title='Réglages · Fabrication Jupille';
-  document.getElementById('content').scrollTop=_sc;
-  const root=document.getElementById('content');
-  const saveE=x=>{store.set('reglages_epis',x);renderReglages();}, saveP=x=>{store.set('reglages_plts',x);renderReglages();};
-  root.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
-    if(b.dataset.del==='plt'){saveP(plts.filter(x=>x!==b.dataset.v));toast('PLT '+b.dataset.v+' supprimé');}
-    else{const e=epis[+b.dataset.k];e.fats=e.fats.filter(x=>x!==b.dataset.v);saveE(epis);toast('FAT '+b.dataset.v+' supprimée');}
+  root.scrollTop=_sc;
+  const KEY={plt:'reglages_plts',fat:'reglages_epis',bbt:'reglages_bbts',beer:'reglages_bieres',fbeer:'reglages_fbieres'};
+  const save=(k,x)=>{store.set(KEY[k],x);renderReglages();};
+  root.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{regTab=b.dataset.rt;store.set('reg_onglet',regTab);renderReglages();});
+  root.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const k=b.dataset.del,v=b.dataset.v;
+    if(k==='plt'){save('plt',plts.filter(x=>x!==v));toast('PLT '+v+' supprimé');}
+    else if(k==='beer'){save('beer',beers.filter(x=>x!==v));toast(v+' supprimée');}
+    else if(k==='fbeer'){save('fbeer',fbeers.filter(x=>x!==v));toast(v+' supprimée');}
+    else if(k==='fat'){const e=epis[+b.dataset.k];e.fats=e.fats.filter(x=>x!==v);save('fat',epis);toast('FAT '+v+' supprimée');}
+    else {const e=bepis[+b.dataset.k];e.bbts=e.bbts.filter(x=>x!==v);save('bbt',bepis);toast('BBT '+v+' supprimé');}
   });
   root.querySelectorAll('[data-add]').forEach(f=>f.onsubmit=ev=>{
-    ev.preventDefault();const val=f.querySelector('input').value.trim();if(!val)return f.querySelector('input').focus();
-    if(f.dataset.add==='plt'){if(plts.includes(val))return toast('PLT '+val+' existe déjà');plts.push(val);saveP(plts);toast('PLT '+val+' ajouté');}
-    else{const used=epis.find(e=>e.fats.includes(val));if(used)return toast('FAT '+val+' existe déjà (EPI '+used.epi+')');epis[+f.dataset.k].fats.push(val);saveE(epis);toast('FAT '+val+' ajoutée');}
-    setTimeout(()=>{const n=root.querySelector(`[data-add="${f.dataset.add}"]${f.dataset.k?`[data-k="${f.dataset.k}"]`:''} input`);if(n)n.focus();},0);
+    ev.preventDefault();const k=f.dataset.add,inp=f.querySelector('input'),val=inp.value.trim().replace(/\s+/g,' ');if(!val)return inp.focus();
+    const lc=x=>String(x).toLowerCase();
+    if(k==='plt'){if(plts.includes(val))return toast('PLT '+val+' existe déjà');plts.push(val);save('plt',plts);toast('PLT '+val+' ajouté');}
+    else if(k==='beer'||k==='fbeer'){const L=k==='beer'?beers:fbeers;if(L.some(x=>lc(x)===lc(val)))return toast(val+' existe déjà');L.push(val);L.sort((a,b)=>a.localeCompare(b,'fr'));save(k,L);toast(val+' ajoutée');}
+    else if(k==='fat'){const used=epis.find(e=>e.fats.includes(val));if(used)return toast('FAT '+val+' existe déjà (EPI '+used.epi+')');epis[+f.dataset.k].fats.push(val);save('fat',epis);toast('FAT '+val+' ajoutée');}
+    else {const used=bepis.find(e=>e.bbts.includes(val));if(used)return toast('BBT '+val+' existe déjà (EPI '+used.epi+')');bepis[+f.dataset.k].bbts.push(val);save('bbt',bepis);toast('BBT '+val+' ajouté');}
+    setTimeout(()=>{const n=root.querySelector(`[data-add="${k}"]${f.dataset.k?`[data-k="${f.dataset.k}"]`:''} input`);if(n)n.focus();},0);
   });
-  root.querySelectorAll('[data-delepi]').forEach(b=>b.onclick=()=>{const e=epis[+b.dataset.delepi];
-    askDlg({title:`Supprimer l’EPI ${e.epi} ?`,msg:`Ses ${e.fats.length} FAT seront aussi supprimées.`,ok:'Supprimer',danger:true},()=>{epis.splice(+b.dataset.delepi,1);saveE(epis);});});
-  root.querySelector('[data-act=addepi]').onclick=()=>askDlg({title:'Nouvel EPI',input:'Numéro de l’EPI',ok:'Ajouter'},n=>{
-    if(epis.some(e=>e.epi===n))return toast('EPI '+n+' existe déjà');epis.push({epi:n,fats:[]});saveE(epis);});
-  root.querySelector('[data-act=reset]').onclick=()=>askDlg({title:'Rétablir les FAT et PLT d’origine ?',msg:'Tes modifications des listes seront perdues.',ok:'Rétablir',danger:true},()=>{store.set('reglages_epis',null);store.set('reglages_plts',null);renderReglages();toast('Valeurs d’origine rétablies');});
+  root.querySelectorAll('[data-delepi]').forEach(b=>b.onclick=()=>{const kind=b.dataset.delepi,L=kind==='bbt'?bepis:epis,e=L[+b.dataset.k],n=(kind==='bbt'?e.bbts:e.fats).length;
+    askDlg({title:`Supprimer l’EPI ${e.epi} ?`,msg:n?`Ses ${n} ${kind==='bbt'?'BBT':'FAT'} seront aussi supprimés.`:'',ok:'Supprimer',danger:true},()=>{L.splice(+b.dataset.k,1);save(kind,L);toast('EPI '+e.epi+' supprimé');});});
+  root.querySelectorAll('[data-addepi]').forEach(b=>b.onclick=()=>{const kind=b.dataset.addepi,L=kind==='bbt'?bepis:epis;
+    askDlg({title:'Nouvel EPI',msg:kind==='bbt'?'Il sera ajouté à la fin de la liste des BBT.':'',input:'Numéro de l’EPI',ok:'Ajouter'},n=>{
+      if(L.some(e=>e.epi===n))return toast('EPI '+n+' existe déjà');L.push(kind==='bbt'?{epi:n,bbts:[]}:{epi:n,fats:[]});save(kind,L);toast('EPI '+n+' ajouté');});});
+  const NOMS={plt:'les PLT',fat:'les FAT',bbt:'les EPI et BBT',beer:'les bières'};
+  root.querySelector('[data-act=reset]').onclick=()=>askDlg({title:`Rétablir ${NOMS[regTab]} d’origine ?`,msg:'Tes modifications de cette liste seront perdues.',ok:'Rétablir',danger:true},()=>{
+    if(regTab==='beer'){store.set(KEY.beer,null);store.set(KEY.fbeer,null);}else store.set(KEY[regTab],null);renderReglages();toast('Valeurs d’origine rétablies');});
   root.querySelector('[data-act=back]').onclick=()=>{const t=prevCurrent||sectionsDuPoste()[0].id;prevCurrent=null;go(t);};
 }
 
