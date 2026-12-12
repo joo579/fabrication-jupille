@@ -741,6 +741,20 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .bm-f .btn-acc:disabled{opacity:.45;cursor:not-allowed}
 @media (max-width:1700px){.fm3{min-height:104px}.fm3 b{font-size:21px}.fm3 small{font-size:14px}.fm3 svg.i{width:30px;height:30px}.fmode3{padding:18px 16px 20px 22px;gap:14px}}
 @media (max-width:1500px){.fm3{min-height:90px}.fm3 b{font-size:18px}.fm3 small{font-size:12.5px}.fm3 svg.i{width:26px;height:26px}}
+
+/* champs saisissables visibles / auto-remplis sans cadre */
+.fr3 .pick3.sm{width:auto;min-width:118px;max-width:150px;justify-self:start;border:2px solid #8f96a0}
+.fr3 .pick3.sm:hover{border-color:var(--accent)}
+.bl3 input,.fld3.big{border:2px solid #1a1512;background:#fff}
+.fld3.ro{border:0;background:none;box-shadow:none;padding:0;justify-content:flex-end}
+.eau3{justify-content:center}
+.fr3 .fld3.ro{font-size:26px}
+.eau3 .fld3.ro.big{width:auto;height:auto;font-size:40px;font-weight:800;color:#1a1512}
+@media (max-width:1700px){.fr3 .fld3.ro{font-size:20px}.fr3 .pick3.sm{min-width:100px;max-width:130px}.eau3 .fld3.ro.big{font-size:32px}}
+@media (max-width:1500px){.fr3 .fld3.ro{font-size:17px}.fr3 .pick3.sm{min-width:88px;max-width:112px}.eau3 .fld3.ro.big{font-size:27px}}
+.fm3 svg.i.dbl{width:63px}
+@media (max-width:1700px){.fm3 svg.i.dbl{width:50px}}
+@media (max-width:1500px){.fm3 svg.i.dbl{width:43px}}
 </style>
 </head>
 <body>
@@ -1125,12 +1139,12 @@ ${cycleHead(c,P)}
       </div>
       <div class="vcols3">
         <div class="vb3 fat">
-          <div class="vb3-h"><b>${svg('tank')}FAT utilisées</b><span class="chip3">50 % du total</span></div>
+          <div class="vb3-h"><b>${svg('tank')}FAT utilisés</b><span class="chip3">50 % du total</span></div>
           ${!v.fat1&&!two(v)?`<div class="fmode3">
             <button type="button" class="fm3" data-act="fseul">${svg('tank')}<b>FAT seul</b><small>1 FAT · 100 %</small></button>
-            <button type="button" class="fm3" data-act="fblend">${isvg('layers')}<b>FAT Blend</b><small>2 FAT · % au choix</small></button>
+            <button type="button" class="fm3" data-act="fblend"><svg class="i dbl" viewBox="0 0 40 24"><g><ellipse cx="11" cy="5.5" rx="7.5" ry="2.5"/><path d="M3.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M3.5 10c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5M3.5 14.5c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g><g transform="translate(18 0)"><ellipse cx="11" cy="5.5" rx="7.5" ry="2.5"/><path d="M3.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M3.5 10c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5M3.5 14.5c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g></svg><b>FAT Blend</b><small>2 FAT · % au choix</small></button>
           </div>`:`<div class="ftab3">
-            <div class="fr3 hd"><span>Part</span><span>N° FAT</span><span>% Blend</span><span>Volume</span></div>
+            <div class="fr3 hd"><span></span><span>N° FAT</span><span>% Blend</span><span>Volume</span></div>
             <div class="fr3"><b>FAT 1</b>
               <button type="button" class="pick3 sm" data-act="fat" data-slot="fat1">${v.fat1?esc(v.fat1):'<em>Choisir</em>'}${svg('chev')}</button>
               ${two(v)?`<span class="bl3"><input data-v="blend1" inputmode="decimal" placeholder="50" value="${esc(v.blend1)}"><em>%</em></span>`:'<b class="pc3">100 %</b>'}
@@ -1294,7 +1308,7 @@ function renderBbt(s,c,P,_sc){
       <div class="vbox fat bz">
         <div class="vb-h"><b>FAT</b><span class="pill">${n} FAT</span></div>
         <div class="ftab">
-          <div class="fr4 hd"><span>Part</span><span>N° FAT</span><span>%</span><span>Bière</span><span>Volume</span><span></span></div>
+          <div class="fr4 hd"><span></span><span>N° FAT</span><span>%</span><span>Bière</span><span>Volume</span><span></span></div>
           ${b.fats.map((r,k)=>`<div class="fr4"><b>${n>1?'FAT '+(k+1):'FAT'}</b>
             <button type="button" class="pick2" data-bfat="${k}">${r.fat?esc(r.fat):'<em>Choisir</em>'}${svg('chev')}</button>
             ${n===1?'<span class="chip2">100 %</span>':k===n-1?`<span class="chip2${rp!=null&&rp<=0?' bad':''}">${rp==null?'—':fmtN(rp)+' %'}</span>`
@@ -1427,8 +1441,8 @@ function openBlend(v,done,t){
   let m=document.getElementById('modal');if(!m){m=document.createElement('div');m.id='modal';document.body.appendChild(m);}
   const slot=(k,l)=>`<div class="bm-r"><b>${l}</b><button type="button" class="pick3 sm" data-bp="${k}">${t[k]?esc(t[k]):'<em>Choisir</em>'}${svg('chev')}</button>
     ${k==='fat1'?`<span class="bl3"><input id="bmB1" inputmode="decimal" placeholder="—" value="${esc(t.b1)}"><em>%</em></span>`:`<b class="pc3" id="bmB2">— %</b>`}</div>`;
-  m.innerHTML=`<div class="mbd"></div><div class="mdlg bm" role="dialog" aria-modal="true"><div class="mh"><div><small>FAT utilisées</small><h2>FAT Blend</h2></div><button class="mx" title="Fermer">×</button></div>
-    <div class="bm-b"><div class="bm-r hd"><span>Part</span><span>N° FAT</span><span>% Blend</span></div>${slot('fat1','FAT 1')}${slot('fat2','FAT 2')}
+  m.innerHTML=`<div class="mbd"></div><div class="mdlg bm" role="dialog" aria-modal="true"><div class="mh"><div><small>FAT utilisés</small><h2>FAT Blend</h2></div><button class="mx" title="Fermer">×</button></div>
+    <div class="bm-b"><div class="bm-r hd"><span></span><span>N° FAT</span><span>% Blend</span></div>${slot('fat1','FAT 1')}${slot('fat2','FAT 2')}
     <p class="bm-n">Encode le % de la FAT 1, la FAT 2 s’adapte.</p></div>
     <div class="bm-f"><button class="btn-ghost sm" data-x>Annuler</button><button class="btn-acc sm" data-ok>Valider</button></div></div>`;
   m.hidden=false;const close=()=>{m.hidden=true;m.innerHTML='';};
